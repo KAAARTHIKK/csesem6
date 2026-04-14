@@ -1,0 +1,2174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>23Z012 — Big Data & Advanced Database Systems</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=JetBrains+Mono:wght@300;400;500&family=Lora:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #05050a;
+  --bg2: #0c0c14;
+  --bg3: #12121e;
+  --bg4: #1a1a2a;
+  --border: rgba(255,255,255,0.07);
+  --text: #d4d4e8;
+  --muted: #6e6e8a;
+  --white: #f0f0ff;
+  --sidebar-w: 258px;
+  /* Unit accent colors */
+  --u1: #e879f9;
+  --u2: #f97316;
+  --u3: #627eea;
+  --u4: #22d3a5;
+  --u5: #f59e0b;
+  --u1-dim: rgba(232,121,249,0.08);
+  --u2-dim: rgba(249,115,22,0.08);
+  --u3-dim: rgba(98,126,234,0.08);
+  --u4-dim: rgba(34,211,165,0.08);
+  --u5-dim: rgba(245,158,11,0.08);
+  --u1-mid: rgba(232,121,249,0.18);
+  --u2-mid: rgba(249,115,22,0.18);
+  --u3-mid: rgba(98,126,234,0.18);
+  --u4-mid: rgba(34,211,165,0.18);
+  --u5-mid: rgba(245,158,11,0.18);
+  --tip-bg: rgba(245,158,11,0.1);
+  --warn-bg: rgba(239,68,68,0.1);
+  --hbox-bg: rgba(98,126,234,0.1);
+  --radius: 10px;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Lora', Georgia, serif;
+  font-size: 15px;
+  line-height: 1.75;
+  min-height: 100vh;
+}
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--bg4); border-radius: 99px; }
+::-webkit-scrollbar-thumb:hover { background: var(--muted); }
+
+/* ── SIDEBAR ── */
+#sidebar {
+  position: fixed; top: 0; left: 0; bottom: 0;
+  width: var(--sidebar-w);
+  background: var(--bg2);
+  border-right: 1px solid var(--border);
+  display: flex; flex-direction: column;
+  z-index: 100;
+  overflow: hidden;
+}
+#sb-logo {
+  padding: 20px 18px 16px;
+  border-bottom: 1px solid var(--border);
+  flex-shrink: 0;
+}
+#sb-logo .code-badge {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; font-weight: 500;
+  color: var(--u4); background: var(--u4-dim);
+  border: 1px solid rgba(34,211,165,0.2);
+  padding: 2px 7px; border-radius: 4px;
+  letter-spacing: 0.08em; display: inline-block; margin-bottom: 7px;
+}
+#sb-logo h1 {
+  font-family: 'Syne', sans-serif;
+  font-size: 13px; font-weight: 800;
+  color: var(--white); line-height: 1.3;
+}
+#sb-logo p {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; color: var(--muted); margin-top: 3px;
+}
+#sb-scroll {
+  flex: 1; overflow-y: auto; padding: 10px 0;
+}
+.sb-unit { margin-bottom: 4px; }
+.sb-unit-hdr {
+  display: flex; align-items: center; gap: 7px;
+  padding: 7px 18px 4px;
+  cursor: pointer; user-select: none;
+}
+.sb-unit-hdr .sb-dot {
+  width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0;
+}
+.sb-unit-hdr .sb-unit-lbl {
+  font-family: 'Syne', sans-serif;
+  font-size: 10px; font-weight: 700;
+  letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted);
+  flex: 1;
+}
+.sb-unit-hdr .sb-chev {
+  width: 12px; height: 12px; color: var(--muted);
+  transition: transform 0.2s;
+}
+.sb-unit.open .sb-chev { transform: rotate(90deg); }
+.sb-links { display: none; }
+.sb-unit.open .sb-links { display: block; }
+.sb-link {
+  display: flex; align-items: center; gap: 8px;
+  padding: 5px 18px 5px 28px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10.5px; color: var(--muted);
+  text-decoration: none; cursor: pointer;
+  transition: color 0.15s, background 0.15s;
+  border-radius: 0;
+}
+.sb-link:hover { color: var(--white); background: rgba(255,255,255,0.04); }
+.sb-link.active { color: var(--white); background: rgba(255,255,255,0.06); }
+.sb-link .sb-num {
+  font-size: 9px; color: var(--muted); min-width: 22px;
+}
+.sb-link.u1.active { color: var(--u1); }
+.sb-link.u2.active { color: var(--u2); }
+.sb-link.u3.active { color: var(--u3); }
+.sb-link.u4.active { color: var(--u4); }
+.sb-link.u5.active { color: var(--u5); }
+/* Progress */
+#sb-prog {
+  padding: 12px 18px 16px;
+  border-top: 1px solid var(--border);
+  flex-shrink: 0;
+}
+#sb-prog .prog-lbl {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; color: var(--muted); margin-bottom: 6px;
+}
+#prog-bar-wrap {
+  background: var(--bg4); border-radius: 99px; height: 4px; overflow: hidden;
+}
+#prog-bar {
+  height: 100%; width: 0%; border-radius: 99px;
+  background: linear-gradient(90deg, var(--u1), var(--u4));
+  transition: width 0.4s ease;
+}
+
+/* ── MAIN ── */
+main {
+  margin-left: var(--sidebar-w);
+  min-height: 100vh;
+}
+/* ── HERO ── */
+#hero {
+  padding: 56px 48px 44px;
+  background: linear-gradient(135deg, #0c0c14 0%, #0a0a12 60%, rgba(98,126,234,0.05) 100%);
+  border-bottom: 1px solid var(--border);
+  position: relative; overflow: hidden;
+}
+#hero::before {
+  content: '';
+  position: absolute; top: -80px; right: -80px;
+  width: 400px; height: 400px;
+  background: radial-gradient(circle, rgba(98,126,234,0.06) 0%, transparent 70%);
+  pointer-events: none;
+}
+#hero .hero-code {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px; font-weight: 500;
+  color: var(--u4); letter-spacing: 0.12em;
+  margin-bottom: 12px;
+}
+#hero h1 {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(24px, 3.5vw, 38px);
+  font-weight: 800; color: var(--white); line-height: 1.15;
+  margin-bottom: 14px; max-width: 680px;
+}
+#hero p {
+  color: var(--muted); font-size: 14px; max-width: 580px;
+  margin-bottom: 24px; font-family: 'Lora', serif; font-style: italic;
+}
+.unit-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+.u-pill {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; font-weight: 500;
+  padding: 4px 10px; border-radius: 99px;
+  border: 1px solid;
+}
+.u-pill.u1 { color: var(--u1); border-color: rgba(232,121,249,0.3); background: var(--u1-dim); }
+.u-pill.u2 { color: var(--u2); border-color: rgba(249,115,22,0.3); background: var(--u2-dim); }
+.u-pill.u3 { color: var(--u3); border-color: rgba(98,126,234,0.3); background: var(--u3-dim); }
+.u-pill.u4 { color: var(--u4); border-color: rgba(34,211,165,0.3); background: var(--u4-dim); }
+.u-pill.u5 { color: var(--u5); border-color: rgba(245,158,11,0.3); background: var(--u5-dim); }
+
+/* ── CONTENT ── */
+#content { padding: 32px 48px 80px; max-width: 920px; }
+
+/* ── SECTION BANNER ── */
+.sec-ban {
+  display: flex; align-items: center; gap: 14px;
+  margin: 48px 0 28px;
+}
+.sec-num {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px; font-weight: 500;
+  padding: 4px 10px; border-radius: 6px;
+  white-space: nowrap;
+}
+.sec-num.u1 { color: var(--u1); background: var(--u1-dim); border: 1px solid rgba(232,121,249,0.25); }
+.sec-num.u2 { color: var(--u2); background: var(--u2-dim); border: 1px solid rgba(249,115,22,0.25); }
+.sec-num.u3 { color: var(--u3); background: var(--u3-dim); border: 1px solid rgba(98,126,234,0.25); }
+.sec-num.u4 { color: var(--u4); background: var(--u4-dim); border: 1px solid rgba(34,211,165,0.25); }
+.sec-num.u5 { color: var(--u5); background: var(--u5-dim); border: 1px solid rgba(245,158,11,0.25); }
+.sec-title {
+  font-family: 'Syne', sans-serif;
+  font-size: 20px; font-weight: 800; color: var(--white);
+  white-space: nowrap;
+}
+.sec-line { flex: 1; height: 1px; background: var(--border); }
+
+/* ── TOPIC CARDS ── */
+.topic {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  margin-bottom: 10px;
+  transition: border-color 0.2s;
+}
+.topic.u1:hover, .topic.u1.open { border-color: rgba(232,121,249,0.3); }
+.topic.u2:hover, .topic.u2.open { border-color: rgba(249,115,22,0.3); }
+.topic.u3:hover, .topic.u3.open { border-color: rgba(98,126,234,0.3); }
+.topic.u4:hover, .topic.u4.open { border-color: rgba(34,211,165,0.3); }
+.topic.u5:hover, .topic.u5.open { border-color: rgba(245,158,11,0.3); }
+.t-hdr {
+  display: flex; align-items: center; gap: 12px;
+  padding: 14px 18px; cursor: pointer; user-select: none;
+  border-radius: var(--radius);
+}
+.t-num {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; font-weight: 500; color: var(--muted);
+  min-width: 28px;
+}
+.t-title {
+  font-family: 'Syne', sans-serif;
+  font-size: 14px; font-weight: 700; color: var(--white); flex: 1;
+}
+.t-bdg {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px; font-weight: 500;
+  padding: 2px 7px; border-radius: 4px; white-space: nowrap;
+}
+.u1 .t-bdg { color: var(--u1); background: var(--u1-dim); }
+.u2 .t-bdg { color: var(--u2); background: var(--u2-dim); }
+.u3 .t-bdg { color: var(--u3); background: var(--u3-dim); }
+.u4 .t-bdg { color: var(--u4); background: var(--u4-dim); }
+.u5 .t-bdg { color: var(--u5); background: var(--u5-dim); }
+.t-chev {
+  width: 16px; height: 16px; color: var(--muted);
+  transition: transform 0.25s; flex-shrink: 0;
+}
+.topic.open .t-chev { transform: rotate(180deg); }
+.t-body {
+  display: none; padding: 0 22px 22px; border-top: 1px solid var(--border);
+}
+.topic.open .t-body { display: block; }
+.t-body > * + * { margin-top: 16px; }
+
+/* ── CONTENT ELEMENTS ── */
+.def {
+  border-left: 3px solid var(--u1);
+  background: var(--u1-dim);
+  padding: 12px 16px; border-radius: 0 8px 8px 0;
+  font-style: italic; font-size: 14.5px; color: var(--white);
+}
+.def.u1 { border-color: var(--u1); background: var(--u1-dim); }
+.def.u2 { border-color: var(--u2); background: var(--u2-dim); }
+.def.u3 { border-color: var(--u3); background: var(--u3-dim); }
+.def.u4 { border-color: var(--u4); background: var(--u4-dim); }
+.def.u5 { border-color: var(--u5); background: var(--u5-dim); }
+
+h3 {
+  font-family: 'Syne', sans-serif;
+  font-size: 15px; font-weight: 700; color: var(--white);
+  margin-top: 20px !important;
+}
+h4 {
+  font-family: 'Syne', sans-serif;
+  font-size: 11px; font-weight: 700; color: var(--muted);
+  text-transform: uppercase; letter-spacing: 0.08em;
+  margin-top: 16px !important;
+}
+p { font-size: 14.5px; line-height: 1.8; }
+
+table {
+  width: 100%; border-collapse: collapse;
+  font-size: 13px; margin: 4px 0;
+}
+th {
+  background: var(--bg4);
+  font-family: 'Syne', sans-serif;
+  font-size: 11px; font-weight: 700;
+  color: var(--muted); text-transform: uppercase; letter-spacing: 0.07em;
+  padding: 8px 12px; text-align: left;
+  border-bottom: 1px solid var(--border);
+}
+td {
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top; color: var(--text);
+}
+tr:last-child td { border-bottom: none; }
+tr:hover td { background: rgba(255,255,255,0.02); }
+
+.code {
+  background: #09090f;
+  border: 1px solid var(--border);
+  border-radius: 8px; padding: 16px 18px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12.5px; line-height: 1.7;
+  overflow-x: auto; white-space: pre;
+}
+.code .kw { color: #c084fc; }
+.code .fn { color: #60a5fa; }
+.code .str { color: #4ade80; }
+.code .num { color: #fb923c; }
+.code .cm { color: #4b5563; font-style: italic; }
+.code .ty { color: #fbbf24; }
+
+.formula {
+  background: #06101a;
+  border: 1px solid rgba(34,211,165,0.2);
+  border-radius: 8px; padding: 14px 18px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 13px; color: var(--u4);
+  line-height: 2.1; overflow-x: auto; white-space: pre;
+}
+
+.g2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.g3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
+.card {
+  background: var(--bg3); border: 1px solid var(--border);
+  border-radius: 8px; padding: 14px;
+}
+.c-lbl {
+  font-family: 'Syne', sans-serif;
+  font-size: 10px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 0.08em;
+  color: var(--muted); margin-bottom: 4px;
+}
+.c-val {
+  font-family: 'Syne', sans-serif;
+  font-size: 14px; font-weight: 700; color: var(--white);
+  margin-bottom: 4px;
+}
+.c-desc { font-size: 12.5px; color: var(--muted); line-height: 1.5; }
+
+.flow {
+  display: flex; align-items: center; flex-wrap: wrap; gap: 6px;
+  padding: 14px 16px;
+  background: var(--bg3); border: 1px solid var(--border);
+  border-radius: 8px;
+}
+.fs {
+  background: var(--bg4); border: 1px solid var(--border);
+  border-radius: 6px; padding: 6px 12px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11.5px; color: var(--text); white-space: nowrap;
+}
+.fa { color: var(--muted); font-size: 16px; user-select: none; }
+
+.tip {
+  background: var(--tip-bg);
+  border: 1px solid rgba(245,158,11,0.25);
+  border-radius: 8px; padding: 12px 16px;
+  font-size: 13.5px; line-height: 1.75;
+}
+.tip::before {
+  content: '★ EXAM TIP: ';
+  font-family: 'Syne', sans-serif;
+  font-weight: 700; color: var(--u5);
+}
+.warn {
+  background: var(--warn-bg);
+  border: 1px solid rgba(239,68,68,0.25);
+  border-radius: 8px; padding: 12px 16px;
+  font-size: 13.5px;
+}
+.warn::before { content: '⚠ '; }
+.hbox {
+  background: var(--hbox-bg);
+  border: 1px solid rgba(98,126,234,0.25);
+  border-radius: 8px; padding: 12px 16px;
+  font-size: 13.5px;
+}
+.mono {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px; background: var(--bg4);
+  padding: 1px 6px; border-radius: 4px; color: var(--white);
+}
+ul, ol { padding-left: 20px; font-size: 14.5px; }
+li { margin-bottom: 4px; }
+strong { color: var(--white); font-weight: 600; }
+
+/* ── MOB TOGGLE ── */
+#mob-tog {
+  display: none;
+  position: fixed; bottom: 24px; right: 24px;
+  z-index: 200; background: var(--u3);
+  border: none; border-radius: 50%;
+  width: 46px; height: 46px; cursor: pointer;
+  box-shadow: 0 4px 20px rgba(98,126,234,0.4);
+  align-items: center; justify-content: center;
+}
+#mob-tog svg { width: 20px; height: 20px; color: #fff; }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 860px) {
+  #sidebar { transform: translateX(-100%); transition: transform 0.3s; }
+  #sidebar.mob-open { transform: translateX(0); }
+  main { margin-left: 0; }
+  #hero { padding: 36px 20px 28px; }
+  #content { padding: 20px 20px 60px; }
+  #mob-tog { display: flex; }
+  .g2, .g3 { grid-template-columns: 1fr; }
+  .sec-ban { flex-wrap: wrap; }
+  .flow { flex-direction: column; align-items: flex-start; }
+}
+@media (max-width: 500px) {
+  .t-hdr { flex-wrap: wrap; gap: 6px; }
+  .t-bdg { display: none; }
+}
+</style>
+</head>
+<body>
+
+<!-- BACK BUTTON -->
+<a href="index.html" style="position: fixed; top: 20px; right: 20px; z-index: 300; background: var(--bg3); border: 1px solid var(--border); padding: 8px 16px; border-radius: 8px; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--text); text-decoration: none; transition: all 0.2s; display: flex; align-items: center; gap: 6px;" onmouseover="this.style.borderColor='var(--u3)'; this.style.color='var(--white)';" onmouseout="this.style.borderColor='var(--border)'; this.style.color='var(--text)';">
+  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+  Back to Index
+</a>
+
+<!-- SIDEBAR -->
+<nav id="sidebar">
+  <div id="sb-logo">
+    <div class="code-badge">23Z012</div>
+    <h1>Big Data &amp; Advanced Database Systems</h1>
+    <p>Complete Syllabus Guide</p>
+  </div>
+  <div id="sb-scroll">
+
+    <!-- Unit 1 -->
+    <div class="sb-unit open" id="sbu1">
+      <div class="sb-unit-hdr" onclick="toggleSbUnit(this)">
+        <div class="sb-dot" style="background:var(--u1)"></div>
+        <span class="sb-unit-lbl">Unit 1 — Big Data Overview</span>
+        <svg class="sb-chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6l4 4 4-4"/></svg>
+      </div>
+      <div class="sb-links">
+        <a class="sb-link u1" onclick="goto('big_data_intro')"><span class="sb-num">1.1</span>Big Data: Needs &amp; Challenges</a>
+        <a class="sb-link u1" onclick="goto('big_data_arch')"><span class="sb-num">1.2</span>Architecture of Big Data Systems</a>
+        <a class="sb-link u1" onclick="goto('nosql_models')"><span class="sb-num">1.3</span>NoSQL Data Models</a>
+        <a class="sb-link u1" onclick="goto('cap_theorem')"><span class="sb-num">1.4</span>CAP Theorem</a>
+        <a class="sb-link u1" onclick="goto('hadoop_ecosystem')"><span class="sb-num">1.5</span>Hadoop Ecosystem</a>
+        <a class="sb-link u1" onclick="goto('mapreduce')"><span class="sb-num">1.6</span>MapReduce Programming</a>
+        <a class="sb-link u1" onclick="goto('columnar_db')"><span class="sb-num">1.7</span>Columnar Database</a>
+        <a class="sb-link u1" onclick="goto('hbase')"><span class="sb-num">1.8</span>HBase</a>
+        <a class="sb-link u1" onclick="goto('bigdata_lifecycle')"><span class="sb-num">1.9</span>Big Data Software Lifecycle</a>
+      </div>
+    </div>
+
+    <!-- Unit 2 -->
+    <div class="sb-unit open" id="sbu2">
+      <div class="sb-unit-hdr" onclick="toggleSbUnit(this)">
+        <div class="sb-dot" style="background:var(--u2)"></div>
+        <span class="sb-unit-lbl">Unit 2 — Document Database</span>
+        <svg class="sb-chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6l4 4 4-4"/></svg>
+      </div>
+      <div class="sb-links">
+        <a class="sb-link u2" onclick="goto('mongodb_intro')"><span class="sb-num">2.1</span>Introduction to MongoDB</a>
+        <a class="sb-link u2" onclick="goto('mongodb_install')"><span class="sb-num">2.2</span>Installation of MongoDB</a>
+        <a class="sb-link u2" onclick="goto('mongodb_create')"><span class="sb-num">2.3</span>Create DB, Collection &amp; Documents</a>
+        <a class="sb-link u2" onclick="goto('mongodb_crud')"><span class="sb-num">2.4</span>CRUD Operations</a>
+        <a class="sb-link u2" onclick="goto('mongodb_query')"><span class="sb-num">2.5</span>Query and Criteria</a>
+      </div>
+    </div>
+
+    <!-- Unit 3 -->
+    <div class="sb-unit open" id="sbu3">
+      <div class="sb-unit-hdr" onclick="toggleSbUnit(this)">
+        <div class="sb-dot" style="background:var(--u3)"></div>
+        <span class="sb-unit-lbl">Unit 3 — Graph Database</span>
+        <svg class="sb-chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6l4 4 4-4"/></svg>
+      </div>
+      <div class="sb-links">
+        <a class="sb-link u3" onclick="goto('neo4j_overview')"><span class="sb-num">3.1</span>Overview of Neo4j</a>
+        <a class="sb-link u3" onclick="goto('neo4j_arch')"><span class="sb-num">3.2</span>Neo4j Architecture</a>
+        <a class="sb-link u3" onclick="goto('cypher_basics')"><span class="sb-num">3.3</span>Cypher Query Language</a>
+        <a class="sb-link u3" onclick="goto('neo4j_nodes')"><span class="sb-num">3.4</span>Create Nodes &amp; Relationships</a>
+        <a class="sb-link u3" onclick="goto('neo4j_import')"><span class="sb-num">3.5</span>Importing Data with Neo4j</a>
+      </div>
+    </div>
+
+    <!-- Unit 4 -->
+    <div class="sb-unit open" id="sbu4">
+      <div class="sb-unit-hdr" onclick="toggleSbUnit(this)">
+        <div class="sb-dot" style="background:var(--u4)"></div>
+        <span class="sb-unit-lbl">Unit 4 — Mining Data Streams</span>
+        <svg class="sb-chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6l4 4 4-4"/></svg>
+      </div>
+      <div class="sb-links">
+        <a class="sb-link u4" onclick="goto('stream_concepts')"><span class="sb-num">4.1</span>Stream Mining Concepts</a>
+        <a class="sb-link u4" onclick="goto('spark_arch')"><span class="sb-num">4.2</span>Spark Architecture &amp; Stream Model</a>
+        <a class="sb-link u4" onclick="goto('rdd')"><span class="sb-num">4.3</span>RDD</a>
+        <a class="sb-link u4" onclick="goto('transformations')"><span class="sb-num">4.4</span>Transformations</a>
+        <a class="sb-link u4" onclick="goto('bloom_filters')"><span class="sb-num">4.5</span>Bloom Filters</a>
+        <a class="sb-link u4" onclick="goto('parallel_prog')"><span class="sb-num">4.6</span>Parallel Programming</a>
+        <a class="sb-link u4" onclick="goto('dataframes_sql')"><span class="sb-num">4.7</span>DataFrames &amp; Spark SQL</a>
+      </div>
+    </div>
+
+    <!-- Unit 5 -->
+    <div class="sb-unit open" id="sbu5">
+      <div class="sb-unit-hdr" onclick="toggleSbUnit(this)">
+        <div class="sb-dot" style="background:var(--u5)"></div>
+        <span class="sb-unit-lbl">Unit 5 — Database Integration</span>
+        <svg class="sb-chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6l4 4 4-4"/></svg>
+      </div>
+      <div class="sb-links">
+        <a class="sb-link u5" onclick="goto('db_integration_intro')"><span class="sb-num">5.1</span>Importance &amp; Types</a>
+        <a class="sb-link u5" onclick="goto('etl')"><span class="sb-num">5.2</span>ETL</a>
+        <a class="sb-link u5" onclick="goto('data_lakes')"><span class="sb-num">5.3</span>Data Lakes</a>
+        <a class="sb-link u5" onclick="goto('schema_extraction')"><span class="sb-num">5.4</span>Schema Extraction Approaches</a>
+        <a class="sb-link u5" onclick="goto('integration_framework')"><span class="sb-num">5.5</span>Data Integration Framework</a>
+        <a class="sb-link u5" onclick="goto('semantic_integration')"><span class="sb-num">5.6</span>Semantic Integration</a>
+        <a class="sb-link u5" onclick="goto('rdf_schema')"><span class="sb-num">5.7</span>RDF Schema</a>
+        <a class="sb-link u5" onclick="goto('owl')"><span class="sb-num">5.8</span>OWL Ontology Language</a>
+      </div>
+    </div>
+
+  </div>
+  <div id="sb-prog">
+    <div class="prog-lbl" id="prog-txt">0 / 34 topics read</div>
+    <div id="prog-bar-wrap"><div id="prog-bar"></div></div>
+  </div>
+</nav>
+
+<!-- MAIN -->
+<main>
+  <section id="hero">
+    <div class="hero-code">23Z012 · BIG DATA AND ADVANCED DATABASE SYSTEMS</div>
+    <h1>Complete Study Guide</h1>
+    <p>All five units · 34 topics · exam-ready depth with formulas, code, and real-world examples.</p>
+    <div class="unit-pills">
+      <span class="u-pill u1">Unit 1 · Big Data Overview</span>
+      <span class="u-pill u2">Unit 2 · Document Database</span>
+      <span class="u-pill u3">Unit 3 · Graph Database</span>
+      <span class="u-pill u4">Unit 4 · Mining Data Streams</span>
+      <span class="u-pill u5">Unit 5 · Database Integration</span>
+    </div>
+  </section>
+
+  <div id="content">
+
+    <!-- ══════════════════════════════════════════════════════
+         UNIT 1 — BIG DATA OVERVIEW
+    ══════════════════════════════════════════════════════ -->
+    <div class="sec-ban">
+      <span class="sec-num u1">Unit 1</span>
+      <span class="sec-title">Big Data Overview</span>
+      <div class="sec-line"></div>
+    </div>
+
+    <!-- 1.1 -->
+    <div class="topic u1" id="big_data_intro">
+      <div class="t-hdr" onclick="openTopic(this)">
+        <span class="t-num">1.1</span>
+        <span class="t-title">Big Data: Needs &amp; Challenges</span>
+        <span class="t-bdg">Core Concept</span>
+        <svg class="t-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+      </div>
+      <div class="t-body">
+        <div class="def u1">Big Data refers to datasets so large, fast-moving, or varied that traditional data management tools cannot capture, store, manage, and process them within a tolerable elapsed time.</div>
+        <p>The term "Big Data" is most commonly characterised by the <strong>5 V's</strong>: Volume (scale of data), Velocity (speed of data in and out), Variety (range of data types and sources), Veracity (uncertainty of data), and Value (the worth extracted from data). Each dimension introduces a distinct engineering and algorithmic challenge that classical RDBMS approaches were not designed to address.</p>
+        <p>The <strong>need</strong> for big data systems arises from the explosion of digital information produced by social networks (Facebook generates ~4 PB/day), IoT sensors, genomics, financial transactions, and clickstreams. The business case is clear: organisations that leverage these datasets gain predictive insight, personalisation, and operational efficiency that smaller-data competitors cannot match.</p>
+        <p>The <strong>challenges</strong> span infrastructure (storing petabytes affordably), computation (processing in acceptable time windows), quality (cleaning noisy, incomplete streams), privacy (compliance with GDPR, HIPAA), and talent (data engineers, scientists, architects). The classical vertical-scaling approach hits cost and physical limits; horizontal scaling across commodity hardware became the dominant solution.</p>
+        <h3>The 5 V's Framework</h3>
+        <div class="g3">
+          <div class="card"><div class="c-lbl">Volume</div><div class="c-val">Petabytes+</div><div class="c-desc">Terabytes → Petabytes → Exabytes. Requires distributed storage (HDFS, S3).</div></div>
+          <div class="card"><div class="c-lbl">Velocity</div><div class="c-val">Real-time</div><div class="c-desc">Batch vs. micro-batch vs. streaming. Kafka, Spark Streaming handle high-speed ingest.</div></div>
+          <div class="card"><div class="c-lbl">Variety</div><div class="c-val">Multi-format</div><div class="c-desc">Structured (SQL), semi-structured (JSON/XML), unstructured (images, logs, video).</div></div>
+          <div class="card"><div class="c-lbl">Veracity</div><div class="c-val">Data Quality</div><div class="c-desc">Inconsistency, incompleteness, latency. Requires data cleansing pipelines.</div></div>
+          <div class="card"><div class="c-lbl">Value</div><div class="c-val">Insight</div><div class="c-desc">Business intelligence, ML models, real-time decisions. The ultimate goal.</div></div>
+          <div class="card"><div class="c-lbl">Variability</div><div class="c-val">Inconsistency</div><div class="c-desc">Data meanings shift over time (sentiment, language, formats). Adds processing burden.</div></div>
+        </div>
+        <h3>Challenges Summary Table</h3>
+        <table>
+          <tr><th>Challenge</th><th>Description</th><th>Solution Approach</th></tr>
+          <tr><td>Storage</td><td>Storing PB/EB economically</td><td>HDFS, object stores (S3, GCS), columnar formats (Parquet)</td></tr>
+          <tr><td>Processing Speed</td><td>Analysing data before it becomes stale</td><td>In-memory computation (Spark), stream processing (Flink)</td></tr>
+          <tr><td>Data Heterogeneity</td><td>Multiple formats, schemas, encodings</td><td>Schema-on-read, document DBs, data lakes</td></tr>
+          <tr><td>Fault Tolerance</td><td>Hardware failures at commodity scale</td><td>Data replication, lineage-based recovery (RDD)</td></tr>
+          <tr><td>Security &amp; Privacy</td><td>Sensitive data at scale</td><td>Encryption, access control, anonymisation</td></tr>
+          <tr><td>Data Quality</td><td>Noisy, missing, duplicate records</td><td>ETL pipelines, validation rules, ML-based imputation</td></tr>
+        </table>
+        <div class="tip">Examiners expect the 5 V's definition with at least one example per V, and a clear distinction between Volume (storage challenge) and Velocity (processing challenge). Mention that the shift from vertical to horizontal scaling is the key architectural response. Avoid defining Big Data merely as "large data" — that misses Velocity and Variety.</div>
+      </div>
+    </div>
+
+    <!-- 1.2 -->
+    <div class="topic u1" id="big_data_arch">
+      <div class="t-hdr" onclick="openTopic(this)">
+        <span class="t-num">1.2</span>
+        <span class="t-title">Architecture of Big Data Systems</span>
+        <span class="t-bdg">Architecture</span>
+        <svg class="t-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+      </div>
+      <div class="t-body">
+        <div class="def u1">A big data architecture is a layered reference design that ingests raw data from multiple heterogeneous sources, stores it in scalable repositories, processes it using distributed computation, and serves analytical results to consumers in batch or real-time modes.</div>
+        <p>The two dominant architectural patterns are the <strong>Lambda Architecture</strong> (Nathan Marz, 2011) and the <strong>Kappa Architecture</strong> (Jay Kreps, 2014). Lambda uses three layers — batch, speed (streaming), and serving — to simultaneously process historical and real-time data. Kappa simplifies this by treating everything as a stream, eliminating the batch layer at the cost of reprocessing complexity.</p>
+        <p>A generic layered architecture comprises: an <strong>Ingestion Layer</strong> (Kafka, Flume, Sqoop), a <strong>Storage Layer</strong> (HDFS, HBase, S3), a <strong>Processing Layer</strong> (MapReduce, Spark, Flink), an <strong>Analysis Layer</strong> (Hive, Pig, Spark SQL), and a <strong>Serving/Visualisation Layer</strong> (dashboards, APIs, BI tools). Each layer has specific scalability and latency characteristics that must be matched to the use case.</p>
+        <h3>Lambda Architecture</h3>
+        <div class="flow">
+          <div class="fs">Raw Data Sources</div><div class="fa">→</div>
+          <div class="fs">Ingestion (Kafka)</div><div class="fa">→</div>
+          <div class="fs">Batch Layer (HDFS + MapReduce)</div><div class="fa">→</div>
+          <div class="fs">Batch Views</div>
+          <div class="fa" style="width:100%"></div>
+          <div class="fs">Raw Data Sources</div><div class="fa">→</div>
+          <div class="fs">Speed Layer (Spark Streaming)</div><div class="fa">→</div>
+          <div class="fs">Real-time Views</div>
+          <div class="fa" style="width:100%"></div>
+          <div class="fs">Batch Views + Real-time Views</div><div class="fa">→</div>
+          <div class="fs">Serving Layer (Cassandra / HBase)</div><div class="fa">→</div>
+          <div class="fs">Queries</div>
+        </div>
+        <h3>Lambda vs Kappa Comparison</h3>
+        <table>
+          <tr><th>Aspect</th><th>Lambda Architecture</th><th>Kappa Architecture</th></tr>
+          <tr><td>Layers</td><td>Batch + Speed + Serving</td><td>Streaming + Serving only</td></tr>
+          <tr><td>Latency</td><td>Low for speed layer; high for batch</td><td>Uniformly low</td></tr>
+          <tr><td>Complexity</td><td>High (two code paths)</td><td>Lower (single pipeline)</td></tr>
+          <tr><td>Reprocessing</td><td>Re-run batch on stored raw data</td><td>Replay entire stream from Kafka</td></tr>
+          <tr><td>Best For</td><td>Systems with both historical + live queries</td><td>Pure streaming use cases</td></tr>
+          <tr><td>Example</td><td>Netflix recommendations</td><td>LinkedIn activity streams</td></tr>
+        </table>
+        <div class="tip">When answering architecture questions, draw the three-layer Lambda diagram with named components at each layer, then compare to Kappa. Mention that Lambda maintains data immutability in the batch layer. Emphasise trade-offs: Lambda has higher consistency guarantees but operational complexity from maintaining two codebases.</div>
+      </div>
+    </div>
+
+    <!-- 1.3 -->
+    <div class="topic u1" id="nosql_models">
+      <div class="t-hdr" onclick="openTopic(this)">
+        <span class="t-num">1.3</span>
+        <span class="t-title">NoSQL Data Models</span>
+        <span class="t-bdg">Data Models</span>
+        <svg class="t-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+      </div>
+      <div class="t-body">
+        <div class="def u1">NoSQL (Not Only SQL) databases use flexible, non-relational data models — key-value, document, column-family, or graph — designed for horizontal scalability, schema flexibility, and high availability over strict ACID consistency.</div>
+        <p>The relational model's rigid schema and JOIN-heavy query patterns become bottlenecks at web scale. NoSQL emerged from industry practitioners (Google Bigtable, Amazon Dynamo papers, 2006-2007) who chose to trade some consistency guarantees for massive horizontal scalability and flexible schema evolution, encoded formally in the BASE model (Basically Available, Soft state, Eventual consistency).</p>
+        <p>There are four primary NoSQL data models. The <strong>Key-Value</strong> model (Redis, DynamoDB) stores opaque values under unique keys — maximally fast for lookup and write but offers no query on value content. The <strong>Document</strong> model (MongoDB, CouchDB) stores semi-structured documents (JSON/BSON) that are queryable on nested fields. The <strong>Column-Family</strong> model (HBase, Cassandra) organises data as rows with sparse, wide column families — ideal for time-series and sparse data. The <strong>Graph</strong> model (Neo4j, Amazon Neptune) stores entities as nodes and relationships as edges — optimal for connected data with complex traversals.</p>
+        <h3>Four NoSQL Model Comparison</h3>
+        <table>
+          <tr><th>Model</th><th>Structure</th><th>Query Strength</th><th>Weakness</th><th>Example System</th></tr>
+          <tr><td>Key-Value</td><td>hash map: key → blob</td><td>O(1) point lookup</td><td>No secondary queries on value</td><td>Redis, DynamoDB</td></tr>
+          <tr><td>Document</td><td>JSON/BSON documents</td><td>Rich nested field queries</td><td>JOIN-like ops expensive</td><td>MongoDB, CouchDB</td></tr>
+          <tr><td>Column-Family</td><td>Row key → column families → columns</td><td>Range scans on row key</td><td>No ad-hoc multi-column queries</td><td>HBase, Cassandra</td></tr>
+          <tr><td>Graph</td><td>Nodes + Edges + Properties</td><td>Multi-hop relationship traversal</td><td>Does not scale horizontally as well</td><td>Neo4j, Neptune</td></tr>
+        </table>
+        <h3>ACID vs BASE</h3>
+        <div class="g2">
+          <div class="card"><div class="c-lbl">ACID (Relational)</div><div class="c-val">Strong Consistency</div><div class="c-desc">Atomicity, Consistency, Isolation, Durability. Every transaction leaves DB in valid state. Sacrifices availability under partitions.</div></div>
+          <div class="card"><div class="c-lbl">BASE (NoSQL)</div><div class="c-val">Eventual Consistency</div><div class="c-desc">Basically Available, Soft state, Eventually consistent. Prioritises availability and partition tolerance. Data converges to consistent state eventually.</div></div>
+        </div>
+        <div class="tip">Expect a question asking you to match a use case to the right NoSQL model. Social network → Graph; product catalogue → Document; session store → Key-Value; sensor time-series → Column-Family. Always contrast ACID vs BASE with exact expansions of the acronyms. Mention that "NoSQL" now means "Not Only SQL" — many NoSQL DBs support SQL-like query languages.</div>
+      </div>
+    </div>
+
+    <!-- 1.4 -->
+    <div class="topic u1" id="cap_theorem">
+      <div class="t-hdr" onclick="openTopic(this)">
+        <span class="t-num">1.4</span>
+        <span class="t-title">CAP Theorem</span>
+        <span class="t-bdg">Theory</span>
+        <svg class="t-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+      </div>
+      <div class="t-body">
+        <div class="def u1">The CAP Theorem (Brewer, 2000) states that a distributed data store can guarantee at most two of the three properties — Consistency, Availability, and Partition Tolerance — simultaneously.</div>
+        <p><strong>Consistency</strong> (C) means every read receives the most recent write or an error. <strong>Availability</strong> (A) means every request receives a (non-error) response, though it may not be the latest write. <strong>Partition Tolerance</strong> (P) means the system continues operating despite arbitrary network message loss or delay between nodes.</p>
+        <p>Since network partitions are an unavoidable reality in any distributed system, practitioners must choose between CA, CP, and AP. <strong>CA systems</strong> (traditional RDBMS like PostgreSQL in a single-datacenter cluster) sacrifice partition tolerance by assuming reliable networks. <strong>CP systems</strong> (HBase, Zookeeper) sacrifice availability — they return an error rather than a stale answer during a partition. <strong>AP systems</strong> (Cassandra, CouchDB) sacrifice consistency — they return the best available answer even if it may be stale, and reconcile data after the partition heals.</p>
+        <h3>CAP Triangle Classification</h3>
+        <div class="g3">
+          <div class="card"><div class="c-lbl">CA Systems</div><div class="c-val">Consistent + Available</div><div class="c-desc">Traditional RDBMS (MySQL, PostgreSQL). Work when network is reliable. Cannot tolerate partitions.</div></div>
+          <div class="card"><div class="c-lbl">CP Systems</div><div class="c-val">Consistent + Partition Tolerant</div><div class="c-desc">HBase, Zookeeper, MongoDB (default). Returns error during partition. Never serves stale data.</div></div>
+          <div class="card"><div class="c-lbl">AP Systems</div><div class="c-val">Available + Partition Tolerant</div><div class="c-desc">Cassandra, CouchDB, DynamoDB. Always responds. May return stale data. Eventual consistency.</div></div>
+        </div>
+        <h3>PACELC Extension</h3>
+        <p>The PACELC theorem (Abadi, 2012) extends CAP: when a Partition occurs, choose between A and C; Else (normal operation), choose between Latency and Consistency. This captures the latency-consistency trade-off that CAP misses.</p>
+        <div class="formula">PACELC:
+  If Partition → choose: Availability OR Consistency
+  Else (no Partition) → choose: Low Latency OR Consistency
+
+  Example: Cassandra = PA/EL (prefers Availability during partition,
+                              prefers Low Latency in normal operation)
+  Example: HBase     = PC/EC (prefers Consistency in both cases)</div>
+        <div class="tip">CAP questions often ask you to classify a given database (HBase → CP, Cassandra → AP, MySQL → CA) with justification. Know the exact definitions of C, A, P and be able to explain the trade-off with a partition scenario. Mention PACELC if you want to score bonus marks — it shows you understand real-world latency trade-offs beyond the basic CAP model.</div>
+      </div>
+    </div>
+
+    <!-- 1.5 -->
+    <div class="topic u1" id="hadoop_ecosystem">
+      <div class="t-hdr" onclick="openTopic(this)">
+        <span class="t-num">1.5</span>
+        <span class="t-title">Components of Hadoop Ecosystem</span>
+        <span class="t-bdg">Ecosystem</span>
+        <svg class="t-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+      </div>
+      <div class="t-body">
+        <div class="def u1">The Hadoop Ecosystem is an open-source framework for distributed storage (HDFS) and distributed processing (YARN/MapReduce) of very large datasets across clusters of commodity hardware, surrounded by a rich set of complementary tools for ingestion, querying, workflow, and coordination.</div>
+        <p>Apache Hadoop was inspired by Google's GFS and MapReduce papers (2003-2004) and open-sourced by Yahoo! in 2006. The core consists of two subsystems: <strong>HDFS</strong> (Hadoop Distributed File System) — a fault-tolerant distributed file system that stores large files in 128 MB blocks replicated across multiple DataNodes — and <strong>YARN</strong> (Yet Another Resource Negotiator) — a resource management layer that schedules computation across cluster nodes, decoupling resource management from the MapReduce execution model.</p>
+        <p>Surrounding the core are specialised tools: <strong>Hive</strong> (SQL-on-Hadoop for batch analytics), <strong>Pig</strong> (dataflow scripting), <strong>HBase</strong> (real-time NoSQL store on HDFS), <strong>Sqoop</strong> (RDBMS ↔ Hadoop import/export), <strong>Flume</strong> (log/event ingestion), <strong>Kafka</strong> (distributed streaming), <strong>Oozie</strong> (workflow scheduler), <strong>ZooKeeper</strong> (distributed coordination), <strong>Spark</strong> (fast in-memory processing), and <strong>Mahout/MLlib</strong> (machine learning).</p>
+        <h3>HDFS Architecture</h3>
+        <div class="flow">
+          <div class="fs">Client</div><div class="fa">→</div>
+          <div class="fs">NameNode (metadata)</div><div class="fa">→</div>
+          <div class="fs">Block locations</div><div class="fa">→</div>
+          <div class="fs">DataNode 1 (block replicas)</div>
+          <div class="fa" style="width:100%;margin:4px 0"></div>
+          <div class="fs">DataNode 2 (replicas)</div><div class="fa">+</div>
+          <div class="fs">DataNode 3 (replicas)</div><div class="fa">→</div>
+          <div class="fs">Replication Factor = 3</div>
+        </div>
+        <h3>Key Ecosystem Components</h3>
+        <table>
+          <tr><th>Component</th><th>Category</th><th>Function</th></tr>
+          <tr><td>HDFS</td><td>Storage</td><td>Distributed file system; 128 MB blocks; 3× replication</td></tr>
+          <tr><td>YARN</td><td>Resource Mgmt</td><td>Cluster resource scheduling; decouples processing from storage</td></tr>
+          <tr><td>MapReduce</td><td>Processing</td><td>Batch parallel processing; Map + Shuffle/Sort + Reduce</td></tr>
+          <tr><td>Hive</td><td>Query</td><td>HiveQL (SQL-like) → MapReduce/Tez jobs; schema-on-read</td></tr>
+          <tr><td>HBase</td><td>NoSQL DB</td><td>Column-family store; random read/write on HDFS</td></tr>
+          <tr><td>Sqoop</td><td>Ingestion</td><td>Bulk import/export between RDBMS and Hadoop</td></tr>
+          <tr><td>Flume</td><td>Ingestion</td><td>Streaming collection of log data into HDFS</td></tr>
+          <tr><td>ZooKeeper</td><td>Coordination</td><td>Leader election, distributed locks, config management</td></tr>
+          <tr><td>Spark</td><td>Processing</td><td>In-memory fast batch + streaming; 100× faster than MapReduce</td></tr>
+          <tr><td>Oozie</td><td>Workflow</td><td>Schedules Hadoop jobs; DAG-based workflow engine</td></tr>
+        </table>
+        <div class="tip">A common exam question lists Hadoop components and asks you to categorise them (storage, processing, ingestion, query). Know that HDFS stores data in blocks (default 128 MB) replicated 3 times, and NameNode holds metadata (NOT data). Emphasise YARN's role as a universal resource manager that allows non-MapReduce workloads (Spark, Tez) to run on the same cluster.</div>
+      </div>
+    </div>
+
+    <!-- 1.6 -->
+    <div class="topic u1" id="mapreduce">
+      <div class="t-hdr" onclick="openTopic(this)">
+        <span class="t-num">1.6</span>
+        <span class="t-title">MapReduce Programming</span>
+        <span class="t-bdg">Programming</span>
+        <svg class="t-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+      </div>
+      <div class="t-body">
+        <div class="def u1">MapReduce is a parallel programming model and framework (Dean &amp; Ghemawat, Google 2004) for processing and generating large datasets across a distributed cluster, consisting of a user-defined Map function that produces intermediate key-value pairs and a Reduce function that merges all intermediate values with the same key.</div>
+        <p>The Map phase reads input splits (portions of HDFS blocks), applies the user's mapper to each record, and emits <span class="mono">(key, value)</span> pairs. The framework then performs a <strong>Shuffle and Sort</strong> phase — all intermediate pairs with the same key are gathered onto the same Reducer node and sorted. The Reduce phase applies the user's reducer to each unique key and its list of values, producing the final output written back to HDFS.</p>
+        <p>The programming model is highly fault-tolerant: if a mapper or reducer node fails, the framework automatically re-executes the failed task on another node. Speculative execution launches duplicate tasks for slow workers, taking the first completion. A <strong>Combiner</strong> (local reduce) can be inserted after the Map phase to reduce network traffic during shuffle.</p>
+        <h3>MapReduce Data Flow</h3>
+        <div class="flow">
+          <div class="fs">HDFS Input Splits</div><div class="fa">→</div>
+          <div class="fs">Mappers (parallel)</div><div class="fa">→</div>
+          <div class="fs">Combiner (local reduce)</div><div class="fa">→</div>
+          <div class="fs">Shuffle &amp; Sort</div><div class="fa">→</div>
+          <div class="fs">Reducers (parallel)</div><div class="fa">→</div>
+          <div class="fs">HDFS Output</div>
+        </div>
+        <h3>Word Count — Classic Example</h3>
+        <div class="code"><span class="cm">// Mapper: input = (offset, line), output = (word, 1)</span>
+<span class="kw">public class</span> <span class="ty">WordMapper</span> <span class="kw">extends</span> <span class="ty">Mapper</span>&lt;<span class="ty">LongWritable</span>, <span class="ty">Text</span>, <span class="ty">Text</span>, <span class="ty">IntWritable</span>&gt; {
+    <span class="kw">public void</span> <span class="fn">map</span>(<span class="ty">LongWritable</span> key, <span class="ty">Text</span> value, <span class="ty">Context</span> context) <span class="kw">throws</span> <span class="ty">Exception</span> {
+        <span class="ty">String</span>[] words = value.<span class="fn">toString</span>().<span class="fn">split</span>(<span class="str">"\\s+"</span>);
+        <span class="kw">for</span> (<span class="ty">String</span> word : words)
+            context.<span class="fn">write</span>(<span class="kw">new</span> <span class="ty">Text</span>(word), <span class="kw">new</span> <span class="ty">IntWritable</span>(<span class="num">1</span>));
+    }
+}
+<span class="cm">// Reducer: input = (word, [1,1,1,...]), output = (word, count)</span>
+<span class="kw">public class</span> <span class="ty">WordReducer</span> <span class="kw">extends</span> <span class="ty">Reducer</span>&lt;<span class="ty">Text</span>, <span class="ty">IntWritable</span>, <span class="ty">Text</span>, <span class="ty">IntWritable</span>&gt; {
+    <span class="kw">public void</span> <span class="fn">reduce</span>(<span class="ty">Text</span> key, <span class="ty">Iterable</span>&lt;<span class="ty">IntWritable</span>&gt; values, <span class="ty">Context</span> context) <span class="kw">throws</span> <span class="ty">Exception</span> {
+        <span class="kw">int</span> sum = <span class="num">0</span>;
+        <span class="kw">for</span> (<span class="ty">IntWritable</span> val : values) sum += val.<span class="fn">get</span>();
+        context.<span class="fn">write</span>(key, <span class="kw">new</span> <span class="ty">IntWritable</span>(sum));
+    }
+}</div>
+        <h3>MapReduce Phases Summary</h3>
+        <table>
+          <tr><th>Phase</th><th>Input</th><th>Output</th><th>Parallelism</th></tr>
+          <tr><td>Split</td><td>HDFS file</td><td>Input splits (≈ 1 block each)</td><td>1 split per mapper</td></tr>
+          <tr><td>Map</td><td>(k1, v1) pairs</td><td>List of (k2, v2) pairs</td><td>Fully parallel</td></tr>
+          <tr><td>Combiner</td><td>(k2, [v2])</td><td>(k2, v2') locally aggregated</td><td>Local only (optional)</td></tr>
+          <tr><td>Shuffle &amp; Sort</td><td>All (k2, v2) pairs</td><td>(k2, [v2,v2,...]) sorted groups</td><td>Framework-managed</td></tr>
+          <tr><td>Reduce</td><td>(k2, [v2, ...])</td><td>(k3, v3) final output</td><td>One reducer per key group</td></tr>
+          <tr><td>Write</td><td>(k3, v3)</td><td>HDFS output files</td><td>Parallel writes</td></tr>
+        </table>
+        <div class="formula">Time Complexity (simplified):
+  T_map    = O(n / M)   where n = input size, M = number of mappers
+  T_shuffle = O(n log n) (sort across network)
+  T_reduce  = O(n / R)   where R = number of reducers
+
+  Total ≈ O(n/M) + O(n log n) + O(n/R)</div>
+        <div class="tip">In exams, trace through the Word Count example step by step: show input splits, mapper output (word, 1), shuffle grouping ((word, [1,1,1])), and reducer output. Mention the Combiner optimisation — it is an optional local reducer that reduces network I/O during shuffle. Note that MapReduce writes to disk between phases (unlike Spark which uses in-memory pipelines), making it slower for iterative algorithms.</div>
+      </div>
+    </div>
+
+    <!-- 1.7 -->
+    <div class="topic u1" id="columnar_db">
+      <div class="t-hdr" onclick="openTopic(this)">
+        <span class="t-num">1.7</span>
+        <span class="t-title">Columnar Database</span>
+        <span class="t-bdg">Storage</span>
+        <svg class="t-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+      </div>
+      <div class="t-body">
+        <div class="def u1">A columnar (column-oriented) database stores data table-by-table and column-by-column rather than row-by-row, enabling dramatic compression and I/O reduction for analytical queries that access only a subset of columns.</div>
+        <p>In a row-oriented store (traditional RDBMS), a full row is stored as a contiguous unit on disk. Reading a single column from 1 million rows requires reading all rows — most data fetched is irrelevant. In a columnar store, all values of a given column are stored contiguously. A query like <span class="mono">SELECT AVG(salary) FROM employees</span> reads only the salary column — a fraction of the data.</p>
+        <p>Columnar storage also enables extremely high <strong>compression ratios</strong> because adjacent values of the same column tend to be similar or have low cardinality, making run-length encoding (RLE), dictionary encoding, and delta encoding highly effective. Amazon Redshift reports 3-10× compression. This reduces both storage cost and I/O bandwidth, which is the dominant bottleneck in analytical workloads.</p>
+        <p>Notable columnar systems include <strong>Apache Parquet</strong> (open-source columnar file format used with Spark/Hive), <strong>Apache ORC</strong> (Optimized Row Columnar), <strong>Amazon Redshift</strong>, <strong>Google BigQuery</strong>, <strong>Vertica</strong>, and <strong>ClickHouse</strong>.</p>
+        <h3>Row vs Column Storage</h3>
+        <table>
+          <tr><th>Property</th><th>Row-Oriented (OLTP)</th><th>Column-Oriented (OLAP)</th></tr>
+          <tr><td>Storage order</td><td>Row1 fields, Row2 fields, ...</td><td>Col1 all values, Col2 all values, ...</td></tr>
+          <tr><td>Best query type</td><td>Full row retrieval (SELECT *)</td><td>Aggregation over few columns</td></tr>
+          <tr><td>Write speed</td><td>Fast (append row)</td><td>Slower (update multiple column files)</td></tr>
+          <tr><td>Read I/O (analytical)</td><td>High (reads unused columns)</td><td>Very low (reads only needed columns)</td></tr>
+          <tr><td>Compression</td><td>Moderate (heterogeneous data per block)</td><td>Very high (homogeneous data per column)</td></tr>
+          <tr><td>Examples</td><td>MySQL, PostgreSQL, Oracle</td><td>Parquet, BigQuery, Redshift, Vertica</td></tr>
+        </table>
+        <h3>Compression Techniques in Columnar DBs</h3>
+        <div class="g3">
+          <div class="card"><div class="c-lbl">Run-Length Encoding</div><div class="c-val">RLE</div><div class="c-desc">Stores (value, count) pairs. E.g., [A,A,A,B,B] → [(A,3),(B,2)]. Best for low-cardinality columns.</div></div>
+          <div class="card"><div class="c-lbl">Dictionary Encoding</div><div class="c-val">Dict</div><div class="c-desc">Replaces repeated strings with integer codes. Country names → {0: "India", 1: "USA"}.</div></div>
+          <div class="card"><div class="c-lbl">Delta Encoding</div><div class="c-val">Delta</div><div class="c-desc">Stores differences between successive values. Good for monotonically increasing timestamps.</div></div>
+        </div>
+        <div class="tip">Examiners often ask: "Why is a columnar database better for analytics?" Answer: (1) reduced I/O — reads only needed columns; (2) better compression — homogeneous data per column; (3) vectorised execution — SIMD operations on contiguous column arrays. Always contrast with row-store for OLTP vs OLAP. Mention Parquet as the standard columnar format in the Hadoop/Spark ecosystem.</div>
+      </div>
+    </div>
+
+    <!-- 1.8 -->
+    <div class="topic u1" id="hbase">
+      <div class="t-hdr" onclick="openTopic(this)">
+        <span class="t-num">1.8</span>
+        <span class="t-title">HBase</span>
+        <span class="t-bdg">NoSQL DB</span>
+        <svg class="t-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+      </div>
+      <div class="t-body">
+        <div class="def u1">HBase is an open-source, distributed, column-family-oriented NoSQL database modelled after Google Bigtable, built on top of HDFS, providing random real-time read/write access to very large datasets (billions of rows × millions of columns).</div>
+        <p>HBase's data model organises data into <strong>Tables</strong>, which contain <strong>Rows</strong> identified by a unique <strong>Row Key</strong> (stored in sorted lexicographic order). Each row contains one or more <strong>Column Families</strong> (defined at table creation time), and each column family contains an arbitrary number of <strong>Columns</strong> (column qualifier). Each cell (row key × column family × column qualifier) stores multiple <strong>timestamped versions</strong> of values.</p>
+        <p>HBase is a <strong>CP system</strong> (from CAP). It uses HDFS for durable storage and ZooKeeper for distributed coordination. The <strong>HMaster</strong> manages region server assignment and DDL operations. <strong>RegionServers</strong> host Regions (horizontal partitions of a table's row key range). Writes go to an in-memory <strong>MemStore</strong> and a write-ahead log (<strong>HLog/WAL</strong>) for durability, then are periodically flushed to <strong>HFiles</strong> on HDFS. Reads check the BlockCache first, then MemStore, then HFiles.</p>
+        <h3>HBase Architecture</h3>
+        <div class="flow">
+          <div class="fs">Client</div><div class="fa">→</div>
+          <div class="fs">ZooKeeper (coordination)</div><div class="fa">→</div>
+          <div class="fs">HMaster (metadata)</div>
+          <div class="fa" style="width:100%;margin:4px 0"></div>
+          <div class="fs">RegionServer 1</div><div class="fa">→</div>
+          <div class="fs">MemStore + WAL</div><div class="fa">→</div>
+          <div class="fs">HFile (HDFS)</div>
+        </div>
+        <h3>HBase Data Model</h3>
+        <div class="formula">Logical Address: Table → Row Key → Column Family → Column Qualifier → Timestamp → Value
+
+Example:
+  Table: "users"
+  Row Key: "user_001"
+  Column Family: "info"
+    Column: "info:name"   → "Karthik"
+    Column: "info:email"  → "k@example.com"
+  Column Family: "activity"
+    Column: "activity:logins" (timestamp: t1) → "42"
+    Column: "activity:logins" (timestamp: t2) → "45"</div>
+        <table>
+          <tr><th>HBase Concept</th><th>Description</th><th>Bigtable Equivalent</th></tr>
+          <tr><td>Table</td><td>Collection of rows with sparse columns</td><td>Table</td></tr>
+          <tr><td>Row Key</td><td>Unique identifier, sorted lexicographically</td><td>Row key</td></tr>
+          <tr><td>Column Family</td><td>Declared at creation; groups related columns</td><td>Column family</td></tr>
+          <tr><td>Cell</td><td>(row, CF, column, timestamp) → value</td><td>Cell</td></tr>
+          <tr><td>Region</td><td>Horizontal partition of row key range</td><td>Tablet</td></tr>
+          <tr><td>RegionServer</td><td>Hosts and serves multiple Regions</td><td>Tablet server</td></tr>
+        </table>
+        <div class="tip">HBase questions often focus on the data model — be precise: cells are versioned (timestamped), row keys are the only index (no secondary indexes by default), and column families must be declared at table creation. Contrast with Cassandra (AP vs HBase's CP). For schema design, mention that row key design is critical — poor design causes "hot spots" where one RegionServer handles most requests.</div>
+      </div>
+    </div>
+
+    <!-- 1.9 -->
+    <div class="topic u1" id="bigdata_lifecycle">
+      <div class="t-hdr" onclick="openTopic(this)">
+        <span class="t-num">1.9</span>
+        <span class="t-title">Big Data Software Lifecycle</span>
+        <span class="t-bdg">Process</span>
+        <svg class="t-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+      </div>
+      <div class="t-body">
+        <div class="def u1">The Big Data Software Lifecycle is the end-to-end process encompassing data acquisition, ingestion, storage, processing, analysis, visualisation, and governance, through which raw heterogeneous data is transformed into actionable business intelligence at scale.</div>
+        <p>Unlike traditional software development, the big data lifecycle is inherently iterative and data-driven. The quality of each stage directly determines the value extractable from the data. Poorly designed ingestion pipelines produce garbage downstream regardless of how sophisticated the analytics engine is — a principle often called "garbage in, garbage out."</p>
+        <p>The lifecycle spans six primary phases. <strong>Data Discovery &amp; Acquisition</strong> identifies sources and ingestion methods (batch vs. streaming). <strong>Data Ingestion</strong> uses tools like Kafka (streaming) or Sqoop (batch) to bring data into the platform. <strong>Data Storage</strong> organises data in raw zones (data lake) and processed zones (data warehouse). <strong>Data Processing &amp; Transformation</strong> cleans, enriches, and aggregates data using Spark or MapReduce. <strong>Data Analysis &amp; Mining</strong> applies ML, BI queries, or graph analytics. <strong>Data Visualisation &amp; Reporting</strong> delivers insights via dashboards (Tableau, Power BI, Superset).</p>
+        <h3>Big Data Lifecycle Stages</h3>
+        <div class="flow">
+          <div class="fs">Data Sources</div><div class="fa">→</div>
+          <div class="fs">Ingestion (Kafka/Sqoop)</div><div class="fa">→</div>
+          <div class="fs">Raw Storage (Data Lake)</div><div class="fa">→</div>
+          <div class="fs">Processing (Spark/MR)</div><div class="fa">→</div>
+          <div class="fs">Curated Storage (DW)</div><div class="fa">→</div>
+          <div class="fs">Analysis (ML/BI)</div><div class="fa">→</div>
+          <div class="fs">Visualisation</div>
+        </div>
+        <table>
+          <tr><th>Stage</th><th>Activities</th><th>Tools</th></tr>
+          <tr><td>Acquisition</td><td>Identify sources; batch/stream ingest; APIs, files, sensors</td><td>Kafka, Flume, REST APIs, IoT SDKs</td></tr>
+          <tr><td>Storage</td><td>Raw zone (data lake), curated zone, archival</td><td>HDFS, S3, Azure Data Lake</td></tr>
+          <tr><td>Processing</td><td>Cleaning, joining, aggregation, feature engineering</td><td>Spark, MapReduce, Flink</td></tr>
+          <tr><td>Analysis</td><td>ML models, SQL analytics, graph queries</td><td>MLlib, Hive, Neo4j, Jupyter</td></tr>
+          <tr><td>Visualisation</td><td>Dashboards, reports, real-time monitors</td><td>Tableau, Power BI, Superset</td></tr>
+          <tr><td>Governance</td><td>Lineage, access control, data quality, cataloguing</td><td>Apache Atlas, Ranger, Collibra</td></tr>
+        </table>
+        <div class="tip">Lifecycle questions require you to list stages in order and name a tool at each stage. Emphasise that governance (lineage, cataloguing, access control) is a cross-cutting concern throughout the lifecycle, not a single stage. Mention data quality at the processing stage — validation rules, deduplication, schema enforcement. Real-world example: an e-commerce platform uses Kafka for clickstream ingestion → Spark for session aggregation → Redshift for analytics → Tableau for dashboards.</div>
+      </div>
+    </div>
+
+    <!-- ══════════════════════════════════════════════════════
+         UNIT 2 — DOCUMENT DATABASE (MongoDB)
+    ══════════════════════════════════════════════════════ -->
+    <div class="sec-ban">
+      <span class="sec-num u2">Unit 2</span>
+      <span class="sec-title">Document Database</span>
+      <div class="sec-line"></div>
+    </div>
+
+    <!-- 2.1 -->
+    <div class="topic u2" id="mongodb_intro">
+      <div class="t-hdr" onclick="openTopic(this)">
+        <span class="t-num">2.1</span>
+        <span class="t-title">Introduction to MongoDB</span>
+        <span class="t-bdg">Concept</span>
+        <svg class="t-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+      </div>
+      <div class="t-body">
+        <div class="def u2">MongoDB is an open-source, document-oriented NoSQL database that stores data as flexible BSON (Binary JSON) documents within collections, enabling schema-less data modelling, rich indexing, horizontal scaling via sharding, and native support for hierarchical data structures.</div>
+        <p>MongoDB was developed by 10gen (now MongoDB Inc.) and released in 2009. It belongs to the Document store category of NoSQL databases. Unlike relational databases where data is stored in rows and columns, MongoDB stores data as <strong>documents</strong> — self-describing JSON-like structures that can contain nested documents and arrays. A collection of documents is analogous to a table, but no fixed schema is imposed across documents in the same collection.</p>
+        <p>Key features include: <strong>Schema flexibility</strong> (different documents in the same collection can have different fields), <strong>rich query language</strong> (filter on any field, including nested fields), <strong>secondary indexes</strong> (including compound, text, geospatial, and TTL indexes), <strong>aggregation pipeline</strong> (server-side data transformation), <strong>replication</strong> (Replica Sets for high availability), and <strong>sharding</strong> (horizontal partitioning across shards for massive scale). MongoDB uses a <strong>CP</strong> consistency model by default (strong consistency within a replica set).</p>
+        <h3>MongoDB vs RDBMS Terminology</h3>
+        <table>
+          <tr><th>RDBMS</th><th>MongoDB</th><th>Notes</th></tr>
+          <tr><td>Database</td><td>Database</td><td>Same concept; can have multiple per server</td></tr>
+          <tr><td>Table</td><td>Collection</td><td>No fixed schema; documents can differ</td></tr>
+          <tr><td>Row</td><td>Document</td><td>Stored as BSON; can contain arrays &amp; nested docs</td></tr>
+          <tr><td>Column</td><td>Field</td><td>No predefined set of fields</td></tr>
+          <tr><td>Primary Key</td><td>_id field</td><td>Auto-generated ObjectId by default</td></tr>
+          <tr><td>JOIN</td><td>$lookup (aggregation)</td><td>Embedding preferred over references</td></tr>
+          <tr><td>Index</td><td>Index</td><td>B-Tree, geospatial, text, hashed, TTL</td></tr>
+        </table>
+        <h3>Sample MongoDB Document</h3>
+        <div class="code">{
+  <span class="str">"_id"</span>: <span class="ty">ObjectId</span>(<span class="str">"507f1f77bcf86cd799439011"</span>),
+  <span class="str">"name"</span>: <span class="str">"Alice"</span>,
+  <span class="str">"age"</span>: <span class="num">28</span>,
+  <span class="str">"email"</span>: <span class="str">"alice@example.com"</span>,
+  <span class="str">"address"</span>: {
+    <span class="str">"city"</span>: <span class="str">"Chennai"</span>,
+    <span class="str">"zip"</span>: <span class="str">"600001"</span>
+  },
+  <span class="str">"skills"</span>: [<span class="str">"Python"</span>, <span class="str">"MongoDB"</span>, <span class="str">"Spark"</span>],
+  <span class="str">"createdAt"</span>: <span class="ty">ISODate</span>(<span class="str">"2024-01-15T10:30:00Z"</span>)
+}</div>
+        <div class="tip">Examiners expect you to list MongoDB's key features and map RDBMS concepts to MongoDB terms. The most important distinction: MongoDB is schema-less (schema-on-write is optional via validators), stores data as BSON (superset of JSON supporting additional types like ObjectId, Date, Binary), and favours denormalised embedding over normalised JOINs for performance. State that MongoDB defaults to CP in CAP classification.</div>
+      </div>
+    </div>
+
+    <!-- 2.2 -->
+    <div class="topic u2" id="mongodb_install">
+      <div class="t-hdr" onclick="openTopic(this)">
+        <span class="t-num">2.2</span>
+        <span class="t-title">Installation of MongoDB</span>
+        <span class="t-bdg">Setup</span>
+        <svg class="t-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+      </div>
+      <div class="t-body">
+        <div class="def u2">MongoDB installation involves configuring the mongod server daemon, the mongo/mongosh client shell, and optionally MongoDB Compass (GUI), followed by starting the service and verifying connectivity.</div>
+        <p>MongoDB can be installed on Linux (Ubuntu/Debian/RHEL), Windows, and macOS. The primary components are: <strong>mongod</strong> — the MongoDB daemon (server process), <strong>mongosh</strong> — the MongoDB Shell (interactive JavaScript/REPL client), <strong>mongodump/mongorestore</strong> — backup tools, and <strong>MongoDB Compass</strong> — a graphical IDE for schema exploration and query building.</p>
+        <h3>Installation on Ubuntu</h3>
+        <div class="code"><span class="cm"># 1. Import MongoDB public GPG key</span>
+<span class="fn">curl</span> -fsSL https://pgp.mongodb.com/server-7.0.asc | \
+  <span class="fn">sudo gpg</span> -o /usr/share/keyrings/mongodb-server-7.0.gpg --dearmor
+
+<span class="cm"># 2. Add MongoDB repository</span>
+<span class="kw">echo</span> <span class="str">"deb [ signed-by=... ] https://repo.mongodb.org/apt/ubuntu jammy/mongodb-org/7.0 multiverse"</span> | \
+  <span class="fn">sudo tee</span> /etc/apt/sources.list.d/mongodb-org-7.0.list
+
+<span class="cm"># 3. Install</span>
+<span class="fn">sudo apt-get update</span> &amp;&amp; <span class="fn">sudo apt-get install</span> -y mongodb-org
+
+<span class="cm"># 4. Start the service</span>
+<span class="fn">sudo systemctl start</span> mongod
+<span class="fn">sudo systemctl enable</span> mongod   <span class="cm"># auto-start on boot</span>
+
+<span class="cm"># 5. Verify</span>
+<span class="fn">sudo systemctl status</span> mongod
+<span class="fn">mongosh</span>                         <span class="cm"># connect via shell</span></div>
+        <h3>Key Configuration (mongod.conf)</h3>
+        <div class="code">storage:
+  dbPath: /var/lib/mongodb
+  journal:
+    enabled: <span class="kw">true</span>
+
+net:
+  port: <span class="num">27017</span>           <span class="cm"># default port</span>
+  bindIp: <span class="str">127.0.0.1</span>   <span class="cm"># listen on localhost only</span>
+
+security:
+  authorization: enabled  <span class="cm"># enable auth</span></div>
+        <div class="tip">For exam questions on installation, know the default port (27017), the data directory (/var/lib/mongodb on Linux), the config file location (/etc/mongod.conf), and that mongod is the server while mongosh is the client shell. Mention that MongoDB Compass provides a GUI alternative for managing collections visually.</div>
+      </div>
+    </div>
+
+    <!-- 2.3 -->
+    <div class="topic u2" id="mongodb_create">
+      <div class="t-hdr" onclick="openTopic(this)">
+        <span class="t-num">2.3</span>
+        <span class="t-title">Create Database, Collection and Documents</span>
+        <span class="t-bdg">DDL</span>
+        <svg class="t-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+      </div>
+      <div class="t-body">
+        <div class="def u2">In MongoDB, databases and collections are created implicitly upon first document insertion, or explicitly using use and createCollection() commands; documents are structured BSON objects inserted with insertOne() or insertMany().</div>
+        <p>MongoDB uses a <strong>lazy creation</strong> model: a database is created the moment you insert data into it, and a collection is created on first insert. This contrasts with SQL's <span class="mono">CREATE TABLE</span> DDL requirement. You can explicitly create collections with <span class="mono">db.createCollection()</span> when you need to set options like schema validation, capped size, or time-series configuration.</p>
+        <p>Every document automatically receives an <strong>_id</strong> field (primary key) if not supplied. The default value is a 12-byte <strong>ObjectId</strong> that encodes a 4-byte timestamp, 5-byte random value, and 3-byte incrementing counter — ensuring uniqueness across distributed nodes without coordination.</p>
+        <h3>Creating Databases, Collections &amp; Documents</h3>
+        <div class="code"><span class="cm">// Switch to (or create) a database</span>
+<span class="fn">use</span> university_db
+
+<span class="cm">// Explicitly create a collection with validation</span>
+<span class="fn">db</span>.<span class="fn">createCollection</span>(<span class="str">"students"</span>, {
+  validator: {
+    $jsonSchema: {
+      bsonType: <span class="str">"object"</span>,
+      required: [<span class="str">"name"</span>, <span class="str">"rollNo"</span>],
+      properties: {
+        name:   { bsonType: <span class="str">"string"</span> },
+        rollNo: { bsonType: <span class="str">"int"</span>,    minimum: <span class="num">1</span> },
+        cgpa:   { bsonType: <span class="str">"double"</span>, minimum: <span class="num">0</span>, maximum: <span class="num">10</span> }
+      }
+    }
+  }
+})
+
+<span class="cm">// Insert one document</span>
+<span class="fn">db</span>.students.<span class="fn">insertOne</span>({
+  name: <span class="str">"Karthik"</span>, rollNo: <span class="num">101</span>, dept: <span class="str">"CSE"</span>, cgpa: <span class="num">8.9</span>
+})
+
+<span class="cm">// Insert many documents at once</span>
+<span class="fn">db</span>.students.<span class="fn">insertMany</span>([
+  { name: <span class="str">"Priya"</span>,  rollNo: <span class="num">102</span>, dept: <span class="str">"IT"</span>,  cgpa: <span class="num">9.1</span> },
+  { name: <span class="str">"Rahul"</span>,  rollNo: <span class="num">103</span>, dept: <span class="str">"ECE"</span>, cgpa: <span class="num">7.8</span> },
+  { name: <span class="str">"Sneha"</span>,  rollNo: <span class="num">104</span>, dept: <span class="str">"CSE"</span>, cgpa: <span class="num">9.5</span> }
+])</div>
+        <h3>ObjectId Structure</h3>
+        <div class="formula">ObjectId = 12 bytes total
+  Bytes 0-3  : Unix timestamp (seconds since epoch)
+  Bytes 4-8  : Random machine/process identifier (5 bytes)
+  Bytes 9-11 : Incrementing counter (3 bytes)
+
+Benefit: Chronologically sortable + globally unique without central coordination</div>
+        <div class="tip">Know the difference between implicit and explicit collection creation in MongoDB. For schema validation questions, mention $jsonSchema validator. The ObjectId structure is frequently asked — memorise: 4-byte timestamp + 5-byte random + 3-byte counter = 12 bytes. Note that MongoDB's implicit database creation means <code>use newdb</code> does not create the DB until the first write.</div>
+      </div>
+    </div>
+
+    <!-- 2.4 -->
+    <div class="topic u2" id="mongodb_crud">
+      <div class="t-hdr" onclick="openTopic(this)">
+        <span class="t-num">2.4</span>
+        <span class="t-title">CRUD Operations</span>
+        <span class="t-bdg">Operations</span>
+        <svg class="t-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+      </div>
+      <div class="t-body">
+        <div class="def u2">CRUD (Create, Read, Update, Delete) operations in MongoDB are performed through the insertOne/insertMany, find/findOne, updateOne/updateMany, and deleteOne/deleteMany methods on collection objects within the mongo shell or a driver.</div>
+        <p><strong>Create</strong> uses <span class="mono">insertOne()</span> or <span class="mono">insertMany()</span>. <strong>Read</strong> uses <span class="mono">find()</span> (returns a cursor) or <span class="mono">findOne()</span> (returns first match). <strong>Update</strong> uses <span class="mono">updateOne()</span>, <span class="mono">updateMany()</span>, or <span class="mono">replaceOne()</span> with update operators like <span class="mono">$set</span>, <span class="mono">$inc</span>, <span class="mono">$push</span>, <span class="mono">$pull</span>. <strong>Delete</strong> uses <span class="mono">deleteOne()</span> or <span class="mono">deleteMany()</span>. The <span class="mono">upsert: true</span> option in update operations creates a document if no match exists.</p>
+        <h3>Complete CRUD Examples</h3>
+        <div class="code"><span class="cm">// ── CREATE ──────────────────────────────────────</span>
+<span class="fn">db</span>.students.<span class="fn">insertOne</span>({ name: <span class="str">"Asha"</span>, rollNo: <span class="num">105</span>, cgpa: <span class="num">8.2</span> })
+
+<span class="cm">// ── READ ─────────────────────────────────────────</span>
+<span class="fn">db</span>.students.<span class="fn">find</span>()                    <span class="cm">// all documents</span>
+<span class="fn">db</span>.students.<span class="fn">find</span>({ dept: <span class="str">"CSE"</span> })   <span class="cm">// filter</span>
+<span class="fn">db</span>.students.<span class="fn">findOne</span>({ rollNo: <span class="num">101</span> }) <span class="cm">// first match</span>
+<span class="fn">db</span>.students.<span class="fn">find</span>({}, { name: <span class="num">1</span>, cgpa: <span class="num">1</span>, _id: <span class="num">0</span> })  <span class="cm">// projection</span>
+
+<span class="cm">// ── UPDATE ───────────────────────────────────────</span>
+<span class="fn">db</span>.students.<span class="fn">updateOne</span>(
+  { rollNo: <span class="num">101</span> },                  <span class="cm">// filter</span>
+  { $set: { cgpa: <span class="num">9.0</span> } }          <span class="cm">// update operator</span>
+)
+<span class="fn">db</span>.students.<span class="fn">updateMany</span>(
+  { dept: <span class="str">"CSE"</span> },
+  { $inc: { cgpa: <span class="num">0.1</span> } }          <span class="cm">// increment all CSE cgpa by 0.1</span>
+)
+<span class="fn">db</span>.students.<span class="fn">updateOne</span>(
+  { rollNo: <span class="num">999</span> },
+  { $set: { name: <span class="str">"New"</span>, dept: <span class="str">"IT"</span> } },
+  { upsert: <span class="kw">true</span> }                  <span class="cm">// insert if not found</span>
+)
+
+<span class="cm">// ── DELETE ───────────────────────────────────────</span>
+<span class="fn">db</span>.students.<span class="fn">deleteOne</span>({ rollNo: <span class="num">105</span> })
+<span class="fn">db</span>.students.<span class="fn">deleteMany</span>({ cgpa: { $lt: <span class="num">7.0</span> } })  <span class="cm">// delete low cgpa</span></div>
+        <h3>Key Update Operators</h3>
+        <table>
+          <tr><th>Operator</th><th>Effect</th><th>Example</th></tr>
+          <tr><td>$set</td><td>Set or add a field</td><td><span class="mono">{$set: {cgpa: 9.0}}</span></td></tr>
+          <tr><td>$unset</td><td>Remove a field</td><td><span class="mono">{$unset: {address: ""}}</span></td></tr>
+          <tr><td>$inc</td><td>Increment numeric field</td><td><span class="mono">{$inc: {age: 1}}</span></td></tr>
+          <tr><td>$push</td><td>Append to array</td><td><span class="mono">{$push: {skills: "Spark"}}</span></td></tr>
+          <tr><td>$pull</td><td>Remove from array by value</td><td><span class="mono">{$pull: {skills: "Java"}}</span></td></tr>
+          <tr><td>$rename</td><td>Rename a field</td><td><span class="mono">{$rename: {email: "mail"}}</span></td></tr>
+          <tr><td>$mul</td><td>Multiply numeric field</td><td><span class="mono">{$mul: {price: 1.1}}</span></td></tr>
+        </table>
+        <div class="tip">A CRUD question will ask you to write MongoDB shell commands. Know the exact method names: insertOne vs insertMany; find (cursor) vs findOne (single doc); updateOne vs updateMany; deleteOne vs deleteMany. Always distinguish filter document (first arg) from update document (second arg with $ operators). The upsert option is a common trick question — it enables insert-or-update behaviour.</div>
+      </div>
+    </div>
+
+    <!-- 2.5 -->
+    <div class="topic u2" id="mongodb_query">
+      <div class="t-hdr" onclick="openTopic(this)">
+        <span class="t-num">2.5</span>
+        <span class="t-title">Query and Criteria</span>
+        <span class="t-bdg">Querying</span>
+        <svg class="t-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+      </div>
+      <div class="t-body">
+        <div class="def u2">MongoDB queries use a JSON-based filter document with comparison operators ($eq, $gt, $lt, $in, $regex), logical operators ($and, $or, $not, $nor), element operators ($exists, $type), and the aggregation pipeline for complex multi-stage transformations.</div>
+        <p>The find() method accepts two parameters: a <strong>filter document</strong> (which documents to return) and a <strong>projection document</strong> (which fields to include/exclude). Projection fields with value <span class="mono">1</span> are included; with <span class="mono">0</span> are excluded. You cannot mix inclusions and exclusions (except for _id).</p>
+        <p>MongoDB's <strong>Aggregation Pipeline</strong> allows chaining stages (<span class="mono">$match</span>, <span class="mono">$group</span>, <span class="mono">$sort</span>, <span class="mono">$project</span>, <span class="mono">$lookup</span>, <span class="mono">$unwind</span>, <span class="mono">$limit</span>, <span class="mono">$skip</span>) to perform SQL-like GROUP BY, JOINs, and transformations server-side. Sorting uses <span class="mono">sort({field: 1})</span> for ascending and <span class="mono">sort({field: -1})</span> for descending. Pagination uses <span class="mono">skip(n).limit(m)</span>.</p>
+        <h3>Query Examples</h3>
+        <div class="code"><span class="cm">// Comparison operators</span>
+<span class="fn">db</span>.students.<span class="fn">find</span>({ cgpa: { $gte: <span class="num">8.0</span>, $lte: <span class="num">9.5</span> } })  <span class="cm">// range</span>
+<span class="fn">db</span>.students.<span class="fn">find</span>({ dept: { $in: [<span class="str">"CSE"</span>, <span class="str">"IT"</span>] } })     <span class="cm">// in list</span>
+<span class="fn">db</span>.students.<span class="fn">find</span>({ name: { $regex: <span class="str">/^K/i</span> } })          <span class="cm">// regex</span>
+
+<span class="cm">// Logical operators</span>
+<span class="fn">db</span>.students.<span class="fn">find</span>({ $and: [{ dept: <span class="str">"CSE"</span> }, { cgpa: { $gt: <span class="num">8.5</span> } }] })
+<span class="fn">db</span>.students.<span class="fn">find</span>({ $or:  [{ dept: <span class="str">"CSE"</span> }, { dept: <span class="str">"IT"</span> }] })
+
+<span class="cm">// Element operators</span>
+<span class="fn">db</span>.students.<span class="fn">find</span>({ address: { $exists: <span class="kw">true</span> } })   <span class="cm">// has field</span>
+<span class="fn">db</span>.students.<span class="fn">find</span>({ skills: { $size: <span class="num">3</span> } })          <span class="cm">// array has 3 elements</span>
+
+<span class="cm">// Projection: include name & cgpa, exclude _id</span>
+<span class="fn">db</span>.students.<span class="fn">find</span>({ dept: <span class="str">"CSE"</span> }, { name: <span class="num">1</span>, cgpa: <span class="num">1</span>, _id: <span class="num">0</span> })
+
+<span class="cm">// Sort, Skip, Limit</span>
+<span class="fn">db</span>.students.<span class="fn">find</span>().<span class="fn">sort</span>({ cgpa: -<span class="num">1</span> }).<span class="fn">skip</span>(<span class="num">0</span>).<span class="fn">limit</span>(<span class="num">5</span>)  <span class="cm">// top 5</span>
+
+<span class="cm">// Aggregation Pipeline: average CGPA by department</span>
+<span class="fn">db</span>.students.<span class="fn">aggregate</span>([
+  { $match:  { cgpa: { $gte: <span class="num">7.0</span> } } },              <span class="cm">// filter</span>
+  { $group:  { _id: <span class="str">"$dept"</span>, avgCGPA: { $avg: <span class="str">"$cgpa"</span> }, count: { $sum: <span class="num">1</span> } } },
+  { $sort:   { avgCGPA: -<span class="num">1</span> } },                       <span class="cm">// sort desc</span>
+  { $project: { dept: <span class="str">"$_id"</span>, avgCGPA: <span class="num">1</span>, count: <span class="num">1</span>, _id: <span class="num">0</span> } }
+])</div>
+        <h3>Query Operators Reference</h3>
+        <table>
+          <tr><th>Category</th><th>Operator</th><th>Meaning</th></tr>
+          <tr><td>Comparison</td><td>$eq, $ne, $gt, $gte, $lt, $lte</td><td>Equal, not equal, greater, less comparisons</td></tr>
+          <tr><td>Set</td><td>$in, $nin</td><td>Value in / not in array</td></tr>
+          <tr><td>Logical</td><td>$and, $or, $not, $nor</td><td>Boolean combinations of conditions</td></tr>
+          <tr><td>Element</td><td>$exists, $type</td><td>Field existence; BSON type check</td></tr>
+          <tr><td>Array</td><td>$all, $elemMatch, $size</td><td>Array contains all; element matches; size equals</td></tr>
+          <tr><td>String</td><td>$regex, $text</td><td>Pattern match; full-text search</td></tr>
+          <tr><td>Aggregation</td><td>$match, $group, $sort, $project, $lookup, $unwind</td><td>Pipeline stages</td></tr>
+        </table>
+        <div class="tip">The aggregation pipeline is a high-value exam topic. Memorise the five most common stages: $match (filter), $group (aggregate), $sort (order), $project (reshape), $lookup (JOIN). Know that $match should come first for performance (uses indexes). For criteria questions, show both the implicit equality shorthand <code>{dept:"CSE"}</code> and the explicit <code>{dept:{$eq:"CSE"}}</code>.</div>
+      </div>
+    </div>
+
+    <!-- ══════════════════════════════════════════════════════
+         UNIT 3 — GRAPH DATABASE (Neo4j)
+    ══════════════════════════════════════════════════════ -->
+    <div class="sec-ban">
+      <span class="sec-num u3">Unit 3</span>
+      <span class="sec-title">Graph Database</span>
+      <div class="sec-line"></div>
+    </div>
+
+    <!-- 3.1 -->
+    <div class="topic u3" id="neo4j_overview">
+      <div class="t-hdr" onclick="openTopic(this)">
+        <span class="t-num">3.1</span>
+        <span class="t-title">Overview of Neo4j</span>
+        <span class="t-bdg">Concept</span>
+        <svg class="t-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+      </div>
+      <div class="t-body">
+        <div class="def u3">Neo4j is a native graph database management system that stores data as a property graph — a network of nodes (entities) and relationships (edges), each carrying typed labels and key-value properties — enabling highly efficient traversal of deeply connected data.</div>
+        <p>Neo4j was founded in 2007 by Emil Eifrem and is the world's leading graph database. Unlike relational databases that model relationships as foreign keys (requiring costly JOINs at query time), Neo4j stores relationships as first-class citizens in the data model, using pointer-based storage that enables constant-time relationship traversal regardless of graph size — a property called <strong>index-free adjacency</strong>.</p>
+        <p>The <strong>property graph model</strong> consists of: <strong>Nodes</strong> (entities, identified by labels like <span class="mono">:Person</span>, <span class="mono">:Movie</span>), <strong>Relationships</strong> (directed edges with a type like <span class="mono">:ACTED_IN</span>, <span class="mono">:FOLLOWS</span>), and <strong>Properties</strong> (key-value pairs on both nodes and relationships). This makes Neo4j ideal for use cases with complex, highly connected data such as social networks, recommendation engines, fraud detection, knowledge graphs, and routing problems.</p>
+        <h3>Use Case Comparison</h3>
+        <table>
+          <tr><th>Use Case</th><th>Why Graph DB Excels</th><th>RDBMS Pain Point</th></tr>
+          <tr><td>Social networks</td><td>Multi-hop friend-of-friend traversal in ms</td><td>Recursive JOINs slow exponentially</td></tr>
+          <tr><td>Fraud detection</td><td>Shared entity pattern matching in real-time</td><td>Complex multi-table joins miss patterns</td></tr>
+          <tr><td>Recommendation</td><td>"Users like you also bought..." via co-purchase graph</td><td>Collaborative filtering requires matrix operations</td></tr>
+          <tr><td>Knowledge graphs</td><td>Entity-relationship facts naturally model as graph</td><td>EAV tables are complex and slow</td></tr>
+          <tr><td>Route optimisation</td><td>Shortest path, Dijkstra natively supported</td><td>No built-in graph algorithms</td></tr>
+        </table>
+        <h3>Property Graph Model</h3>
+        <div class="g3">
+          <div class="card"><div class="c-lbl">Node</div><div class="c-val">Entity</div><div class="c-desc">(:Person {name:"Alice", age:30})<br>Labels identify type; properties store attributes.</div></div>
+          <div class="card"><div class="c-lbl">Relationship</div><div class="c-val">Edge (directed)</div><div class="c-desc">-[:KNOWS {since:2020}]-><br>Always has a direction and a type. Can also have properties.</div></div>
+          <div class="card"><div class="c-lbl">Property</div><div class="c-val">Key-Value pair</div><div class="c-desc">Stored on nodes AND relationships. Primitive types, arrays, null allowed.</div></div>
+        </div>
+        <div class="tip">Neo4j overview questions often ask what differentiates a graph DB from RDBMS. The key answer is index-free adjacency — relationships are stored as physical pointers, making traversal O(1) per hop rather than O(n log n) for a JOIN. Name real-world adopters: LinkedIn (connection graph), eBay (fraud detection), NASA (knowledge graph). State that Neo4j is ACID-compliant and uses a property graph model (not RDF).</div>
+      </div>
+    </div>
+
+    <!-- 3.2 -->
+    <div class="topic u3" id="neo4j_arch">
+      <div class="t-hdr" onclick="openTopic(this)">
+        <span class="t-num">3.2</span>
+        <span class="t-title">Neo4j Architecture</span>
+        <span class="t-bdg">Architecture</span>
+        <svg class="t-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+      </div>
+      <div class="t-body">
+        <div class="def u3">Neo4j's architecture is built around a native graph storage engine that uses fixed-size record stores for nodes and relationships, a page-cache for memory mapping, a write-ahead transaction log for ACID durability, and a causal clustering model for high availability.</div>
+        <p>Neo4j's storage engine is purpose-built for graphs. It maintains five separate store files: <strong>neostore.nodestore</strong> (fixed-size node records), <strong>neostore.relationshipstore</strong> (fixed-size relationship records maintaining doubly-linked list chains per node), <strong>neostore.propertystore</strong> (key-value property records), <strong>neostore.labeltokenstore</strong>, and <strong>neostore.relationshiptypestore</strong>. Because each node record contains a pointer to its first relationship, and each relationship record contains pointers to the next relationship for both its start and end nodes, graph traversal follows physical pointers — this is index-free adjacency.</p>
+        <p>For high availability, Neo4j Enterprise uses <strong>Causal Clustering</strong>: a Core cluster (typically 3+ nodes, Raft consensus, always consistent) handles writes, while Read Replicas asynchronously replicate data for read scaling. A <strong>Bolt</strong> binary protocol handles client connections, and the <strong>HTTP API</strong> allows RESTful access. The <strong>page cache</strong> maps the store files into RAM for performance.</p>
+        <h3>Neo4j Architecture Stack</h3>
+        <div class="flow">
+          <div class="fs">Bolt / HTTP Client</div><div class="fa">→</div>
+          <div class="fs">Cypher Query Engine</div><div class="fa">→</div>
+          <div class="fs">Transaction Manager (ACID)</div><div class="fa">→</div>
+          <div class="fs">Page Cache (RAM)</div><div class="fa">→</div>
+          <div class="fs">Native Graph Store (disk)</div>
+        </div>
+        <h3>Storage Layout — Index-Free Adjacency</h3>
+        <div class="formula">Node Record (fixed 15 bytes):
+  [inUse | nextRelId | nextPropId | labelField | extra]
+
+Relationship Record (fixed 34 bytes):
+  [inUse | firstNode | secondNode | relType |
+   firstPrevRelId | firstNextRelId |
+   secondPrevRelId | secondNextRelId | nextPropId]
+
+Traversal cost:
+  RDBMS JOIN: O(n log n)  [index lookup on foreign key]
+  Neo4j hop:  O(1)         [follow pointer in relationship record]</div>
+        <table>
+          <tr><th>Component</th><th>Role</th></tr>
+          <tr><td>Graph Engine</td><td>Native property graph storage; fixed-size records; pointer-based traversal</td></tr>
+          <tr><td>Cypher Engine</td><td>Parses/optimises/executes Cypher queries; cost-based query planner</td></tr>
+          <tr><td>Page Cache</td><td>Maps store files to RAM; LRU eviction; critical for performance</td></tr>
+          <tr><td>Transaction Log (WAL)</td><td>Write-Ahead Log for ACID durability; crash recovery</td></tr>
+          <tr><td>Causal Clustering</td><td>Raft consensus among Core servers; async replication to Read Replicas</td></tr>
+          <tr><td>Bolt Protocol</td><td>Binary protocol for client drivers; more efficient than HTTP</td></tr>
+        </table>
+        <div class="tip">Architecture questions focus on index-free adjacency (know the O(1) traversal cost explanation) and the storage format (fixed-size records with linked list chains). Mention that Neo4j is ACID-compliant — this differentiates it from AP NoSQL stores. For clustering, distinguish Core servers (write + read, strong consistency via Raft) from Read Replicas (read-only, eventual consistency).</div>
+      </div>
+    </div>
+
+    <!-- 3.3 -->
+    <div class="topic u3" id="cypher_basics">
+      <div class="t-hdr" onclick="openTopic(this)">
+        <span class="t-num">3.3</span>
+        <span class="t-title">Cypher Query Language</span>
+        <span class="t-bdg">Query Language</span>
+        <svg class="t-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+      </div>
+      <div class="t-body">
+        <div class="def u3">Cypher is Neo4j's declarative graph query language that uses ASCII-art pattern syntax to visually represent graph patterns — nodes as parentheses (), relationships as arrows --&gt; — allowing intuitive specification of traversal patterns, node/relationship creation, property updates, and deletion.</div>
+        <p>Cypher was designed to be readable: <span class="mono">(alice)-[:KNOWS]-&gt;(bob)</span> literally looks like the graph pattern it describes. It is declarative — you specify <em>what</em> pattern to find, not <em>how</em> to traverse. The query planner chooses execution strategy. Cypher has SQL-like clauses: <span class="mono">MATCH</span> (find patterns), <span class="mono">WHERE</span> (filter), <span class="mono">RETURN</span> (output), <span class="mono">CREATE</span>/<span class="mono">MERGE</span> (write), <span class="mono">SET</span>/<span class="mono">REMOVE</span> (update), <span class="mono">DELETE</span>/<span class="mono">DETACH DELETE</span> (remove).</p>
+        <p><span class="mono">MERGE</span> is the "get or create" operation — it matches an existing pattern or creates it if not found, similar to MongoDB's <span class="mono">upsert</span>. <span class="mono">DETACH DELETE</span> removes a node along with all its relationships (plain <span class="mono">DELETE</span> on a node with relationships throws an error). <span class="mono">WITH</span> chains subqueries and allows aggregation between clauses.</p>
+        <h3>Cypher Syntax Reference</h3>
+        <div class="code"><span class="cm">// Node pattern: (variable:Label {property: value})</span>
+<span class="cm">// Relationship: -[:TYPE {prop: val}]-> or <-[:TYPE]-</span>
+
+<span class="cm">// ── MATCH (read) ─────────────────────────────────────</span>
+<span class="kw">MATCH</span> (p:<span class="ty">Person</span>) <span class="kw">RETURN</span> p.name, p.age
+
+<span class="kw">MATCH</span> (p:<span class="ty">Person</span>)-[:<span class="ty">KNOWS</span>]-&gt;(friend:<span class="ty">Person</span>)
+<span class="kw">RETURN</span> p.name <span class="kw">AS</span> person, friend.name <span class="kw">AS</span> friend
+
+<span class="cm">// Filter with WHERE</span>
+<span class="kw">MATCH</span> (p:<span class="ty">Person</span>)
+<span class="kw">WHERE</span> p.age &gt; <span class="num">25</span> <span class="kw">AND</span> p.city = <span class="str">"Chennai"</span>
+<span class="kw">RETURN</span> p.name
+
+<span class="cm">// Variable-length path (1 to 3 hops)</span>
+<span class="kw">MATCH</span> (a:<span class="ty">Person</span> {name:<span class="str">"Alice"</span>})-[:<span class="ty">KNOWS</span>*1..3]-&gt;(b:<span class="ty">Person</span>)
+<span class="kw">RETURN</span> b.name
+
+<span class="cm">// Shortest path</span>
+<span class="kw">MATCH</span> p = <span class="fn">shortestPath</span>(
+  (a:<span class="ty">Person</span> {name:<span class="str">"Alice"</span>})-[:<span class="ty">KNOWS</span>*]-&gt;(b:<span class="ty">Person</span> {name:<span class="str">"Bob"</span>})
+)
+<span class="kw">RETURN</span> p
+
+<span class="cm">// Aggregation</span>
+<span class="kw">MATCH</span> (p:<span class="ty">Person</span>)-[:<span class="ty">ACTED_IN</span>]-&gt;(m:<span class="ty">Movie</span>)
+<span class="kw">RETURN</span> p.name, <span class="fn">COUNT</span>(m) <span class="kw">AS</span> movieCount
+<span class="kw">ORDER BY</span> movieCount <span class="kw">DESC</span>
+<span class="kw">LIMIT</span> <span class="num">10</span></div>
+        <h3>Cypher Clauses Summary</h3>
+        <table>
+          <tr><th>Clause</th><th>SQL Equivalent</th><th>Purpose</th></tr>
+          <tr><td>MATCH</td><td>FROM / JOIN</td><td>Find graph patterns</td></tr>
+          <tr><td>WHERE</td><td>WHERE</td><td>Filter matched patterns</td></tr>
+          <tr><td>RETURN</td><td>SELECT</td><td>Specify output</td></tr>
+          <tr><td>CREATE</td><td>INSERT</td><td>Create nodes/relationships</td></tr>
+          <tr><td>MERGE</td><td>INSERT OR UPDATE</td><td>Get or create pattern</td></tr>
+          <tr><td>SET / REMOVE</td><td>UPDATE / ALTER</td><td>Update properties/labels</td></tr>
+          <tr><td>DELETE / DETACH DELETE</td><td>DELETE</td><td>Remove nodes/relationships</td></tr>
+          <tr><td>WITH</td><td>Subquery / CTE</td><td>Chain query stages; pass results</td></tr>
+          <tr><td>OPTIONAL MATCH</td><td>LEFT JOIN</td><td>Include nodes even if pattern absent</td></tr>
+        </table>
+        <div class="tip">Cypher syntax is pattern-based — examiners test whether you can write the ASCII-art graph pattern correctly. Parentheses for nodes, square brackets for relationship types, arrows for direction. Know the difference between MATCH (must exist) and OPTIONAL MATCH (like LEFT JOIN). The variable-length path <code>*1..3</code> syntax is frequently tested. Mention that Cypher is now an ISO standard (GQL).</div>
+      </div>
+    </div>
+
+    <!-- 3.4 -->
+    <div class="topic u3" id="neo4j_nodes">
+      <div class="t-hdr" onclick="openTopic(this)">
+        <span class="t-num">3.4</span>
+        <span class="t-title">Create Nodes and Relationships</span>
+        <span class="t-bdg">DML</span>
+        <svg class="t-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+      </div>
+      <div class="t-body">
+        <div class="def u3">Nodes and relationships in Neo4j are created using the CREATE or MERGE Cypher clauses; nodes are identified by labels and properties, while relationships require a direction, a type, and references to existing start and end nodes.</div>
+        <p>A node can have multiple labels (e.g., <span class="mono">:Person:Employee</span>) and any number of properties. A relationship is always directed (though it can be queried in both directions with <span class="mono">-[:TYPE]-</span> without an arrow). Best practice is to use <span class="mono">MERGE</span> rather than <span class="mono">CREATE</span> when inserting data that might already exist — <span class="mono">MERGE</span> prevents duplicate nodes.</p>
+        <h3>Creating Nodes and Relationships</h3>
+        <div class="code"><span class="cm">// Create a single node with label and properties</span>
+<span class="kw">CREATE</span> (alice:<span class="ty">Person</span> {name: <span class="str">"Alice"</span>, age: <span class="num">30</span>, city: <span class="str">"Chennai"</span>})
+
+<span class="cm">// Create multiple nodes at once</span>
+<span class="kw">CREATE</span>
+  (bob:<span class="ty">Person</span>  {name: <span class="str">"Bob"</span>,  age: <span class="num">28</span>}),
+  (m1:<span class="ty">Movie</span>   {title: <span class="str">"Inception"</span>, year: <span class="num">2010</span>}),
+  (m2:<span class="ty">Movie</span>   {title: <span class="str">"Interstellar"</span>, year: <span class="num">2014</span>})
+
+<span class="cm">// Create a relationship between existing nodes</span>
+<span class="kw">MATCH</span> (a:<span class="ty">Person</span> {name:<span class="str">"Alice"</span>}), (b:<span class="ty">Person</span> {name:<span class="str">"Bob"</span>})
+<span class="kw">CREATE</span> (a)-[:<span class="ty">KNOWS</span> {since: <span class="num">2020</span>}]-&gt;(b)
+
+<span class="cm">// Create node + relationship in one statement</span>
+<span class="kw">CREATE</span> (carol:<span class="ty">Person</span> {name:<span class="str">"Carol"</span>})-[:<span class="ty">LIKES</span>]-&gt;(:<span class="ty">Movie</span> {title:<span class="str">"Dune"</span>})
+
+<span class="cm">// MERGE: get or create (prevents duplicates)</span>
+<span class="kw">MERGE</span> (p:<span class="ty">Person</span> {name:<span class="str">"Alice"</span>})
+<span class="kw">ON CREATE SET</span> p.createdAt = <span class="fn">datetime</span>()
+<span class="kw">ON MATCH  SET</span> p.lastSeen  = <span class="fn">datetime</span>()
+
+<span class="cm">// Add label and property to existing node</span>
+<span class="kw">MATCH</span> (p:<span class="ty">Person</span> {name:<span class="str">"Alice"</span>})
+<span class="kw">SET</span> p:<span class="ty">Employee</span>, p.company = <span class="str">"TechCorp"</span>
+
+<span class="cm">// Delete node and all its relationships</span>
+<span class="kw">MATCH</span> (p:<span class="ty">Person</span> {name:<span class="str">"Carol"</span>})
+<span class="kw">DETACH DELETE</span> p</div>
+        <h3>CREATE vs MERGE</h3>
+        <table>
+          <tr><th>Aspect</th><th>CREATE</th><th>MERGE</th></tr>
+          <tr><td>If pattern exists</td><td>Creates duplicate</td><td>Returns existing</td></tr>
+          <tr><td>If pattern absent</td><td>Creates new</td><td>Creates new</td></tr>
+          <tr><td>Use case</td><td>Bulk load of new unique data</td><td>Idempotent upsert</td></tr>
+          <tr><td>ON CREATE SET</td><td>Not applicable</td><td>Executes only when created</td></tr>
+          <tr><td>ON MATCH SET</td><td>Not applicable</td><td>Executes only when matched</td></tr>
+        </table>
+        <div class="tip">Exam questions often involve writing Cypher to build a small social graph. Always MATCH existing nodes before creating a relationship between them — you cannot create a relationship to a node that doesn't exist in the same CREATE. Use MERGE for idempotent data loading. Know that DETACH DELETE removes the node AND its relationships, while plain DELETE fails if the node has relationships.</div>
+      </div>
+    </div>
+
+    <!-- 3.5 -->
+    <div class="topic u3" id="neo4j_import">
+      <div class="t-hdr" onclick="openTopic(this)">
+        <span class="t-num">3.5</span>
+        <span class="t-title">Importing Data with Neo4j</span>
+        <span class="t-bdg">Data Loading</span>
+        <svg class="t-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+      </div>
+      <div class="t-body">
+        <div class="def u3">Neo4j supports multiple data import methods including LOAD CSV (for CSV files accessible via URL or local path), the neo4j-admin import tool (for bulk offline loading of billions of records), and APOC library procedures for JSON, XML, and API imports.</div>
+        <p><strong>LOAD CSV</strong> is the simplest method for importing structured data from CSV files. It reads a CSV file row by row and uses Cypher to create nodes and relationships for each row. It supports both local files (placed in the <span class="mono">import</span> directory) and HTTP/HTTPS URLs. For production bulk loads, the <strong>neo4j-admin database import</strong> command is vastly faster — it bypasses the transaction layer and writes directly to the store files, but requires the database to be offline.</p>
+        <p>The <strong>APOC (Awesome Procedures On Cypher)</strong> plugin provides hundreds of helper procedures, including <span class="mono">apoc.load.json</span>, <span class="mono">apoc.load.xml</span>, <span class="mono">apoc.periodic.iterate</span> (batched LOAD CSV for large files), and graph algorithms. Neo4j also has native connectors for Apache Spark (neo4j-connector-apache-spark) enabling bidirectional data transfer between Spark DataFrames and Neo4j.</p>
+        <h3>LOAD CSV Example</h3>
+        <div class="code"><span class="cm">// persons.csv: id,name,age,city</span>
+<span class="cm">// 1,Alice,30,Chennai</span>
+<span class="cm">// 2,Bob,28,Mumbai</span>
+
+<span class="cm">// Load CSV and create Person nodes</span>
+<span class="kw">LOAD CSV WITH HEADERS FROM</span> <span class="str">"file:///persons.csv"</span> <span class="kw">AS</span> row
+<span class="kw">MERGE</span> (p:<span class="ty">Person</span> {id: <span class="fn">toInteger</span>(row.id)})
+<span class="kw">SET</span> p.name = row.name,
+    p.age  = <span class="fn">toInteger</span>(row.age),
+    p.city = row.city
+
+<span class="cm">// relationships.csv: personId1,personId2,since</span>
+<span class="kw">LOAD CSV WITH HEADERS FROM</span> <span class="str">"file:///relationships.csv"</span> <span class="kw">AS</span> row
+<span class="kw">MATCH</span> (a:<span class="ty">Person</span> {id: <span class="fn">toInteger</span>(row.personId1)}),
+      (b:<span class="ty">Person</span> {id: <span class="fn">toInteger</span>(row.personId2)})
+<span class="kw">MERGE</span> (a)-[:<span class="ty">KNOWS</span> {since: <span class="fn">toInteger</span>(row.since)}]-&gt;(b)
+
+<span class="cm">// Large files: use APOC periodic iterate for batching</span>
+<span class="kw">CALL</span> <span class="fn">apoc.periodic.iterate</span>(
+  <span class="str">"LOAD CSV WITH HEADERS FROM 'file:///big.csv' AS row RETURN row"</span>,
+  <span class="str">"MERGE (p:Person {id: toInteger(row.id)}) SET p.name = row.name"</span>,
+  { batchSize: <span class="num">10000</span>, parallel: <span class="kw">true</span> }
+)</div>
+        <h3>Import Method Comparison</h3>
+        <table>
+          <tr><th>Method</th><th>Speed</th><th>DB State</th><th>Best For</th></tr>
+          <tr><td>LOAD CSV</td><td>~100K rows/min</td><td>Online (running)</td><td>Medium datasets; incremental loads</td></tr>
+          <tr><td>neo4j-admin import</td><td>Millions/min</td><td>Offline (stopped)</td><td>Initial bulk load of entire graph</td></tr>
+          <tr><td>APOC apoc.periodic.iterate</td><td>~1M rows/min</td><td>Online</td><td>Large CSVs with batching</td></tr>
+          <tr><td>Neo4j Spark Connector</td><td>Very high (distributed)</td><td>Online</td><td>ETL from Spark/Hadoop pipelines</td></tr>
+        </table>
+        <div class="tip">LOAD CSV is the standard exam answer for importing data. Know the WITH HEADERS clause (uses first row as column names), the file:/// prefix for local files, and the need to use toInteger()/toFloat() for type conversion since CSV values are strings. For performance, always create indexes on the MERGE properties before loading — this prevents O(n²) behaviour.</div>
+      </div>
+    </div>
+
+    <!-- ══════════════════════════════════════════════════════
+         UNIT 4 — MINING DATA STREAMS
+    ══════════════════════════════════════════════════════ -->
+    <div class="sec-ban">
+      <span class="sec-num u4">Unit 4</span>
+      <span class="sec-title">Mining Data Streams</span>
+      <div class="sec-line"></div>
+    </div>
+
+    <!-- 4.1 -->
+    <div class="topic u4" id="stream_concepts">
+      <div class="t-hdr" onclick="openTopic(this)">
+        <span class="t-num">4.1</span>
+        <span class="t-title">Stream Mining Concepts</span>
+        <span class="t-bdg">Concepts</span>
+        <svg class="t-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+      </div>
+      <div class="t-body">
+        <div class="def u4">Data stream mining is the process of extracting knowledge from continuous, high-speed, unbounded data flows — where each item can be inspected only once (or a small number of times), using limited memory and producing approximate results in real or near-real time.</div>
+        <p>A <strong>data stream</strong> is a continuous, potentially infinite sequence of data items arriving at high speed. Unlike stored datasets, streams cannot be freely re-read — processing must be done in a single pass or with severely limited memory. This fundamentally changes the algorithms: instead of exact answers, we seek <strong>approximate answers with bounded error</strong> and probabilistic guarantees.</p>
+        <p>Key challenges include: <strong>Volume</strong> (unbounded data, must discard or summarise), <strong>Velocity</strong> (must process each item in microseconds), <strong>Concept drift</strong> (statistical properties of the stream may change over time — a model trained on earlier data becomes stale). Solutions use <strong>sliding windows</strong> (process only the last N items or last T seconds), <strong>synopsis structures</strong> (compact summaries like sketches, histograms, samples), and <strong>landmark windows</strong> (from a fixed point to now).</p>
+        <h3>Stream Processing Models</h3>
+        <div class="g3">
+          <div class="card"><div class="c-lbl">Sliding Window</div><div class="c-val">Last N items</div><div class="c-desc">Maintain a buffer of the last N records. Drop old items as new ones arrive. Used in moving averages.</div></div>
+          <div class="card"><div class="c-lbl">Tumbling Window</div><div class="c-val">Fixed intervals</div><div class="c-desc">Non-overlapping fixed-time buckets (e.g., per minute). Count events in each bucket independently.</div></div>
+          <div class="card"><div class="c-lbl">Session Window</div><div class="c-val">Activity-based</div><div class="c-desc">Groups events within activity gaps. Session ends when no events for T seconds. Common in web analytics.</div></div>
+        </div>
+        <h3>Stream vs Batch Comparison</h3>
+        <table>
+          <tr><th>Property</th><th>Batch Processing</th><th>Stream Processing</th></tr>
+          <tr><td>Data state</td><td>Finite, stored dataset</td><td>Infinite, unbounded flow</td></tr>
+          <tr><td>Latency</td><td>Minutes to hours</td><td>Milliseconds to seconds</td></tr>
+          <tr><td>Passes over data</td><td>Multiple (random access)</td><td>One pass (single-scan)</td></tr>
+          <tr><td>Answer quality</td><td>Exact</td><td>Approximate (with error bounds)</td></tr>
+          <tr><td>Memory requirement</td><td>Scales with data size</td><td>Fixed / sub-linear (summaries)</td></tr>
+          <tr><td>Example tool</td><td>MapReduce, Hive</td><td>Spark Streaming, Flink, Kafka Streams</td></tr>
+        </table>
+        <div class="tip">Stream mining questions test the distinction from batch: single-pass constraint, approximate results, windowing strategies. Know the three window types (sliding, tumbling, session) with examples. Mention concept drift as a challenge unique to streams — the distribution shifts over time, making older models inaccurate. Reservoir sampling is a key single-pass technique for maintaining a random sample of a stream of unknown length.</div>
+      </div>
+    </div>
+
+    <!-- 4.2 -->
+    <div class="topic u4" id="spark_arch">
+      <div class="t-hdr" onclick="openTopic(this)">
+        <span class="t-num">4.2</span>
+        <span class="t-title">Spark Architecture &amp; Stream Data Model</span>
+        <span class="t-bdg">Architecture</span>
+        <svg class="t-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+      </div>
+      <div class="t-body">
+        <div class="def u4">Apache Spark is a unified, in-memory distributed computing engine with a master-worker architecture; its stream processing model (Spark Streaming / Structured Streaming) represents live data as a continuous sequence of micro-batches or as an unbounded table appended by incoming data.</div>
+        <p>Spark's architecture consists of a <strong>Driver Program</strong> running the main() function and creating a <strong>SparkContext</strong> (the entry point), a <strong>Cluster Manager</strong> (Standalone, YARN, Kubernetes, or Mesos) that allocates resources, and <strong>Executors</strong> — worker JVM processes on each node that execute tasks and store data in memory or disk. The driver divides the application into <strong>Jobs</strong> → <strong>Stages</strong> → <strong>Tasks</strong> based on the DAG of transformations.</p>
+        <p>Spark executes lazily: transformations on RDDs/DataFrames build a <strong>DAG (Directed Acyclic Graph)</strong> of operations and do nothing until an <strong>action</strong> (count(), collect(), save()) triggers execution. The <strong>DAG Scheduler</strong> analyses the DAG, divides it into stages separated by shuffle boundaries, and the <strong>Task Scheduler</strong> dispatches tasks to executors. In-memory processing (avoiding disk I/O between stages) is the primary reason Spark is 10-100× faster than MapReduce for iterative workloads.</p>
+        <h3>Spark Architecture</h3>
+        <div class="flow">
+          <div class="fs">Driver (SparkContext)</div><div class="fa">→</div>
+          <div class="fs">Cluster Manager (YARN/K8s)</div><div class="fa">→</div>
+          <div class="fs">Worker Node 1 (Executor)</div>
+          <div class="fa" style="width:100%;margin:4px 0"></div>
+          <div class="fs">Worker Node 2 (Executor)</div><div class="fa">→</div>
+          <div class="fs">Task Threads + Block Manager (cache)</div>
+        </div>
+        <h3>Spark Streaming: DStream vs Structured Streaming</h3>
+        <table>
+          <tr><th>Aspect</th><th>DStream (Legacy)</th><th>Structured Streaming (Current)</th></tr>
+          <tr><td>Abstraction</td><td>Sequence of RDDs (micro-batch)</td><td>Unbounded DataFrame/Table</td></tr>
+          <tr><td>API</td><td>RDD-based operations</td><td>DataFrame/SQL API</td></tr>
+          <tr><td>Latency</td><td>~500ms minimum (micro-batch)</td><td>ms (continuous) or micro-batch</td></tr>
+          <tr><td>Fault tolerance</td><td>RDD lineage</td><td>Checkpointing + Write-ahead log</td></tr>
+          <tr><td>Windowing</td><td>window(), reduceByKeyAndWindow()</td><td>window(), watermarks for late data</td></tr>
+          <tr><td>Example source</td><td>Kafka, socket, HDFS</td><td>Kafka, file streams, Delta Lake</td></tr>
+        </table>
+        <div class="formula">Spark Job Decomposition:
+  Application → 1 or more Jobs
+  Job         → 1 or more Stages  (split at shuffle/wide dependency)
+  Stage       → 1 or more Tasks   (one task per partition)
+
+  Wide transformation (shuffle): join(), groupBy(), reduceByKey()
+  Narrow transformation (no shuffle): map(), filter(), union()</div>
+        <div class="tip">Spark architecture is a high-mark topic. Draw the Driver → Cluster Manager → Executors diagram. Distinguish narrow transformations (no shuffle, pipelined within a stage) from wide transformations (shuffle, create stage boundary). The DAG is the key concept — Spark's lazy evaluation builds a DAG and optimises it before execution. For streaming, know that Structured Streaming models the stream as an unbounded table and uses watermarks to handle late-arriving data.</div>
+      </div>
+    </div>
+
+    <!-- 4.3 -->
+    <div class="topic u4" id="rdd">
+      <div class="t-hdr" onclick="openTopic(this)">
+        <span class="t-num">4.3</span>
+        <span class="t-title">RDD (Resilient Distributed Dataset)</span>
+        <span class="t-bdg">Core Abstraction</span>
+        <svg class="t-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+      </div>
+      <div class="t-body">
+        <div class="def u4">An RDD (Resilient Distributed Dataset) is Spark's fundamental, immutable, fault-tolerant distributed data structure — a read-only, partitioned collection of records that can be created from external data or by transforming another RDD, with lineage information enabling automatic reconstruction after node failure.</div>
+        <p>RDDs have five key properties: <strong>Resilient</strong> — fault-tolerant via lineage (DAG of transformations that can recreate lost partitions), <strong>Distributed</strong> — partitioned across cluster nodes, <strong>Dataset</strong> — a collection of records. RDDs are <strong>immutable</strong> — once created they cannot be modified; transformations produce new RDDs. They are <strong>lazily evaluated</strong> — transformations build a computation DAG but do nothing until an action is called.</p>
+        <p>RDDs support two types of operations: <strong>Transformations</strong> (lazy, return new RDD: map, filter, flatMap, reduceByKey, groupByKey, join, distinct, union) and <strong>Actions</strong> (trigger execution, return non-RDD: count, collect, take, save, reduce, foreach). <strong>Persistence</strong> (<span class="mono">persist()</span> or <span class="mono">cache()</span>) stores an RDD in memory across actions, critical for iterative algorithms like ML training.</p>
+        <h3>RDD Creation and Operations</h3>
+        <div class="code"><span class="kw">from</span> pyspark <span class="kw">import</span> <span class="ty">SparkContext</span>
+sc = <span class="ty">SparkContext</span>(<span class="str">"local"</span>, <span class="str">"RDD Demo"</span>)
+
+<span class="cm"># Create RDD from Python list</span>
+data = [<span class="num">1</span>, <span class="num">2</span>, <span class="num">3</span>, <span class="num">4</span>, <span class="num">5</span>, <span class="num">6</span>, <span class="num">7</span>, <span class="num">8</span>]
+rdd = sc.<span class="fn">parallelize</span>(data, numSlices=<span class="num">4</span>)
+
+<span class="cm"># Create RDD from HDFS file</span>
+lines = sc.<span class="fn">textFile</span>(<span class="str">"hdfs://namenode/data/input.txt"</span>)
+
+<span class="cm"># Transformations (lazy)</span>
+squared   = rdd.<span class="fn">map</span>(<span class="kw">lambda</span> x: x * x)         <span class="cm"># element-wise</span>
+evens     = rdd.<span class="fn">filter</span>(<span class="kw">lambda</span> x: x % <span class="num">2</span> == <span class="num">0</span>) <span class="cm"># filter</span>
+words     = lines.<span class="fn">flatMap</span>(<span class="kw">lambda</span> l: l.<span class="fn">split</span>()) <span class="cm"># flatten</span>
+pairs     = words.<span class="fn">map</span>(<span class="kw">lambda</span> w: (w, <span class="num">1</span>))        <span class="cm"># word count pairs</span>
+counts    = pairs.<span class="fn">reduceByKey</span>(<span class="kw">lambda</span> a, b: a + b)
+
+<span class="cm"># Caching for iterative use</span>
+counts.<span class="fn">cache</span>()   <span class="cm"># store in memory (MEMORY_ONLY)</span>
+counts.<span class="fn">persist</span>() <span class="cm"># MEMORY_ONLY is default</span>
+
+<span class="cm"># Actions (trigger execution)</span>
+<span class="fn">print</span>(counts.<span class="fn">count</span>())          <span class="cm"># number of elements</span>
+<span class="fn">print</span>(counts.<span class="fn">take</span>(<span class="num">5</span>))          <span class="cm"># first 5 elements</span>
+<span class="fn">print</span>(counts.<span class="fn">collect</span>())        <span class="cm"># all elements (be careful with large data!)</span>
+counts.<span class="fn">saveAsTextFile</span>(<span class="str">"hdfs://namenode/output"</span>)</div>
+        <h3>RDD Storage Levels</h3>
+        <table>
+          <tr><th>Storage Level</th><th>Memory</th><th>Disk</th><th>Deserialized</th><th>Best For</th></tr>
+          <tr><td>MEMORY_ONLY</td><td>Yes</td><td>No</td><td>Yes</td><td>Fast access; recompute if evicted</td></tr>
+          <tr><td>MEMORY_AND_DISK</td><td>Yes</td><td>Spill to disk</td><td>Yes</td><td>Large RDDs that don't fit in RAM</td></tr>
+          <tr><td>DISK_ONLY</td><td>No</td><td>Yes</td><td>No</td><td>Data too large for memory</td></tr>
+          <tr><td>MEMORY_ONLY_SER</td><td>Serialized</td><td>No</td><td>No</td><td>Smaller memory footprint; slower access</td></tr>
+          <tr><td>OFF_HEAP</td><td>Off-heap</td><td>No</td><td>Yes</td><td>Avoid GC pauses (Tachyon/Alluxio)</td></tr>
+        </table>
+        <div class="tip">RDD questions often ask: What does "Resilient" mean? Answer: fault-tolerance through lineage (not replication). What is the difference between transformation and action? Transformations are lazy (return new RDD), actions trigger computation (return value/side-effect). Emphasise that reduceByKey is preferred over groupByKey because it performs local aggregation (like a Combiner) before shuffling, reducing network traffic.</div>
+      </div>
+    </div>
+
+    <!-- 4.4 -->
+    <div class="topic u4" id="transformations">
+      <div class="t-hdr" onclick="openTopic(this)">
+        <span class="t-num">4.4</span>
+        <span class="t-title">Transformations</span>
+        <span class="t-bdg">Operations</span>
+        <svg class="t-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+      </div>
+      <div class="t-body">
+        <div class="def u4">Spark transformations are lazy operations applied to an RDD or DataFrame that produce a new RDD/DataFrame without triggering execution; they are classified as narrow (data processed within a single partition, no network shuffle) or wide (data redistributed across partitions via shuffle, causing a stage boundary).</div>
+        <p><strong>Narrow transformations</strong> allow pipelined execution within a stage because each output partition depends on at most one input partition. Examples: <span class="mono">map()</span>, <span class="mono">filter()</span>, <span class="mono">flatMap()</span>, <span class="mono">union()</span>, <span class="mono">sample()</span>. <strong>Wide transformations</strong> (also called shuffle transformations) require data to be redistributed — all records with the same key must end up on the same partition. Examples: <span class="mono">groupByKey()</span>, <span class="mono">reduceByKey()</span>, <span class="mono">join()</span>, <span class="mono">distinct()</span>, <span class="mono">sortBy()</span>. Wide transformations are expensive and should be minimised.</p>
+        <h3>Transformation Categories</h3>
+        <table>
+          <tr><th>Transformation</th><th>Type</th><th>Description</th><th>Example</th></tr>
+          <tr><td>map(f)</td><td>Narrow</td><td>Apply function f to each element</td><td>rdd.map(lambda x: x*2)</td></tr>
+          <tr><td>filter(f)</td><td>Narrow</td><td>Keep elements where f returns True</td><td>rdd.filter(lambda x: x>5)</td></tr>
+          <tr><td>flatMap(f)</td><td>Narrow</td><td>map + flatten (one-to-many)</td><td>rdd.flatMap(lambda l: l.split())</td></tr>
+          <tr><td>union(other)</td><td>Narrow</td><td>Concatenate two RDDs</td><td>rdd1.union(rdd2)</td></tr>
+          <tr><td>reduceByKey(f)</td><td>Wide</td><td>Aggregate values per key (with local combine)</td><td>pairs.reduceByKey(lambda a,b: a+b)</td></tr>
+          <tr><td>groupByKey()</td><td>Wide</td><td>Group all values per key (no local combine)</td><td>pairs.groupByKey()</td></tr>
+          <tr><td>sortByKey()</td><td>Wide</td><td>Sort RDD by key (triggers shuffle)</td><td>pairs.sortByKey()</td></tr>
+          <tr><td>join(other)</td><td>Wide</td><td>Inner join two pair RDDs by key</td><td>rdd1.join(rdd2)</td></tr>
+          <tr><td>distinct()</td><td>Wide</td><td>Remove duplicates (requires shuffle)</td><td>rdd.distinct()</td></tr>
+          <tr><td>coalesce(n)</td><td>Narrow (reduce)</td><td>Reduce partitions without full shuffle</td><td>rdd.coalesce(1)</td></tr>
+          <tr><td>repartition(n)</td><td>Wide</td><td>Redistribute to n partitions (full shuffle)</td><td>rdd.repartition(8)</td></tr>
+        </table>
+        <div class="formula">Narrow transformation — one-to-one or subset dependency:
+  partition_output[i] depends only on partition_input[i]
+  → Can be pipelined, no network I/O
+
+Wide transformation — all-to-all (shuffle) dependency:
+  partition_output[i] may depend on ALL partition_input[j]
+  → Cannot be pipelined; causes stage boundary in DAG
+  → Data serialised, sent over network, sorted, written to disk</div>
+        <div class="tip">Narrow vs wide is the single most important transformation concept. Always classify a transformation as narrow or wide and explain why. A key exam trap: groupByKey() transfers ALL values over the network, while reduceByKey() pre-aggregates locally (like a Combiner). For large datasets, use reduceByKey, aggregateByKey, or combineByKey instead of groupByKey — this can improve performance by orders of magnitude.</div>
+      </div>
+    </div>
+
+    <!-- 4.5 -->
+    <div class="topic u4" id="bloom_filters">
+      <div class="t-hdr" onclick="openTopic(this)">
+        <span class="t-num">4.5</span>
+        <span class="t-title">Bloom Filters</span>
+        <span class="t-bdg">Probabilistic</span>
+        <svg class="t-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+      </div>
+      <div class="t-body">
+        <div class="def u4">A Bloom filter is a space-efficient probabilistic data structure that answers set-membership queries in O(1) time and O(m) space by using k independent hash functions over a bit array of size m; it may produce false positives but never false negatives.</div>
+        <p>A Bloom filter works as follows: initialise an m-bit array to all zeros. To <strong>insert</strong> element x, compute k hash values h₁(x), h₂(x), ..., hₖ(x) and set those k bit positions to 1. To <strong>query</strong> element x, compute the same k hash values; if <em>all</em> k bits are 1, report "possibly in set"; if any bit is 0, report "definitely not in set." The filter never gives false negatives (no missing elements) but can give false positives (says "in set" when it's not), with probability controlled by the parameters m and k.</p>
+        <p>Bloom filters are widely used in big data systems: Apache Cassandra uses them to check if an SSTable file contains a key before doing a disk read; Apache HBase uses them to speed up Get operations; Spark uses them in join optimisations; web browsers (Google Chrome Safe Browsing) check URLs against malicious-site Bloom filters.</p>
+        <h3>Bloom Filter Mathematics</h3>
+        <div class="formula">Parameters:
+  n = expected number of elements to be inserted
+  m = number of bits in bit array
+  k = number of hash functions
+
+False Positive Probability (p):
+  p ≈ (1 - e^(-kn/m))^k
+
+Optimal number of hash functions:
+  k_opt = (m/n) × ln(2) ≈ 0.693 × (m/n)
+
+Optimal m for desired false positive rate p:
+  m = -n × ln(p) / (ln 2)²
+
+Example: n=1,000,000 elements, p=1% false positive rate
+  m = -1,000,000 × ln(0.01) / (ln 2)² ≈ 9,585,059 bits ≈ 1.14 MB
+  k = m/n × ln(2) ≈ 9.58 × 0.693 ≈ 6.64 → use k = 7</div>
+        <h3>Insert and Query Operations</h3>
+        <div class="code"><span class="cm"># Python Bloom Filter implementation</span>
+<span class="kw">import</span> hashlib
+
+<span class="kw">class</span> <span class="ty">BloomFilter</span>:
+    <span class="kw">def</span> <span class="fn">__init__</span>(self, size=<span class="num">1000</span>, num_hashes=<span class="num">7</span>):
+        self.size = size
+        self.num_hashes = num_hashes
+        self.bit_array = [<span class="num">0</span>] * size
+
+    <span class="kw">def</span> <span class="fn">_hashes</span>(self, item):
+        <span class="kw">return</span> [
+            <span class="fn">int</span>(hashlib.<span class="fn">md5</span>((item + <span class="fn">str</span>(i)).<span class="fn">encode</span>()).<span class="fn">hexdigest</span>(), <span class="num">16</span>) % self.size
+            <span class="kw">for</span> i <span class="kw">in</span> <span class="fn">range</span>(self.num_hashes)
+        ]
+
+    <span class="kw">def</span> <span class="fn">add</span>(self, item):
+        <span class="kw">for</span> idx <span class="kw">in</span> self.<span class="fn">_hashes</span>(item):
+            self.bit_array[idx] = <span class="num">1</span>
+
+    <span class="kw">def</span> <span class="fn">check</span>(self, item):
+        <span class="kw">return</span> <span class="fn">all</span>(self.bit_array[i] == <span class="num">1</span> <span class="kw">for</span> i <span class="kw">in</span> self.<span class="fn">_hashes</span>(item))
+
+bf = <span class="ty">BloomFilter</span>()
+bf.<span class="fn">add</span>(<span class="str">"alice@example.com"</span>)
+<span class="fn">print</span>(bf.<span class="fn">check</span>(<span class="str">"alice@example.com"</span>))  <span class="cm"># True (definitely added)</span>
+<span class="fn">print</span>(bf.<span class="fn">check</span>(<span class="str">"bob@example.com"</span>))    <span class="cm"># False (not added) - or True (false positive)</span></div>
+        <div class="tip">Bloom filter questions are highly quantitative — know the formula for false positive probability p ≈ (1 - e^{-kn/m})^k and the optimal k = (m/n) ln 2. The key statement is: Bloom filters have NO false negatives (if the filter says "no", the element is definitely not in the set) but MAY have false positives (if it says "yes", the element might not be in the set). This asymmetry makes them useful as a fast pre-filter before expensive disk lookups.</div>
+      </div>
+    </div>
+
+    <!-- 4.6 -->
+    <div class="topic u4" id="parallel_prog">
+      <div class="t-hdr" onclick="openTopic(this)">
+        <span class="t-num">4.6</span>
+        <span class="t-title">Parallel Programming in Spark</span>
+        <span class="t-bdg">Parallelism</span>
+        <svg class="t-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+      </div>
+      <div class="t-body">
+        <div class="def u4">Parallel programming in Spark exploits data parallelism — the same operation is applied concurrently to different partitions of the data on separate CPU cores and cluster nodes — achieved transparently through the RDD/DataFrame abstraction without explicit thread management by the user.</div>
+        <p>Spark's parallelism is data-driven: an RDD is divided into <strong>partitions</strong>, and each partition is processed independently by a <strong>task</strong> running on an executor core. The number of partitions determines the degree of parallelism. More partitions = more parallel tasks = better utilisation of large clusters, but too many small partitions create scheduler overhead. The recommended rule of thumb is 2-4 partitions per CPU core.</p>
+        <p>Key parallelism mechanisms: <strong>parallelize()</strong> creates an RDD from a local collection, distributing it across partitions. <strong>repartition(n)</strong> reshuffles data into n partitions (full shuffle). <strong>coalesce(n)</strong> reduces partitions with minimal shuffle. <strong>Broadcast variables</strong> efficiently distribute read-only large objects (e.g., lookup tables) to all executors without re-sending per task. <strong>Accumulators</strong> are distributed counters/sums that tasks can add to but only the driver can read.</p>
+        <h3>Parallel Programming Mechanisms</h3>
+        <div class="code"><span class="kw">from</span> pyspark.sql <span class="kw">import</span> <span class="ty">SparkSession</span>
+spark = <span class="ty">SparkSession</span>.<span class="fn">builder</span>.<span class="fn">appName</span>(<span class="str">"ParallelDemo"</span>).<span class="fn">getOrCreate</span>()
+sc = spark.sparkContext
+
+<span class="cm"># Control parallelism: 8 partitions</span>
+rdd = sc.<span class="fn">parallelize</span>(<span class="fn">range</span>(<span class="num">1000000</span>), numSlices=<span class="num">8</span>)
+<span class="fn">print</span>(<span class="str">"Partitions:"</span>, rdd.<span class="fn">getNumPartitions</span>())   <span class="cm"># 8</span>
+
+<span class="cm"># Broadcast variable: ship large lookup table once to all executors</span>
+country_map = {<span class="str">"IN"</span>: <span class="str">"India"</span>, <span class="str">"US"</span>: <span class="str">"USA"</span>, <span class="str">"GB"</span>: <span class="str">"UK"</span>}
+bc = sc.<span class="fn">broadcast</span>(country_map)
+result = rdd_of_codes.<span class="fn">map</span>(<span class="kw">lambda</span> code: bc.value.get(code, <span class="str">"Unknown"</span>))
+
+<span class="cm"># Accumulator: distributed counter</span>
+error_count = sc.<span class="fn">accumulator</span>(<span class="num">0</span>)
+
+<span class="kw">def</span> <span class="fn">process</span>(record):
+    <span class="kw">global</span> error_count
+    <span class="kw">if</span> <span class="str">"error"</span> <span class="kw">in</span> record:
+        error_count += <span class="num">1</span>
+    <span class="kw">return</span> record
+
+rdd.<span class="fn">foreach</span>(process)
+<span class="fn">print</span>(<span class="str">"Errors found:"</span>, error_count.value)</div>
+        <h3>Parallelism Tuning</h3>
+        <table>
+          <tr><th>Parameter</th><th>Effect</th><th>Recommendation</th></tr>
+          <tr><td>Number of partitions</td><td>Degree of parallelism</td><td>2-4 × number of CPU cores in cluster</td></tr>
+          <tr><td>spark.default.parallelism</td><td>Default partition count for shuffles</td><td>Set to num_executors × cores_per_executor × 2</td></tr>
+          <tr><td>Broadcast threshold</td><td>Tables smaller than this are auto-broadcast</td><td>spark.sql.autoBroadcastJoinThreshold=10MB</td></tr>
+          <tr><td>executor.memory</td><td>RAM per executor</td><td>Leave 10% for OS overhead</td></tr>
+        </table>
+        <div class="tip">For parallel programming questions, emphasise that Spark achieves parallelism through partitioning — tasks on different partitions run in parallel on different executor cores. Know broadcast variables (distribute read-only data to all executors once) vs accumulators (tasks write, driver reads — for counters/sums). A common performance question: "Why is this Spark job slow?" — answer with data skew (uneven partition sizes), too few partitions (under-utilisation), or too many small partitions (scheduler overhead).</div>
+      </div>
+    </div>
+
+    <!-- 4.7 -->
+    <div class="topic u4" id="dataframes_sql">
+      <div class="t-hdr" onclick="openTopic(this)">
+        <span class="t-num">4.7</span>
+        <span class="t-title">DataFrames and Spark SQL</span>
+        <span class="t-bdg">High-Level API</span>
+        <svg class="t-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+      </div>
+      <div class="t-body">
+        <div class="def u4">A Spark DataFrame is a distributed collection of data organised into named, typed columns — conceptually equivalent to a relational table or pandas DataFrame — processed through the Catalyst query optimiser and Tungsten execution engine for higher performance than raw RDDs; Spark SQL allows querying DataFrames using standard SQL.</div>
+        <p>DataFrames were introduced in Spark 1.3 to provide a higher-level API than RDDs. The <strong>Catalyst Optimiser</strong> analyses the logical plan, applies rule-based optimisations (predicate pushdown, constant folding, column pruning), and generates an optimised physical plan. The <strong>Tungsten Engine</strong> provides whole-stage code generation, converting the physical plan to bytecode that runs efficiently on JVM with reduced object overhead. This makes DataFrames significantly faster than RDD-based code for structured data.</p>
+        <p><strong>Datasets</strong> (Spark 1.6+) combine the type safety of RDDs with the optimisation benefits of DataFrames. In Python (PySpark), DataFrames and Datasets are unified — there is only DataFrame. Spark SQL allows running SQL queries on registered temporary views or permanent catalog tables, interchangeably with the DataFrame API.</p>
+        <h3>DataFrame Operations</h3>
+        <div class="code"><span class="kw">from</span> pyspark.sql <span class="kw">import</span> <span class="ty">SparkSession</span>
+<span class="kw">from</span> pyspark.sql.functions <span class="kw">import</span> col, avg, count, desc
+
+spark = <span class="ty">SparkSession</span>.<span class="fn">builder</span>.<span class="fn">appName</span>(<span class="str">"DFDemo"</span>).<span class="fn">getOrCreate</span>()
+
+<span class="cm"># Read from CSV</span>
+df = spark.read.<span class="fn">csv</span>(<span class="str">"hdfs:///students.csv"</span>, header=<span class="kw">True</span>, inferSchema=<span class="kw">True</span>)
+df.<span class="fn">printSchema</span>()
+
+<span class="cm"># DataFrame API operations</span>
+df.<span class="fn">filter</span>(<span class="fn">col</span>(<span class="str">"cgpa"</span>) >= <span class="num">8.0</span>).\
+   <span class="fn">groupBy</span>(<span class="str">"dept"</span>).\
+   <span class="fn">agg</span>(<span class="fn">avg</span>(<span class="str">"cgpa"</span>).<span class="fn">alias</span>(<span class="str">"avg_cgpa"</span>), <span class="fn">count</span>(<span class="str">"*"</span>).<span class="fn">alias</span>(<span class="str">"count"</span>)).\
+   <span class="fn">orderBy</span>(<span class="fn">desc</span>(<span class="str">"avg_cgpa"</span>)).\
+   <span class="fn">show</span>()
+
+<span class="cm"># Register as temp view and use SQL</span>
+df.<span class="fn">createOrReplaceTempView</span>(<span class="str">"students"</span>)
+result = spark.sql(<span class="str">"""
+    SELECT dept,
+           AVG(cgpa) AS avg_cgpa,
+           COUNT(*)  AS total
+    FROM   students
+    WHERE  cgpa >= 8.0
+    GROUP  BY dept
+    ORDER  BY avg_cgpa DESC
+"""</span>)
+result.<span class="fn">show</span>()
+
+<span class="cm"># Write to Parquet (columnar)</span>
+result.<span class="fn">write</span>.<span class="fn">parquet</span>(<span class="str">"hdfs:///output/dept_stats"</span>)</div>
+        <h3>RDD vs DataFrame vs Dataset</h3>
+        <table>
+          <tr><th>Feature</th><th>RDD</th><th>DataFrame</th><th>Dataset</th></tr>
+          <tr><td>Type safety</td><td>Yes (compile-time)</td><td>No (runtime errors)</td><td>Yes (Scala/Java only)</td></tr>
+          <tr><td>Optimisation</td><td>No Catalyst</td><td>Full Catalyst + Tungsten</td><td>Full Catalyst + Tungsten</td></tr>
+          <tr><td>API</td><td>Functional (map/filter)</td><td>Relational + SQL</td><td>Functional + Relational</td></tr>
+          <tr><td>Performance</td><td>Baseline</td><td>Faster (code gen)</td><td>Fastest (type-safe + optimised)</td></tr>
+          <tr><td>Serialisation</td><td>Java/Kryo</td><td>Tungsten binary format</td><td>Encoder-based</td></tr>
+          <tr><td>Language</td><td>All</td><td>All</td><td>Scala/Java</td></tr>
+        </table>
+        <div class="tip">DataFrame questions often ask you to compare with RDD. Key points: DataFrames use the Catalyst optimiser (query plan optimisation) and Tungsten execution engine (memory management, code generation) — this makes them faster than RDDs for structured data. Spark SQL queries and DataFrame API produce the same execution plan — they are interchangeable. Know how to create a temp view and run SQL on it.</div>
+      </div>
+    </div>
+
+    <!-- ══════════════════════════════════════════════════════
+         UNIT 5 — DATABASE INTEGRATION
+    ══════════════════════════════════════════════════════ -->
+    <div class="sec-ban">
+      <span class="sec-num u5">Unit 5</span>
+      <span class="sec-title">Database Integration</span>
+      <div class="sec-line"></div>
+    </div>
+
+    <!-- 5.1 -->
+    <div class="topic u5" id="db_integration_intro">
+      <div class="t-hdr" onclick="openTopic(this)">
+        <span class="t-num">5.1</span>
+        <span class="t-title">Database Integration: Importance, Types &amp; Complexity</span>
+        <span class="t-bdg">Concepts</span>
+        <svg class="t-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+      </div>
+      <div class="t-body">
+        <div class="def u5">Database integration is the process of combining data from multiple heterogeneous, autonomous data sources into a unified, coherent view or repository, enabling applications to query and analyse data as if it resided in a single, consistent system.</div>
+        <p>Modern enterprises operate dozens to hundreds of disconnected data silos: relational databases (Oracle, MySQL), NoSQL stores (MongoDB, Cassandra), legacy mainframe flat files, SaaS applications (Salesforce, SAP), cloud data warehouses (Snowflake, BigQuery), and streaming platforms (Kafka). Integration is essential for <strong>enterprise analytics</strong> (360° customer view), <strong>operational intelligence</strong> (real-time dashboards across systems), <strong>regulatory compliance</strong> (unified audit trails), and <strong>AI/ML training</strong> (assembling feature sets from multiple sources).</p>
+        <p>The complexity of integration is driven by three dimensions: <strong>Syntactic heterogeneity</strong> (different data formats — CSV, JSON, XML, Avro, Parquet), <strong>Structural heterogeneity</strong> (different schemas — a "Customer" table in System A may have different columns than in System B), and <strong>Semantic heterogeneity</strong> (different meanings — "revenue" means gross revenue in one system and net revenue in another). Semantic heterogeneity is the hardest to resolve automatically and often requires human expert knowledge or ontologies.</p>
+        <h3>Types of Integration</h3>
+        <table>
+          <tr><th>Integration Type</th><th>Mechanism</th><th>Latency</th><th>Example</th></tr>
+          <tr><td>Federated / Virtual</td><td>Query-time mediation; no data movement</td><td>On-demand</td><td>Apache Drill, Presto, Trino</td></tr>
+          <tr><td>Materialised / Warehouse</td><td>ETL/ELT moves data to central store</td><td>Batch (hours/days)</td><td>Snowflake, Redshift DWH</td></tr>
+          <tr><td>Data Lake</td><td>Raw data stored as-is; schema on read</td><td>Batch/stream</td><td>AWS S3 + Glue, Azure Data Lake</td></tr>
+          <tr><td>Real-time / Streaming</td><td>CDC or event streaming synchronises data</td><td>Seconds/milliseconds</td><td>Kafka + Debezium CDC</td></tr>
+          <tr><td>API / Microservice</td><td>Each service exposes data via API</td><td>Real-time</td><td>REST/GraphQL API mesh</td></tr>
+        </table>
+        <h3>Complexity Dimensions</h3>
+        <div class="g3">
+          <div class="card"><div class="c-lbl">Syntactic</div><div class="c-val">Format conflicts</div><div class="c-desc">Different encoding, file formats, protocols. Solved by format parsers and converters.</div></div>
+          <div class="card"><div class="c-lbl">Structural</div><div class="c-val">Schema conflicts</div><div class="c-desc">Naming conflicts, missing attributes, different granularity. Solved by schema mapping.</div></div>
+          <div class="card"><div class="c-lbl">Semantic</div><div class="c-val">Meaning conflicts</div><div class="c-desc">Same name, different meaning (or vice versa). Solved by ontologies and data stewardship.</div></div>
+        </div>
+        <div class="tip">Expect questions asking you to classify types of integration (virtual vs materialised) and the three dimensions of heterogeneity. Virtual integration avoids data duplication but has higher query latency; materialised integration (data warehouse) has lower query latency but higher storage cost and staleness. Semantic heterogeneity is the hardest challenge — it requires human domain knowledge or ontology-based reasoning.</div>
+      </div>
+    </div>
+
+    <!-- 5.2 -->
+    <div class="topic u5" id="etl">
+      <div class="t-hdr" onclick="openTopic(this)">
+        <span class="t-num">5.2</span>
+        <span class="t-title">ETL (Extract, Transform, Load)</span>
+        <span class="t-bdg">Process</span>
+        <svg class="t-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+      </div>
+      <div class="t-body">
+        <div class="def u5">ETL (Extract, Transform, Load) is a data integration process that extracts raw data from heterogeneous source systems, applies business logic transformations (cleansing, formatting, enrichment, aggregation) in a staging area, and loads the processed data into a target data warehouse or data mart for analytics.</div>
+        <p>The <strong>Extract</strong> phase retrieves data from sources — relational databases (via JDBC/SQL), flat files (CSV, JSON), APIs, message queues, or cloud services. It can be full extraction (copy everything) or incremental extraction (only changed records, using timestamps or CDC). The <strong>Transform</strong> phase applies data quality rules (deduplication, null handling), business logic (currency conversions, aggregation, surrogate key generation), and schema mapping. The <strong>Load</strong> phase writes transformed data to the target — either full load (truncate and reload) or incremental append.</p>
+        <p><strong>ELT</strong> (Extract, Load, Transform) is a modern variant where raw data is first loaded into a scalable cloud data warehouse (Snowflake, BigQuery), and transformations are applied using the warehouse's own SQL engine. This is preferred when the target has massive computation capacity and transformation logic is SQL-friendly. Tools like <strong>dbt (data build tool)</strong> implement ELT using version-controlled SQL models.</p>
+        <h3>ETL vs ELT</h3>
+        <table>
+          <tr><th>Aspect</th><th>ETL</th><th>ELT</th></tr>
+          <tr><td>Transform location</td><td>Staging/middleware server</td><td>Target data warehouse</td></tr>
+          <tr><td>Raw data in DW</td><td>No (only clean data)</td><td>Yes (raw + clean)</td></tr>
+          <tr><td>Scalability</td><td>Limited by ETL server</td><td>Scales with DW compute</td></tr>
+          <tr><td>Flexibility</td><td>Must re-run ETL to re-transform</td><td>Re-run SQL on already-loaded raw data</td></tr>
+          <tr><td>Latency</td><td>Higher (transform before load)</td><td>Lower (load first, transform later)</td></tr>
+          <tr><td>Tools</td><td>Informatica, Talend, SSIS, Spark</td><td>dbt, BigQuery, Snowflake, Fivetran</td></tr>
+        </table>
+        <h3>ETL Pipeline Flow</h3>
+        <div class="flow">
+          <div class="fs">Source Systems (OLTP DBs, APIs, Files)</div><div class="fa">→</div>
+          <div class="fs">Extract (JDBC/Sqoop/API)</div><div class="fa">→</div>
+          <div class="fs">Staging Area (raw copy)</div><div class="fa">→</div>
+          <div class="fs">Transform (cleanse/map/aggregate)</div><div class="fa">→</div>
+          <div class="fs">Target DW / Data Mart</div><div class="fa">→</div>
+          <div class="fs">BI / Reports</div>
+        </div>
+        <h3>Common Transformation Operations</h3>
+        <div class="g2">
+          <div class="card"><div class="c-lbl">Data Cleansing</div><div class="c-val">Quality fixes</div><div class="c-desc">Null imputation, deduplication, outlier removal, encoding standardisation (UTF-8).</div></div>
+          <div class="card"><div class="c-lbl">Schema Mapping</div><div class="c-val">Structure alignment</div><div class="c-desc">Map source columns to target schema. Handle name conflicts, split/merge columns.</div></div>
+          <div class="card"><div class="c-lbl">Aggregation</div><div class="c-val">Summarisation</div><div class="c-desc">Roll-up daily transactions to monthly totals; compute KPIs from raw events.</div></div>
+          <div class="card"><div class="c-lbl">Enrichment</div><div class="c-val">Value addition</div><div class="c-desc">Join with reference data (zip→city), add derived fields (age from birthdate), lookup currency conversion.</div></div>
+        </div>
+        <div class="tip">ETL questions test the three-phase definition with examples. The key exam contrast is ETL vs ELT: in ETL, data is transformed before entering the warehouse (server-side transform); in ELT, raw data goes in first and transformations happen inside the warehouse (SQL-based). Mention change data capture (CDC) as an efficient incremental extraction technique — it reads database transaction logs to capture only changed rows.</div>
+      </div>
+    </div>
+
+    <!-- 5.3 -->
+    <div class="topic u5" id="data_lakes">
+      <div class="t-hdr" onclick="openTopic(this)">
+        <span class="t-num">5.3</span>
+        <span class="t-title">Data Lakes</span>
+        <span class="t-bdg">Architecture</span>
+        <svg class="t-chev" onclick="openTopic(this)" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+      </div>
+      <div class="t-body">
+        <div class="def u5">A data lake is a centralised repository that stores all structured, semi-structured, and unstructured data at any scale in its raw, native format, applying schema and transformations only when data is read (schema-on-read), enabling diverse analytics without prior schema commitment.</div>
+        <p>The data lake concept was coined by James Dixon (Pentaho CTO) in 2010 as a contrast to the "data mart" analogy — a lake stores water in its natural state rather than bottling it for specific use. The fundamental shift is <strong>schema-on-read</strong>: data is stored as-is and interpreted at query time, contrasting with the data warehouse's <strong>schema-on-write</strong> (data must conform to a predefined schema before loading). This makes data lakes far more flexible but also more prone to becoming "data swamps" without proper governance.</p>
+        <p>A well-governed data lake uses a <strong>medallion architecture</strong> (or multi-zone approach): <strong>Bronze layer</strong> (raw ingestion — exact copy of source data, immutable), <strong>Silver layer</strong> (validated and cleansed data — deduplicated, type-cast, null-handled), and <strong>Gold layer</strong> (business-level aggregates — ready for BI, ML). Technologies like <strong>Delta Lake</strong> (Databricks), <strong>Apache Iceberg</strong>, and <strong>Apache Hudi</strong> add ACID transactions and schema evolution to data lakes, creating "Lakehouse" architectures.</p>
+        <h3>Data Lake vs Data Warehouse</h3>
+        <table>
+          <tr><th>Property</th><th>Data Lake</th><th>Data Warehouse</th></tr>
+          <tr><td>Data types</td><td>All: structured, semi, unstructured</td><td>Primarily structured / relational</td></tr>
+          <tr><td>Schema</td><td>Schema-on-read (defined at query)</td><td>Schema-on-write (defined before load)</td></tr>
+          <tr><td>Storage format</td><td>Raw (CSV, JSON, Parquet, images)</td><td>Columnar (Parquet, ORC, proprietary)</td></tr>
+          <tr><td>Users</td><td>Data scientists, engineers</td><td>Business analysts, executives</td></tr>
+          <tr><td>Agility</td><td>High (add new data sources easily)</td><td>Low (requires schema change)</td></tr>
+          <tr><td>Query performance</td><td>Slower (no pre-aggregation)</td><td>Faster (optimised, indexed, pre-agg)</td></tr>
+          <tr><td>Cost</td><td>Low (commodity object store)</td><td>Higher (specialised appliances)</td></tr>
+          <tr><td>Examples</td><td>AWS S3, Azure ADLS, GCS</td><td>Snowflake, Redshift, BigQuery</td></tr>
+        </table>
+        <h3>Medallion Architecture</h3>
+        <div class="flow">
+          <div class="fs">Sources (DBs, APIs, Files)</div><div class="fa">→</div>
+          <div class="fs">Bronze Layer (raw, immutable)</div><div class="fa">→</div>
+          <div class="fs">Silver Layer (cleansed, validated)</div><div class="fa">→</div>
+          <div class="fs">Gold Layer (business aggregates)</div><div class="fa">→</div>
+          <div class="fs">BI / ML Consumption</div>
+        </div>
+        <div class="tip">Data lake vs data warehouse is a classic exam comparison. The single most important difference: schema-on-read (lake) vs schema-on-write (warehouse). Mention that without governance, data lakes become "data swamps" — data with no metadata, no lineage, no quality guarantees. The Lakehouse pattern (Delta Lake, Iceberg) attempts to combine the best of both: low-cost object store with ACID transactions and schema enforcement.</div>
+      </div>
+    </div>
+
+    <!-- 5.4 -->
+    <div class="topic u5" id="schema_extraction">
+      <div class="t-hdr" onclick="openTopic(this)">
+        <span class="t-num">5.4</span>
+        <span class="t-title">Schema Extraction Approaches</span>
+        <span class="t-bdg">Technique</span>
+        <svg class="t-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+      </div>
+      <div class="t-body">
+        <div class="def u5">Schema extraction (also called schema discovery or schema inference) is the process of automatically deriving the structural description of data from its content or metadata, used when the schema is missing, partially defined, or needs to be reverse-engineered from existing data sources.</div>
+        <p>For relational databases, schema extraction queries the <strong>information schema</strong> (<span class="mono">INFORMATION_SCHEMA.TABLES</span>, <span class="mono">INFORMATION_SCHEMA.COLUMNS</span>) or system catalogs (<span class="mono">pg_catalog</span> in PostgreSQL) to retrieve table names, column names, data types, primary keys, foreign keys, and constraints. For NoSQL databases, schema extraction is more complex since documents can differ — tools analyse a sample of documents to infer a common schema and detect optional vs required fields.</p>
+        <p>For semi-structured data (JSON, XML), three main approaches exist: <strong>Inductive inference</strong> (examine many instances, infer patterns — e.g., JSON Schema inference in Spark's <span class="mono">inferSchema=True</span>), <strong>Clustering-based</strong> (group structurally similar documents into clusters, derive schema per cluster), and <strong>Schema-on-read</strong> (no extraction; interpret structure at query time using a flexible parser). For unstructured data, NLP-based <strong>information extraction</strong> techniques identify entities and relationships.</p>
+        <h3>Schema Extraction Approaches</h3>
+        <table>
+          <tr><th>Approach</th><th>Data Type</th><th>Technique</th><th>Tool / Example</th></tr>
+          <tr><td>Metadata querying</td><td>Relational DB</td><td>Query INFORMATION_SCHEMA, system catalogs</td><td>SQL, Apache Atlas</td></tr>
+          <tr><td>Inductive inference</td><td>JSON / XML</td><td>Analyse sample; infer field types/optionality</td><td>Spark inferSchema, JSON Schema tools</td></tr>
+          <tr><td>Statistical profiling</td><td>CSV / tabular</td><td>Compute type frequencies, cardinality, null %</td><td>Apache Griffin, Great Expectations</td></tr>
+          <tr><td>Document clustering</td><td>MongoDB</td><td>Cluster similar documents; derive per-cluster schema</td><td>MongoSchemaCrawler</td></tr>
+          <tr><td>NLP extraction</td><td>Unstructured text</td><td>Named entity recognition; relation extraction</td><td>spaCy, Stanford NER, OpenIE</td></tr>
+        </table>
+        <div class="formula">Schema Inference Algorithm (simplified):
+  Input: Collection of N JSON documents
+  1. For each document d_i:
+       Extract set of (path, type) pairs
+  2. Merge across all documents:
+       For each path:
+         type = most common type
+         optional = (count < N)  /* field missing in some docs */
+  3. Output: Inferred JSON Schema with required/optional fields</div>
+        <div class="tip">Schema extraction questions may ask about INFORMATION_SCHEMA tables or the challenges of schema inference for NoSQL. Key points: relational DBs have explicit schema (easy to extract), document DBs have implicit schema (must infer from data), and unstructured data has no schema (requires NLP or ML). Mention Apache Atlas as a metadata management tool that maintains a schema registry and data lineage graph for enterprise data governance.</div>
+      </div>
+    </div>
+
+    <!-- 5.5 -->
+    <div class="topic u5" id="integration_framework">
+      <div class="t-hdr" onclick="openTopic(this)">
+        <span class="t-num">5.5</span>
+        <span class="t-title">Data Integration Framework</span>
+        <span class="t-bdg">Framework</span>
+        <svg class="t-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+      </div>
+      <div class="t-body">
+        <div class="def u5">A data integration framework is a structured architecture comprising metadata repositories, data mapping and transformation engines, orchestration workflows, data quality monitors, and governance controls that together enable reliable, scalable, and auditable movement and unification of data across an enterprise.</div>
+        <p>A modern data integration framework provides: a <strong>Connector Library</strong> (pre-built connectors for hundreds of source and target systems), a <strong>Metadata Catalogue</strong> (searchable inventory of all data assets with lineage), a <strong>Mapping Engine</strong> (maps source fields to target fields using visual or code-based interfaces), a <strong>Transformation Runtime</strong> (Spark, Flink, or SQL engine for executing transformations), an <strong>Orchestration Engine</strong> (Apache Airflow, Apache Oozie for scheduling and dependency management), a <strong>Data Quality Engine</strong> (validation rules, anomaly detection), and a <strong>Lineage Tracker</strong> (captures end-to-end data flow for audit and debugging).</p>
+        <h3>Major Integration Framework Components</h3>
+        <div class="g2">
+          <div class="card"><div class="c-lbl">Apache Airflow</div><div class="c-val">Orchestration</div><div class="c-desc">Python-based DAG scheduler. Triggers ETL jobs, monitors pipeline health, handles retries and dependencies.</div></div>
+          <div class="card"><div class="c-lbl">Apache Kafka</div><div class="c-val">Streaming Integration</div><div class="c-desc">Distributed event streaming platform. Decouples producers and consumers; enables real-time integration.</div></div>
+          <div class="card"><div class="c-lbl">Apache Atlas</div><div class="c-val">Governance &amp; Lineage</div><div class="c-desc">Metadata management for Hadoop ecosystem. Tracks data lineage, schema, classification, and access policies.</div></div>
+          <div class="card"><div class="c-lbl">Apache NiFi</div><div class="c-val">Data Flow</div><div class="c-desc">Visual dataflow tool. Drag-and-drop pipeline builder for routing, transforming, and integrating data streams.</div></div>
+        </div>
+        <h3>Integration Architecture Patterns</h3>
+        <table>
+          <tr><th>Pattern</th><th>Description</th><th>Trade-off</th></tr>
+          <tr><td>Hub-and-Spoke</td><td>Central hub mediates all source-target connections</td><td>Single point of failure; easy to manage</td></tr>
+          <tr><td>Point-to-Point</td><td>Direct connection between each source-target pair</td><td>Simple; scales poorly (n² connections)</td></tr>
+          <tr><td>Enterprise Service Bus (ESB)</td><td>Middleware bus for message routing and transformation</td><td>Decoupled; can become a bottleneck</td></tr>
+          <tr><td>Event-Driven (Kafka)</td><td>All systems publish/subscribe via event streams</td><td>Highly decoupled; complex to debug</td></tr>
+          <tr><td>Data Mesh</td><td>Distributed ownership; each domain owns its data products</td><td>Scalable; requires strong governance</td></tr>
+        </table>
+        <div class="tip">Integration framework questions often ask you to name components and their roles. The key components are: orchestration (Airflow for scheduling), metadata (Atlas for lineage and cataloguing), transformation (Spark), and streaming (Kafka). For architectural patterns, contrast the simplicity of hub-and-spoke with the complexity-but-scalability of event-driven (Kafka). Mention data mesh as the emerging paradigm for large-scale decentralised data ownership.</div>
+      </div>
+    </div>
+
+    <!-- 5.6 -->
+    <div class="topic u5" id="semantic_integration">
+      <div class="t-hdr" onclick="openTopic(this)">
+        <span class="t-num">5.6</span>
+        <span class="t-title">Semantic Integration</span>
+        <span class="t-bdg">Semantics</span>
+        <svg class="t-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+      </div>
+      <div class="t-body">
+        <div class="def u5">Semantic integration resolves the semantic heterogeneity between data sources by establishing shared, machine-interpretable meanings for data elements — using ontologies, controlled vocabularies, and semantic mapping — enabling systems to understand data equivalences that cannot be resolved by structural or syntactic alignment alone.</div>
+        <p>Syntactic and structural integration can be automated with sufficient data samples, but <strong>semantic heterogeneity</strong> requires understanding the intended meaning of data. Classic conflicts include: <strong>homonyms</strong> (same name, different meaning — "deposit" in a bank vs geology), <strong>synonyms</strong> (different names, same meaning — "customer" vs "client"), <strong>scale conflicts</strong> (temperature in °C vs °F), and <strong>granularity conflicts</strong> (one system stores individual transactions, another stores monthly aggregates).</p>
+        <p>Semantic integration approaches: <strong>Ontology-based mediation</strong> (a shared domain ontology describes concepts and their relationships; mappings from each source schema to the ontology enable cross-source queries), <strong>Semantic web standards</strong> (RDF, RDFS, OWL provide a standard framework for expressing ontologies), and <strong>Schema matching</strong> (automated techniques — linguistic (label similarity), structural (schema topology), and instance-based (data value similarity) — to find correspondences between schemas).</p>
+        <h3>Semantic Heterogeneity Examples</h3>
+        <table>
+          <tr><th>Conflict Type</th><th>Example</th><th>Resolution</th></tr>
+          <tr><td>Homonym</td><td>"Account" = bank account (System A) vs user account (System B)</td><td>Ontology distinguishes BankAccount vs UserAccount</td></tr>
+          <tr><td>Synonym</td><td>"Customer" (CRM) ≡ "Client" (ERP)</td><td>Ontology equates both to foaf:Person with role</td></tr>
+          <tr><td>Unit conflict</td><td>Weight in kg vs lbs</td><td>Mapping with conversion formula</td></tr>
+          <tr><td>Granularity conflict</td><td>Daily vs monthly sales aggregation</td><td>Temporal aggregation transformation</td></tr>
+          <tr><td>Coverage conflict</td><td>Region definition differs (North India vs India North)</td><td>Shared geographic ontology (GeoNames)</td></tr>
+        </table>
+        <div class="hbox">The key insight of semantic integration: two databases can have perfectly matching column names and data types but still contain incompatible data because the real-world meanings assigned to those fields are different. Ontologies provide a shared vocabulary that makes these meanings explicit and machine-understandable.</div>
+        <div class="tip">Semantic integration questions focus on the three types of heterogeneity (syntactic, structural, semantic) and which is hardest to resolve automatically (semantic — requires domain knowledge or ontologies). Know the difference between ontology-based and schema-matching approaches. Schema matching can be linguistic (string similarity of names), structural (similar neighbourhood in schema graph), or instance-based (similar data values).</div>
+      </div>
+    </div>
+
+    <!-- 5.7 -->
+    <div class="topic u5" id="rdf_schema">
+      <div class="t-hdr" onclick="openTopic(this)">
+        <span class="t-num">5.7</span>
+        <span class="t-title">RDF Schema (RDFS)</span>
+        <span class="t-bdg">Semantic Web</span>
+        <svg class="t-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+      </div>
+      <div class="t-body">
+        <div class="def u5">RDF (Resource Description Framework) is a W3C standard for representing knowledge as subject-predicate-object triples, where each component is identified by a URI; RDF Schema (RDFS) extends RDF with a basic type system — classes, subclasses, properties, and property domains/ranges — enabling lightweight ontologies.</div>
+        <p>RDF models the world as a directed labelled graph: every fact is a <strong>triple</strong> (Subject, Predicate, Object). The subject is a resource (identified by URI), the predicate is a property (also a URI), and the object is either another resource or a literal value. For example: <span class="mono">&lt;Alice&gt; &lt;knows&gt; &lt;Bob&gt;</span> is one triple. Triples can be serialised in multiple formats: Turtle (.ttl), N-Triples, JSON-LD, and RDF/XML.</p>
+        <p><strong>RDFS</strong> provides vocabulary for describing the types and properties of resources: <span class="mono">rdfs:Class</span> defines a class of resources, <span class="mono">rdfs:subClassOf</span> defines class hierarchy, <span class="mono">rdfs:Property</span> defines properties, <span class="mono">rdfs:domain</span> says which class a property applies to, <span class="mono">rdfs:range</span> says what type a property's value must be, and <span class="mono">rdfs:label</span>/<span class="mono">rdfs:comment</span> add human-readable descriptions. RDFS supports basic entailment — if :Dog rdfs:subClassOf :Animal, then any instance of :Dog is inferred to also be an :Animal.</p>
+        <h3>RDF Triple Structure</h3>
+        <div class="formula">RDF Triple: (Subject, Predicate, Object)
+  Subject:   a resource (URI or blank node)
+  Predicate: a property (URI, also called an edge label)
+  Object:    a resource (URI) or a literal (string/number/date)
+
+Example triples in Turtle format:
+  @prefix ex: &lt;http://example.org/&gt; .
+  @prefix rdf: &lt;http://www.w3.org/1999/02/22-rdf-syntax-ns#&gt; .
+  @prefix rdfs: &lt;http://www.w3.org/2000/01/rdf-schema#&gt; .
+
+  ex:Alice  rdf:type       ex:Person .
+  ex:Alice  ex:knows       ex:Bob .
+  ex:Alice  ex:name        "Alice" .
+  ex:Alice  ex:age         30 .
+  ex:Bob    rdf:type       ex:Student .
+  ex:Student rdfs:subClassOf ex:Person .</div>
+        <h3>RDFS Vocabulary Summary</h3>
+        <table>
+          <tr><th>RDFS Term</th><th>Meaning</th><th>Example</th></tr>
+          <tr><td>rdfs:Class</td><td>Defines a class type</td><td>ex:Person rdf:type rdfs:Class</td></tr>
+          <tr><td>rdfs:subClassOf</td><td>Subclass relationship</td><td>ex:Student rdfs:subClassOf ex:Person</td></tr>
+          <tr><td>rdfs:Property</td><td>Defines a property</td><td>ex:knows rdf:type rdf:Property</td></tr>
+          <tr><td>rdfs:domain</td><td>Subject class of property</td><td>ex:knows rdfs:domain ex:Person</td></tr>
+          <tr><td>rdfs:range</td><td>Object class/type of property</td><td>ex:knows rdfs:range ex:Person</td></tr>
+          <tr><td>rdfs:label</td><td>Human-readable name</td><td>ex:Person rdfs:label "Person"@en</td></tr>
+          <tr><td>rdfs:subPropertyOf</td><td>Property hierarchy</td><td>ex:hasMother rdfs:subPropertyOf ex:hasParent</td></tr>
+        </table>
+        <div class="tip">RDF questions focus on the triple model (Subject–Predicate–Object, all as URIs) and RDFS's type vocabulary. Know that RDFS provides schema-level semantics (class hierarchy, property constraints) but NOT advanced reasoning — that requires OWL. The key reasoning supported by RDFS is subclass inheritance: if A subClassOf B and x rdf:type A, then x rdf:type B is inferred. SPARQL is the query language for RDF stores (analogous to SQL for RDF).</div>
+      </div>
+    </div>
+
+    <!-- 5.8 -->
+    <div class="topic u5" id="owl">
+      <div class="t-hdr" onclick="openTopic(this)">
+        <span class="t-num">5.8</span>
+        <span class="t-title">OWL (Web Ontology Language)</span>
+        <span class="t-bdg">Ontology</span>
+        <svg class="t-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+      </div>
+      <div class="t-body">
+        <div class="def u5">OWL (Web Ontology Language) is a W3C semantic web standard built on RDF/RDFS that provides richer expressivity for defining ontologies — including class equivalence, property restrictions, cardinality constraints, disjointness, and transitive/symmetric/inverse properties — enabling automated logical reasoning over knowledge bases.</div>
+        <p>RDFS provides a basic type hierarchy, but lacks the expressiveness needed for complex domain modelling. OWL fills this gap: it is based on <strong>Description Logics</strong> (DL), a fragment of first-order predicate logic that balances expressiveness and computational tractability. OWL allows you to define that two classes are <strong>equivalent</strong> (<span class="mono">owl:equivalentClass</span>), <strong>disjoint</strong> (<span class="mono">owl:disjointWith</span>), or that a property is <strong>transitive</strong> (<span class="mono">owl:TransitiveProperty</span>) — for example, if A is a part of B and B is a part of C, then A is a part of C.</p>
+        <p>OWL comes in three sub-languages of increasing expressiveness: <strong>OWL Lite</strong> (simple hierarchies and constraints), <strong>OWL DL</strong> (full description logic, decidable reasoning), and <strong>OWL Full</strong> (maximum expressiveness, undecidable — no guaranteed reasoner). OWL reasoners (Pellet, HermiT, FaCT++) automatically infer implicit facts — if you state that every <span class="mono">:Vegan</span> is a <span class="mono">:Vegetarian</span> and Alice is Vegan, the reasoner infers Alice is Vegetarian without you explicitly stating it.</p>
+        <h3>OWL vs RDFS</h3>
+        <table>
+          <tr><th>Feature</th><th>RDFS</th><th>OWL</th></tr>
+          <tr><td>Class hierarchy</td><td>rdfs:subClassOf</td><td>rdfs:subClassOf + owl:equivalentClass</td></tr>
+          <tr><td>Class disjointness</td><td>Not supported</td><td>owl:disjointWith</td></tr>
+          <tr><td>Property constraints</td><td>domain/range only</td><td>cardinality, allValuesFrom, someValuesFrom</td></tr>
+          <tr><td>Property types</td><td>None</td><td>Transitive, Symmetric, Functional, Inverse</td></tr>
+          <tr><td>Individual identity</td><td>No unique name assumption</td><td>owl:sameAs, owl:differentFrom</td></tr>
+          <tr><td>Reasoning</td><td>Basic RDFS entailment</td><td>Full DL reasoning (classify, check consistency)</td></tr>
+          <tr><td>Decidability</td><td>Decidable</td><td>OWL DL: decidable; OWL Full: undecidable</td></tr>
+        </table>
+        <h3>Key OWL Constructs</h3>
+        <div class="code"><span class="cm"># OWL in Turtle syntax examples</span>
+
+<span class="cm"># Class equivalence (Customer in CRM = Client in ERP)</span>
+ex:Customer  owl:equivalentClass  erp:Client .
+
+<span class="cm"># Class disjointness (Person and Organisation cannot overlap)</span>
+ex:Person  owl:disjointWith  ex:Organisation .
+
+<span class="cm"># Transitive property (partOf: if A partOf B, B partOf C → A partOf C)</span>
+ex:partOf  rdf:type  owl:TransitiveProperty .
+
+<span class="cm"># Cardinality restriction (Person has exactly one birthDate)</span>
+ex:Person  rdfs:subClassOf  [
+    rdf:type          owl:Restriction ;
+    owl:onProperty    ex:birthDate ;
+    owl:cardinality   1
+] .
+
+<span class="cm"># Inverse property (knows / isKnownBy)</span>
+ex:isKnownBy  owl:inverseOf  ex:knows .</div>
+        <div class="tip">OWL is the most advanced topic in Unit 5. Know the key constructs: owl:equivalentClass (two classes denote the same set), owl:disjointWith (classes cannot share instances), owl:TransitiveProperty (if aRb and bRc then aRc), and cardinality restrictions (owl:minCardinality, owl:maxCardinality, owl:cardinality). The key difference from RDFS: OWL supports reasoning — an OWL reasoner can automatically classify new individuals and detect logical contradictions (inconsistencies) in the ontology.</div>
+      </div>
+    </div>
+
+  </div><!-- end #content -->
+</main>
+
+<!-- Mobile Toggle -->
+<button id="mob-tog" onclick="toggleSidebar()" aria-label="Toggle navigation">
+  <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5">
+    <path d="M3 12h18M3 6h18M3 18h18"/>
+  </svg>
+</button>
+
+<script>
+// ── STATE ──────────────────────────────────────────────────────────
+const TOTAL_TOPICS = 34;
+const openedSet = new Set();
+const firstTopicPerUnit = [
+  'big_data_intro', 'mongodb_intro', 'neo4j_overview', 'stream_concepts', 'db_integration_intro'
+];
+
+// ── TOPIC OPEN/CLOSE ──────────────────────────────────────────────
+function openTopic(header) {
+  const card = header.closest('.topic');
+  const wasOpen = card.classList.contains('open');
+  card.classList.toggle('open');
+  if (!wasOpen) {
+    openedSet.add(card.id);
+    updateProgress();
+  }
+}
+
+// ── GOTO: scroll + open ───────────────────────────────────────────
+function goto(id) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  if (!el.classList.contains('open')) {
+    el.classList.add('open');
+    openedSet.add(id);
+    updateProgress();
+  }
+  setTimeout(() => {
+    el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }, 50);
+  // highlight sidebar link
+  document.querySelectorAll('.sb-link').forEach(l => {
+    l.classList.toggle('active', l.getAttribute('onclick') && l.getAttribute('onclick').includes(id));
+  });
+  // close sidebar on mobile after navigation
+  if (window.innerWidth <= 860) {
+    document.getElementById('sidebar').classList.remove('mob-open');
+  }
+}
+
+// ── PROGRESS ──────────────────────────────────────────────────────
+function updateProgress() {
+  const n = openedSet.size;
+  document.getElementById('prog-txt').textContent = `${n} / ${TOTAL_TOPICS} topics read`;
+  document.getElementById('prog-bar').style.width = `${(n / TOTAL_TOPICS) * 100}%`;
+}
+
+// ── SIDEBAR UNIT COLLAPSE ─────────────────────────────────────────
+function toggleSbUnit(hdr) {
+  hdr.closest('.sb-unit').classList.toggle('open');
+}
+
+// ── MOBILE SIDEBAR ────────────────────────────────────────────────
+function toggleSidebar() {
+  document.getElementById('sidebar').classList.toggle('mob-open');
+}
+
+// ── SCROLL ACTIVE LINK ────────────────────────────────────────────
+const allTopics = Array.from(document.querySelectorAll('.topic'));
+const allLinks  = Array.from(document.querySelectorAll('.sb-link'));
+
+window.addEventListener('scroll', () => {
+  let current = '';
+  allTopics.forEach(el => {
+    const rect = el.getBoundingClientRect();
+    if (rect.top <= 120) current = el.id;
+  });
+  allLinks.forEach(link => {
+    const oc = link.getAttribute('onclick') || '';
+    const match = oc.match(/goto\('([^']+)'\)/);
+    if (match) {
+      link.classList.toggle('active', match[1] === current);
+    }
+  });
+}, { passive: true });
+
+// ── AUTO-OPEN FIRST TOPIC OF EACH UNIT ───────────────────────────
+document.addEventListener('DOMContentLoaded', () => {
+  firstTopicPerUnit.forEach(id => {
+    const el = document.getElementById(id);
+    if (el && !el.classList.contains('open')) {
+      el.classList.add('open');
+      openedSet.add(id);
+    }
+  });
+  updateProgress();
+});
+</script>
+</body>
+</html>

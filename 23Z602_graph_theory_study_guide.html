@@ -1,0 +1,2292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>23Z602 Graph Theory — Complete Study Guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=JetBrains+Mono:wght@300;400;500&family=Lora:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #05050a;
+  --bg2: #0d0d18;
+  --bg3: #13131f;
+  --surface: #1a1a2e;
+  --border: rgba(255,255,255,0.07);
+  --text: #e2e2f0;
+  --muted: #7878a0;
+  --u1: #e879f9;
+  --u2: #f97316;
+  --u3: #627eea;
+  --u4: #22d3a5;
+  --u5: #f59e0b;
+  --u1-dim: rgba(232,121,249,0.09);
+  --u2-dim: rgba(249,115,22,0.09);
+  --u3-dim: rgba(98,126,234,0.09);
+  --u4-dim: rgba(34,211,165,0.09);
+  --u5-dim: rgba(245,158,11,0.09);
+  --sidebar-w: 258px;
+  --amber: #f59e0b;
+  --red: #ef4444;
+  --teal: #22d3a5;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'Lora',Georgia,serif;font-size:15.5px;line-height:1.75;overflow-x:hidden}
+::-webkit-scrollbar{width:5px;height:5px}
+::-webkit-scrollbar-track{background:var(--bg2)}
+::-webkit-scrollbar-thumb{background:var(--surface);border-radius:3px}
+::-webkit-scrollbar-thumb:hover{background:#2a2a44}
+
+/* ── SIDEBAR ── */
+#sidebar{position:fixed;left:0;top:0;width:var(--sidebar-w);height:100vh;background:var(--bg2);border-right:1px solid var(--border);display:flex;flex-direction:column;z-index:100;overflow:hidden}
+#sb-logo{padding:22px 20px 16px;border-bottom:1px solid var(--border);flex-shrink:0}
+#sb-logo .code{font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:500;color:var(--u1);letter-spacing:2px;text-transform:uppercase;margin-bottom:4px}
+#sb-logo .title{font-family:'Syne',sans-serif;font-size:15px;font-weight:800;color:#fff;line-height:1.25}
+#sb-logo .sub{font-size:10px;color:var(--muted);font-family:'JetBrains Mono',monospace;margin-top:3px}
+#sb-nav{flex:1;overflow-y:auto;padding:10px 0}
+.sb-unit{margin-bottom:2px}
+.sb-unit-hdr{padding:8px 20px 5px;font-family:'Syne',sans-serif;font-size:9.5px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--muted);cursor:pointer;display:flex;justify-content:space-between;align-items:center;user-select:none}
+.sb-unit-hdr .sb-dot{width:7px;height:7px;border-radius:50%;flex-shrink:0}
+.sb-unit-hdr.u1 .sb-dot{background:var(--u1)}
+.sb-unit-hdr.u2 .sb-dot{background:var(--u2)}
+.sb-unit-hdr.u3 .sb-dot{background:var(--u3)}
+.sb-unit-hdr.u4 .sb-dot{background:var(--u4)}
+.sb-unit-hdr.u5 .sb-dot{background:var(--u5)}
+.sb-links{display:block}
+.sb-links a{display:block;padding:5px 20px 5px 28px;font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--muted);text-decoration:none;border-left:2px solid transparent;transition:all .18s;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sb-links a:hover{color:var(--text);background:rgba(255,255,255,0.04)}
+.sb-links a.active,.sb-links a.active:hover{color:#fff;background:rgba(255,255,255,0.07)}
+.sb-links a.u1.active{border-left-color:var(--u1);color:var(--u1)}
+.sb-links a.u2.active{border-left-color:var(--u2);color:var(--u2)}
+.sb-links a.u3.active{border-left-color:var(--u3);color:var(--u3)}
+.sb-links a.u4.active{border-left-color:var(--u4);color:var(--u4)}
+.sb-links a.u5.active{border-left-color:var(--u5);color:var(--u5)}
+#sb-progress{padding:16px 20px;border-top:1px solid var(--border);flex-shrink:0}
+#sb-progress .prog-label{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--muted);margin-bottom:7px;display:flex;justify-content:space-between}
+#sb-progress .prog-label span{color:var(--u1);font-weight:500}
+#prog-bar-bg{height:4px;background:var(--surface);border-radius:2px;overflow:hidden}
+#prog-bar-fill{height:100%;width:0%;background:linear-gradient(90deg,var(--u1),var(--u3));border-radius:2px;transition:width .4s ease}
+
+/* ── MAIN ── */
+#main{margin-left:var(--sidebar-w);min-height:100vh}
+.content-wrap{max-width:920px;margin:0 auto;padding:0 40px 80px}
+
+/* ── HERO ── */
+#hero{background:linear-gradient(135deg,var(--bg2) 0%,#0a0a1a 60%,#0d0818 100%);border-bottom:1px solid var(--border);padding:60px 0 50px;position:relative;overflow:hidden}
+#hero::before{content:'';position:absolute;top:-60px;right:-60px;width:400px;height:400px;background:radial-gradient(circle,rgba(232,121,249,0.06) 0%,transparent 65%);pointer-events:none}
+#hero::after{content:'';position:absolute;bottom:-40px;left:10%;width:300px;height:300px;background:radial-gradient(circle,rgba(98,126,234,0.05) 0%,transparent 65%);pointer-events:none}
+.hero-inner{max-width:920px;margin:0 auto;padding:0 40px;position:relative}
+.hero-code{font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:500;color:var(--u1);letter-spacing:3px;text-transform:uppercase;margin-bottom:12px}
+.hero-title{font-family:'Syne',sans-serif;font-size:clamp(28px,4vw,42px);font-weight:800;color:#fff;line-height:1.15;margin-bottom:10px}
+.hero-title span{color:var(--u1)}
+.hero-sub{color:var(--muted);font-family:'JetBrains Mono',monospace;font-size:12px;margin-bottom:24px}
+.hero-pills{display:flex;flex-wrap:wrap;gap:8px}
+.pill{padding:5px 14px;border-radius:20px;font-family:'JetBrains Mono',monospace;font-size:10.5px;font-weight:500;border:1px solid;cursor:pointer;transition:all .2s}
+.pill.u1{border-color:rgba(232,121,249,0.4);color:var(--u1);background:var(--u1-dim)}
+.pill.u2{border-color:rgba(249,115,22,0.4);color:var(--u2);background:var(--u2-dim)}
+.pill.u3{border-color:rgba(98,126,234,0.4);color:var(--u3);background:var(--u3-dim)}
+.pill.u4{border-color:rgba(34,211,165,0.4);color:var(--u4);background:var(--u4-dim)}
+.pill.u5{border-color:rgba(245,158,11,0.4);color:var(--u5);background:var(--u5-dim)}
+.pill:hover{transform:translateY(-1px);filter:brightness(1.2)}
+
+/* ── SECTION BANNER ── */
+.sec-ban{display:flex;align-items:center;gap:14px;margin:56px 0 24px}
+.sec-num{font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:500;padding:4px 12px;border-radius:4px;flex-shrink:0;border:1px solid}
+.sec-num.u1{color:var(--u1);border-color:rgba(232,121,249,0.35);background:var(--u1-dim)}
+.sec-num.u2{color:var(--u2);border-color:rgba(249,115,22,0.35);background:var(--u2-dim)}
+.sec-num.u3{color:var(--u3);border-color:rgba(98,126,234,0.35);background:var(--u3-dim)}
+.sec-num.u4{color:var(--u4);border-color:rgba(34,211,165,0.35);background:var(--u4-dim)}
+.sec-num.u5{color:var(--u5);border-color:rgba(245,158,11,0.35);background:var(--u5-dim)}
+.sec-title{font-family:'Syne',sans-serif;font-size:18px;font-weight:700;color:#fff;flex-shrink:0}
+.sec-line{flex:1;height:1px;background:var(--border)}
+
+/* ── TOPIC CARD ── */
+.topic{background:var(--bg3);border:1px solid var(--border);border-radius:10px;margin-bottom:10px;transition:border-color .2s,box-shadow .2s;overflow:hidden}
+.topic.u1:hover,.topic.u1.open{border-color:rgba(232,121,249,0.3);box-shadow:0 0 18px rgba(232,121,249,0.06)}
+.topic.u2:hover,.topic.u2.open{border-color:rgba(249,115,22,0.3);box-shadow:0 0 18px rgba(249,115,22,0.06)}
+.topic.u3:hover,.topic.u3.open{border-color:rgba(98,126,234,0.3);box-shadow:0 0 18px rgba(98,126,234,0.06)}
+.topic.u4:hover,.topic.u4.open{border-color:rgba(34,211,165,0.3);box-shadow:0 0 18px rgba(34,211,165,0.06)}
+.topic.u5:hover,.topic.u5.open{border-color:rgba(245,158,11,0.3);box-shadow:0 0 18px rgba(245,158,11,0.06)}
+.t-hdr{display:flex;align-items:center;gap:14px;padding:16px 20px;cursor:pointer;user-select:none;transition:background .15s}
+.t-hdr:hover{background:rgba(255,255,255,0.03)}
+.t-num{font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:500;padding:3px 9px;border-radius:4px;flex-shrink:0}
+.u1 .t-num{color:var(--u1);background:var(--u1-dim)}
+.u2 .t-num{color:var(--u2);background:var(--u2-dim)}
+.u3 .t-num{color:var(--u3);background:var(--u3-dim)}
+.u4 .t-num{color:var(--u4);background:var(--u4-dim)}
+.u5 .t-num{color:var(--u5);background:var(--u5-dim)}
+.t-title{font-family:'Syne',sans-serif;font-size:14.5px;font-weight:700;color:#fff;flex:1}
+.t-bdg{font-family:'JetBrains Mono',monospace;font-size:9px;padding:2px 8px;border-radius:3px;background:var(--surface);color:var(--muted);flex-shrink:0}
+.t-chev{flex-shrink:0;transition:transform .25s;color:var(--muted)}
+.open .t-chev{transform:rotate(180deg)}
+.t-body{display:none;padding:22px 24px 24px;border-top:1px solid var(--border)}
+.open .t-body{display:block}
+
+/* ── CONTENT ELEMENTS ── */
+.t-body h3{font-family:'Syne',sans-serif;font-size:14px;font-weight:700;color:#fff;margin:22px 0 10px;letter-spacing:.3px}
+.t-body h4{font-family:'Syne',sans-serif;font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:1.5px;margin:18px 0 8px}
+.t-body p{margin-bottom:12px;color:#cccce0;line-height:1.8}
+
+.def{border-left:3px solid;padding:13px 16px;border-radius:0 6px 6px 0;margin:14px 0;font-style:italic;color:var(--text);font-size:14.5px}
+.def.u1{border-color:var(--u1);background:var(--u1-dim)}
+.def.u2{border-color:var(--u2);background:var(--u2-dim)}
+.def.u3{border-color:var(--u3);background:var(--u3-dim)}
+.def.u4{border-color:var(--u4);background:var(--u4-dim)}
+.def.u5{border-color:var(--u5);background:var(--u5-dim)}
+
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:13.5px}
+th{background:var(--surface);color:#fff;font-family:'Syne',sans-serif;font-weight:600;font-size:12px;padding:10px 14px;text-align:left;border:1px solid var(--border)}
+td{padding:9px 14px;border:1px solid var(--border);color:#cccce0;vertical-align:top}
+tr:nth-child(even) td{background:rgba(255,255,255,0.02)}
+
+.formula{background:#0a0a18;border:1px solid rgba(34,211,165,0.2);border-radius:6px;padding:14px 18px;font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--teal);line-height:2.2;margin:14px 0;white-space:pre-wrap}
+
+.code{background:#08080f;border:1px solid var(--border);border-radius:6px;padding:16px 18px;font-family:'JetBrains Mono',monospace;font-size:12.5px;line-height:1.9;margin:14px 0;overflow-x:auto;white-space:pre}
+.kw{color:#c084fc}.fn{color:#60a5fa}.str{color:#4ade80}.num{color:#fb923c}.cm{color:#4b5563;font-style:italic}.ty{color:#facc15}
+
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin:14px 0}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:7px;padding:14px 16px}
+.c-lbl{font-family:'JetBrains Mono',monospace;font-size:9.5px;font-weight:500;color:var(--muted);text-transform:uppercase;letter-spacing:1.5px;margin-bottom:4px}
+.c-val{font-family:'Syne',sans-serif;font-size:15px;font-weight:700;color:#fff;margin-bottom:4px}
+.c-desc{font-size:12px;color:var(--muted);line-height:1.5}
+
+.flow{display:flex;align-items:center;flex-wrap:wrap;gap:4px;margin:14px 0;background:var(--surface);border:1px solid var(--border);padding:14px 16px;border-radius:7px}
+.fs{background:var(--bg2);border:1px solid var(--border);border-radius:5px;padding:7px 13px;font-family:'JetBrains Mono',monospace;font-size:11.5px;color:var(--text);white-space:nowrap}
+.fa{color:var(--muted);font-size:16px;margin:0 2px}
+
+.tip{background:rgba(245,158,11,0.08);border:1px solid rgba(245,158,11,0.25);border-radius:7px;padding:14px 16px;margin:16px 0;font-size:13.5px;color:#fde68a}
+.tip::before{content:'★ EXAM TIP: ';font-weight:700;color:var(--amber);font-family:'Syne',sans-serif;font-size:12px;letter-spacing:.5px}
+
+.warn{background:rgba(239,68,68,0.08);border:1px solid rgba(239,68,68,0.25);border-radius:7px;padding:13px 16px;margin:12px 0;font-size:13.5px;color:#fca5a5}
+.warn::before{content:'⚠ ';font-weight:700}
+
+.hbox{background:rgba(98,126,234,0.08);border:1px solid rgba(98,126,234,0.25);border-radius:7px;padding:13px 16px;margin:12px 0;font-size:13.5px;color:#a5b4fc}
+
+.mono{background:var(--surface);padding:1px 6px;border-radius:3px;font-family:'JetBrains Mono',monospace;font-size:12.5px;color:#d4d4e8}
+
+/* ── MOBILE ── */
+#mob-tog{display:none;position:fixed;top:14px;left:14px;z-index:200;background:var(--bg3);border:1px solid var(--border);border-radius:7px;padding:9px 11px;cursor:pointer;color:var(--text)}
+@media(max-width:860px){
+  #mob-tog{display:flex;align-items:center;gap:7px;font-family:'JetBrains Mono',monospace;font-size:11px}
+  #sidebar{transform:translateX(-100%);transition:transform .3s}
+  #sidebar.open{transform:translateX(0)}
+  #main{margin-left:0}
+  .content-wrap{padding:0 18px 60px}
+  .hero-inner{padding:0 18px}
+  #hero{padding:70px 0 40px}
+  .g2,.g3{grid-template-columns:1fr}
+  .flow{flex-direction:column;align-items:flex-start}
+  .fa{transform:rotate(90deg)}
+}
+</style>
+</head>
+<body>
+
+<!-- BACK BUTTON -->
+<a href="index.html" style="position: fixed; top: 20px; right: 20px; z-index: 300; background: var(--bg3); border: 1px solid var(--border); padding: 8px 16px; border-radius: 8px; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--text); text-decoration: none; transition: all 0.2s; display: flex; align-items: center; gap: 6px;" onmouseover="this.style.borderColor='var(--u3)'; this.style.color='var(--white)';" onmouseout="this.style.borderColor='var(--border)'; this.style.color='var(--text)';">
+  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+  Back to Index
+</a>
+
+<button id="mob-tog" onclick="toggleSidebar()">
+  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+  Menu
+</button>
+
+<aside id="sidebar">
+  <div id="sb-logo">
+    <div class="code">23Z602</div>
+    <div class="title">Graph Theory</div>
+    <div class="sub">Complete Syllabus Guide</div>
+  </div>
+  <nav id="sb-nav">
+    <!-- Unit 1 -->
+    <div class="sb-unit">
+      <div class="sb-unit-hdr u1" onclick="toggleUnit(this)">Unit I — Introduction <span class="sb-dot"></span></div>
+      <div class="sb-links">
+        <a href="#" onclick="goto('graph_basics');return false" class="u1">1.1 Definitions &amp; Terminologies</a>
+        <a href="#" onclick="goto('graph_representations');return false" class="u1">1.2 Representations of Graphs</a>
+        <a href="#" onclick="goto('walks_digraphs');return false" class="u1">1.3 Walks in Graphs &amp; Digraphs</a>
+        <a href="#" onclick="goto('subgraphs');return false" class="u1">1.4 Subgraphs</a>
+        <a href="#" onclick="goto('vertex_degrees');return false" class="u1">1.5 Vertex Degrees</a>
+        <a href="#" onclick="goto('paths_cycles');return false" class="u1">1.6 Paths and Cycles</a>
+        <a href="#" onclick="goto('regular_bipartite');return false" class="u1">1.7 Regular &amp; Bipartite Graphs</a>
+        <a href="#" onclick="goto('adj_inc_matrices');return false" class="u1">1.8 Adjacency &amp; Incidence Matrices</a>
+        <a href="#" onclick="goto('graph_traversals');return false" class="u1">1.9 Graph Traversals</a>
+        <a href="#" onclick="goto('four_cubes');return false" class="u1">1.10 Four Cubes Problem</a>
+        <a href="#" onclick="goto('social_networks');return false" class="u1">1.11 Social Networks</a>
+      </div>
+    </div>
+    <!-- Unit 2 -->
+    <div class="sb-unit">
+      <div class="sb-unit-hdr u2" onclick="toggleUnit(this)">Unit II — Eulerian &amp; Hamiltonian <span class="sb-dot"></span></div>
+      <div class="sb-links">
+        <a href="#" onclick="goto('exploring_travelling');return false" class="u2">2.1 Exploring and Travelling</a>
+        <a href="#" onclick="goto('eulerian_graphs');return false" class="u2">2.2 Eulerian Graphs</a>
+        <a href="#" onclick="goto('konigsberg');return false" class="u2">2.3 Königsberg Bridge Problem</a>
+        <a href="#" onclick="goto('hamiltonian_graphs');return false" class="u2">2.4 Hamiltonian Graphs</a>
+        <a href="#" onclick="goto('dominoes');return false" class="u2">2.5 Application: Dominoes</a>
+        <a href="#" onclick="goto('chinese_postman');return false" class="u2">2.6 Chinese Postman Problem</a>
+        <a href="#" onclick="goto('tsp');return false" class="u2">2.7 Travelling Salesman Problem</a>
+      </div>
+    </div>
+    <!-- Unit 3 -->
+    <div class="sb-unit">
+      <div class="sb-unit-hdr u3" onclick="toggleUnit(this)">Unit III — Paths &amp; Connectivity <span class="sb-dot"></span></div>
+      <div class="sb-links">
+        <a href="#" onclick="goto('connected_graphs');return false" class="u3">3.1 Connected Graphs &amp; Digraphs</a>
+        <a href="#" onclick="goto('mengers_theorem');return false" class="u3">3.2 Menger's Theorem</a>
+        <a href="#" onclick="goto('telecom_networks');return false" class="u3">3.3 Reliable Telecom Networks</a>
+        <a href="#" onclick="goto('network_flows');return false" class="u3">3.4 Network Flows</a>
+        <a href="#" onclick="goto('flows_cuts');return false" class="u3">3.5 Flows and Cuts</a>
+        <a href="#" onclick="goto('maxflow');return false" class="u3">3.6 Maximum-Flow Problem</a>
+        <a href="#" onclick="goto('flows_connectivity');return false" class="u3">3.7 Flows and Connectivity</a>
+      </div>
+    </div>
+    <!-- Unit 4 -->
+    <div class="sb-unit">
+      <div class="sb-unit-hdr u4" onclick="toggleUnit(this)">Unit IV — Vertex Coloring <span class="sb-dot"></span></div>
+      <div class="sb-links">
+        <a href="#" onclick="goto('vertex_coloring');return false" class="u4">4.1 Vertex Coloring</a>
+        <a href="#" onclick="goto('chromatic_number');return false" class="u4">4.2 Chromatic Number</a>
+        <a href="#" onclick="goto('sequential_coloring');return false" class="u4">4.3 Sequential Vertex Coloring</a>
+        <a href="#" onclick="goto('largest_degree_first');return false" class="u4">4.4 Largest Degree First Algorithm</a>
+        <a href="#" onclick="goto('scheduling_coloring');return false" class="u4">4.5 Application: Scheduling</a>
+        <a href="#" onclick="goto('register_allocation');return false" class="u4">4.6 Register Allocation</a>
+      </div>
+    </div>
+    <!-- Unit 5 -->
+    <div class="sb-unit">
+      <div class="sb-unit-hdr u5" onclick="toggleUnit(this)">Unit V — Matching &amp; Factors <span class="sb-dot"></span></div>
+      <div class="sb-links">
+        <a href="#" onclick="goto('matching');return false" class="u5">5.1 Matching</a>
+        <a href="#" onclick="goto('perfect_matching');return false" class="u5">5.2 Perfect Matching</a>
+        <a href="#" onclick="goto('tutte_theorem');return false" class="u5">5.3 Tutte's 1-Factor Theorem</a>
+        <a href="#" onclick="goto('weighted_bipartite');return false" class="u5">5.4 Weighted Bipartite Matching</a>
+        <a href="#" onclick="goto('halls_theorem');return false" class="u5">5.5 Hall's Theorem</a>
+      </div>
+    </div>
+  </nav>
+  <div id="sb-progress">
+    <div class="prog-label">Progress: <span id="prog-text">0 / 36 topics read</span></div>
+    <div id="prog-bar-bg"><div id="prog-bar-fill"></div></div>
+  </div>
+</aside>
+
+<main id="main">
+  <!-- HERO -->
+  <section id="hero">
+    <div class="hero-inner">
+      <div class="hero-code">23Z602 &nbsp;·&nbsp; Complete Study Guide</div>
+      <h1 class="hero-title">Graph <span>Theory</span></h1>
+      <div class="hero-sub">5 Units &nbsp;·&nbsp; 36 Topics &nbsp;·&nbsp; Full Examination Coverage</div>
+      <div class="hero-pills">
+        <span class="pill u1" onclick="goto('graph_basics')">Unit I: Introduction</span>
+        <span class="pill u2" onclick="goto('exploring_travelling')">Unit II: Eulerian &amp; Hamiltonian</span>
+        <span class="pill u3" onclick="goto('connected_graphs')">Unit III: Paths &amp; Connectivity</span>
+        <span class="pill u4" onclick="goto('vertex_coloring')">Unit IV: Vertex Coloring</span>
+        <span class="pill u5" onclick="goto('matching')">Unit V: Matching &amp; Factors</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="content-wrap">
+    <!-- ═══════════════════════════════════════════════ UNIT 1 ═══ -->
+    <div class="sec-ban">
+      <span class="sec-num u1">UNIT I</span>
+      <span class="sec-title">Introduction to Graph Theory</span>
+      <div class="sec-line"></div>
+    </div>
+
+    <!-- 1.1 -->
+    <div class="topic u1" id="graph_basics">
+      <div class="t-hdr" onclick="openTopic(this)">
+        <span class="t-num">1.1</span>
+        <span class="t-title">Definitions and Basic Terminologies</span>
+        <span class="t-bdg">Foundations</span>
+        <svg class="t-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+      <div class="t-body">
+        <div class="def u1">A <strong>graph</strong> G = (V, E) is a mathematical structure consisting of a non-empty set V of <em>vertices</em> (or nodes) and a set E of <em>edges</em>, where each edge is an unordered pair of distinct vertices.</div>
+
+        <p>Graph theory is the mathematical study of pairwise relationships between objects. The objects are represented as <em>vertices</em> and the relationships as <em>edges</em>. The subject was born with Euler's solution to the Königsberg Bridge problem in 1736 and has since found applications in computer science, operations research, biology, linguistics, and social science.</p>
+
+        <p>The power of graph theory lies in its abstraction: once a problem is modeled as a graph, general theorems and algorithms apply regardless of the real-world context. A road map, a circuit board, a social network, and a chemical molecule can all be represented as graphs and analysed using the same toolkit.</p>
+
+        <h3>Core Terminology</h3>
+        <div class="g2">
+          <div class="card"><div class="c-lbl">Vertex (Node)</div><div class="c-val">v ∈ V</div><div class="c-desc">A fundamental unit / point in the graph. |V| denotes the number of vertices (order).</div></div>
+          <div class="card"><div class="c-lbl">Edge</div><div class="c-val">e = {u,v} ∈ E</div><div class="c-desc">A connection between two vertices. |E| denotes the number of edges (size).</div></div>
+          <div class="card"><div class="c-lbl">Adjacent Vertices</div><div class="c-val">u ~ v</div><div class="c-desc">Two vertices connected by an edge are said to be adjacent (neighbors).</div></div>
+          <div class="card"><div class="c-lbl">Incident</div><div class="c-val">v ∈ e</div><div class="c-desc">A vertex v is incident to edge e if v is one of the endpoints of e.</div></div>
+          <div class="card"><div class="c-lbl">Loop</div><div class="c-val">e = {v,v}</div><div class="c-desc">An edge whose both endpoints are the same vertex.</div></div>
+          <div class="card"><div class="c-lbl">Multi-graph</div><div class="c-val">|E(u,v)| > 1</div><div class="c-desc">A graph allowing multiple (parallel) edges between the same pair of vertices.</div></div>
+          <div class="card"><div class="c-lbl">Simple Graph</div><div class="c-val">No loops, no parallel</div><div class="c-desc">A graph with no loops and no multiple edges. Standard assumption unless stated otherwise.</div></div>
+          <div class="card"><div class="c-lbl">Null Graph</div><div class="c-val">E = ∅</div><div class="c-desc">A graph with vertices but no edges.</div></div>
+        </div>
+
+        <h3>Special Graphs</h3>
+        <table>
+          <tr><th>Name</th><th>Notation</th><th>Definition</th><th>Example Use</th></tr>
+          <tr><td>Complete Graph</td><td>Kₙ</td><td>Every pair of distinct vertices is connected; has n(n−1)/2 edges</td><td>Fully-meshed network topology</td></tr>
+          <tr><td>Empty Graph</td><td>Ēₙ</td><td>n vertices, no edges</td><td>Baseline / trivial case</td></tr>
+          <tr><td>Path Graph</td><td>Pₙ</td><td>n vertices in a linear chain</td><td>Pipeline, linked list</td></tr>
+          <tr><td>Cycle Graph</td><td>Cₙ</td><td>n vertices in a closed ring (n ≥ 3)</td><td>Circular buffer, ring topology</td></tr>
+          <tr><td>Wheel Graph</td><td>Wₙ</td><td>Cₙ₋₁ plus one central hub vertex connected to all</td><td>Hub-and-spoke network</td></tr>
+          <tr><td>Petersen Graph</td><td>—</td><td>Famous 3-regular graph on 10 vertices, a standard counterexample</td><td>Theoretical counterexamples</td></tr>
+        </table>
+
+        <h3>Directed vs Undirected</h3>
+        <table>
+          <tr><th>Property</th><th>Undirected Graph</th><th>Directed Graph (Digraph)</th></tr>
+          <tr><td>Edge representation</td><td>Unordered pair {u, v}</td><td>Ordered pair (u, v) — arc</td></tr>
+          <tr><td>Adjacency</td><td>Symmetric: u~v ⟺ v~u</td><td>Asymmetric: u→v does not imply v→u</td></tr>
+          <tr><td>Degree</td><td>deg(v)</td><td>in-degree deg⁻(v) + out-degree deg⁺(v)</td></tr>
+          <tr><td>Example</td><td>Friendship network</td><td>Twitter follows, one-way streets</td></tr>
+        </table>
+
+        <div class="formula">Key Identities:
+Order of graph = |V| = n
+Size of graph  = |E| = m
+Complete graph Kₙ: m = n(n−1)/2
+Handshaking Lemma: Σ deg(v) = 2|E|  (sum of all degrees = twice number of edges)</div>
+
+        <div class="tip">Examiners expect you to clearly state whether a graph is simple, directed, or weighted. Always define G = (V, E). Mention the Handshaking Lemma when degree sums appear. Common mistake: confusing "order" (number of vertices) with "size" (number of edges).</div>
+      </div>
+    </div>
+
+    <!-- 1.2 -->
+    <div class="topic u1" id="graph_representations">
+      <div class="t-hdr" onclick="openTopic(this)">
+        <span class="t-num">1.2</span>
+        <span class="t-title">Representations of Graphs</span>
+        <span class="t-bdg">Data Structures</span>
+        <svg class="t-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+      <div class="t-body">
+        <div class="def u1">A graph can be represented as a <strong>diagram</strong> (visual), an <strong>adjacency list</strong>, an <strong>adjacency matrix</strong>, or an <strong>incidence matrix</strong>, each suited to different computational contexts.</div>
+
+        <p>The choice of representation profoundly affects algorithmic efficiency. For sparse graphs (few edges relative to vertices), adjacency lists are preferred; for dense graphs, adjacency matrices provide O(1) edge lookups. The incidence matrix is valuable in linear algebraic treatments of graph theory.</p>
+
+        <h3>Adjacency List</h3>
+        <p>For each vertex v, maintain a linked list (or array) of its neighbors. For a directed graph, each arc (u, v) appears only in u's list.</p>
+        <div class="code"><span class="cm">// Adjacency List for G with vertices {1,2,3,4}</span>
+<span class="ty">Adj</span>[1] = [2, 3]
+<span class="ty">Adj</span>[2] = [1, 4]
+<span class="ty">Adj</span>[3] = [1, 4]
+<span class="ty">Adj</span>[4] = [2, 3]
+
+<span class="cm">// Space: O(V + E)  |  Edge lookup: O(deg(v))</span></div>
+
+        <h3>Adjacency Matrix</h3>
+        <p>An n×n matrix A where A[i][j] = 1 if edge {i,j} exists, else 0. For weighted graphs, A[i][j] = weight. For undirected graphs, A is symmetric.</p>
+        <div class="formula">A[i][j] = 1  if {i,j} ∈ E
+A[i][j] = 0  otherwise
+
+For undirected: A = Aᵀ  (symmetric matrix)
+Space: O(V²)  |  Edge lookup: O(1)
+Sum of row i = deg(i)</div>
+
+        <h3>Incidence Matrix</h3>
+        <p>An n×m matrix B where B[v][e] = 1 if vertex v is an endpoint of edge e, else 0. Each column has exactly two 1s (for a simple undirected graph). For digraphs, B[v][e] = +1 (tail) or −1 (head).</p>
+
+        <table>
+          <tr><th>Representation</th><th>Space</th><th>Add Edge</th><th>Edge Query</th><th>Neighbors of v</th><th>Best for</th></tr>
+          <tr><td>Adjacency List</td><td>O(V+E)</td><td>O(1)</td><td>O(deg(v))</td><td>O(deg(v))</td><td>Sparse graphs, DFS/BFS</td></tr>
+          <tr><td>Adjacency Matrix</td><td>O(V²)</td><td>O(1)</td><td>O(1)</td><td>O(V)</td><td>Dense graphs, Floyd-Warshall</td></tr>
+          <tr><td>Incidence Matrix</td><td>O(V·E)</td><td>O(V)</td><td>O(E)</td><td>O(E)</td><td>Linear algebra, cut-sets</td></tr>
+          <tr><td>Edge List</td><td>O(E)</td><td>O(1)</td><td>O(E)</td><td>O(E)</td><td>Kruskal's algorithm</td></tr>
+        </table>
+
+        <div class="tip">For an exam question on representations, always give a concrete small example graph and show all three matrices. Mention when to prefer each (sparse → list, dense → matrix). Note that Aᵀ = A for undirected graphs is a key property.</div>
+      </div>
+    </div>
+
+    <!-- 1.3 -->
+    <div class="topic u1" id="walks_digraphs">
+      <div class="t-hdr" onclick="openTopic(this)">
+        <span class="t-num">1.3</span>
+        <span class="t-title">Walks in Graphs and Digraphs</span>
+        <span class="t-bdg">Traversal Concepts</span>
+        <svg class="t-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+      <div class="t-body">
+        <div class="def u1">A <strong>walk</strong> in a graph G is a finite sequence v₀, e₁, v₁, e₂, v₂, …, eₖ, vₖ where each eᵢ is an edge between vᵢ₋₁ and vᵢ; the integer k is the <em>length</em> of the walk.</div>
+
+        <p>Walks form the most general notion of movement through a graph. Restrictions on walks yield the more structured concepts of trails, paths, and cycles, which are essential for understanding Eulerian and Hamiltonian theory.</p>
+
+        <h3>Walk Hierarchy</h3>
+        <div class="flow">
+          <span class="fs">Walk (vertices & edges may repeat)</span>
+          <span class="fa">⊃</span>
+          <span class="fs">Trail (edges distinct)</span>
+          <span class="fa">⊃</span>
+          <span class="fs">Path (vertices distinct)</span>
+          <span class="fa">⊃</span>
+          <span class="fs">Simple Path</span>
+        </div>
+
+        <table>
+          <tr><th>Type</th><th>Vertex Repetition</th><th>Edge Repetition</th><th>Closed version</th></tr>
+          <tr><td>Walk</td><td>Allowed</td><td>Allowed</td><td>Closed walk</td></tr>
+          <tr><td>Trail</td><td>Allowed</td><td>Not allowed</td><td>Circuit</td></tr>
+          <tr><td>Path</td><td>Not allowed</td><td>Not allowed</td><td>Cycle</td></tr>
+        </table>
+
+        <h3>Walks in Digraphs</h3>
+        <p>In a directed graph (digraph), a <em>directed walk</em> (or dipath) respects arc direction. A walk v₀ → v₁ → … → vₖ is valid only if each (vᵢ₋₁, vᵢ) is an arc. This distinction is critical: a path may exist from u to v but not from v to u in a digraph.</p>
+
+        <div class="formula">Walk length k from u to v:
+  Number of such walks = (Aᵏ)[u][v]
+  where A is the adjacency matrix raised to the k-th power.
+
+  This is a key result: the (i,j) entry of Aᵏ counts the number
+  of walks of length k between vertex i and vertex j.</div>
+
+        <div class="g2">
+          <div class="card"><div class="c-lbl">Open Walk</div><div class="c-val">u ≠ v</div><div class="c-desc">Start and end at different vertices.</div></div>
+          <div class="card"><div class="c-lbl">Closed Walk</div><div class="c-val">u = v</div><div class="c-desc">Start and end at the same vertex (also called a circuit when edges distinct).</div></div>
+        </div>
+
+        <div class="tip">The matrix power result (Aᵏ)[i][j] = number of walks of length k is a frequently tested theorem. Prove it by induction. Distinguish carefully: walk ⊃ trail ⊃ path; closed walk ⊃ circuit ⊃ cycle.</div>
+      </div>
+    </div>
+
+    <!-- 1.4 -->
+    <div class="topic u1" id="subgraphs">
+      <div class="t-hdr" onclick="openTopic(this)">
+        <span class="t-num">1.4</span>
+        <span class="t-title">Subgraphs</span>
+        <span class="t-bdg">Graph Structure</span>
+        <svg class="t-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+      <div class="t-body">
+        <div class="def u1">A graph H = (W, F) is a <strong>subgraph</strong> of G = (V, E) if W ⊆ V and F ⊆ E, where every edge in F has both endpoints in W.</div>
+
+        <p>Subgraph concepts allow us to analyze parts of a graph independently. Spanning subgraphs preserve all vertices (important for spanning trees), while induced subgraphs capture the "induced" edge structure for a subset of vertices.</p>
+
+        <h3>Types of Subgraphs</h3>
+        <div class="g3">
+          <div class="card"><div class="c-lbl">Subgraph</div><div class="c-val">H ⊆ G</div><div class="c-desc">W ⊆ V, F ⊆ E. May drop vertices AND edges.</div></div>
+          <div class="card"><div class="c-lbl">Spanning Subgraph</div><div class="c-val">W = V</div><div class="c-desc">Keeps ALL vertices, removes some edges. Spanning trees are key examples.</div></div>
+          <div class="card"><div class="c-lbl">Induced Subgraph</div><div class="c-val">G[S]</div><div class="c-desc">W = S ⊆ V; F = all edges of G with both endpoints in S.</div></div>
+        </div>
+
+        <table>
+          <tr><th>Subgraph Type</th><th>Vertex Set</th><th>Edge Set</th><th>Notation</th></tr>
+          <tr><td>Subgraph</td><td>Subset of V</td><td>Subset of E (endpoints in W)</td><td>H ⊆ G</td></tr>
+          <tr><td>Spanning Subgraph</td><td>V (all vertices)</td><td>Subset of E</td><td>H spans G</td></tr>
+          <tr><td>Vertex-induced</td><td>Subset S of V</td><td>All edges of G between vertices of S</td><td>G[S]</td></tr>
+          <tr><td>Edge-induced</td><td>Endpoints of F</td><td>Subset F of E</td><td>G[F]</td></tr>
+        </table>
+
+        <h3>Connected Components</h3>
+        <p>A maximal connected subgraph is called a <em>connected component</em>. Every vertex belongs to exactly one component. A graph is connected if and only if it has exactly one component. Components partition the vertex set.</p>
+
+        <div class="formula">If G has k connected components:
+  |V| ≥ k,  |E| ≥ |V| − k
+
+  A spanning tree of a connected component has |V_c| − 1 edges
+  where |V_c| is the number of vertices in that component.</div>
+
+        <div class="tip">Distinguish spanning subgraph (all vertices, some edges) from induced subgraph (some vertices, all edges between them). Examiners often test: "Give an example of an induced subgraph that is NOT a spanning subgraph."</div>
+      </div>
+    </div>
+
+    <!-- 1.5 -->
+    <div class="topic u1" id="vertex_degrees">
+      <div class="t-hdr" onclick="openTopic(this)">
+        <span class="t-num">1.5</span>
+        <span class="t-title">Vertex Degrees</span>
+        <span class="t-bdg">Degree Theory</span>
+        <svg class="t-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+      <div class="t-body">
+        <div class="def u1">The <strong>degree</strong> of a vertex v in graph G, written deg(v) or d(v), is the number of edges incident to v; loops count twice. The minimum degree is δ(G) and the maximum degree is Δ(G).</div>
+
+        <p>Degree is the most fundamental local property of a vertex. It captures how "connected" a vertex is within the graph. The degree sequence (sorted list of all vertex degrees) is a graph invariant used to characterize and compare graphs.</p>
+
+        <h3>Handshaking Lemma (Fundamental Theorem)</h3>
+        <div class="formula">Σᵥ∈V deg(v) = 2|E|
+
+Proof: Each edge {u,v} contributes exactly 1 to deg(u) and 1 to deg(v),
+       so it contributes exactly 2 to the total degree sum.
+
+Corollary: The number of vertices with odd degree is always EVEN.</div>
+
+        <h3>Degree in Digraphs</h3>
+        <div class="g2">
+          <div class="card"><div class="c-lbl">Out-degree</div><div class="c-val">deg⁺(v)</div><div class="c-desc">Number of arcs leaving v. Σ deg⁺(v) = |E|</div></div>
+          <div class="card"><div class="c-lbl">In-degree</div><div class="c-val">deg⁻(v)</div><div class="c-desc">Number of arcs entering v. Σ deg⁻(v) = |E|</div></div>
+        </div>
+
+        <table>
+          <tr><th>Degree Term</th><th>Symbol</th><th>Meaning</th></tr>
+          <tr><td>Minimum degree</td><td>δ(G)</td><td>Smallest degree among all vertices</td></tr>
+          <tr><td>Maximum degree</td><td>Δ(G)</td><td>Largest degree among all vertices</td></tr>
+          <tr><td>Average degree</td><td>d̄(G)</td><td>2|E| / |V|</td></tr>
+          <tr><td>Isolated vertex</td><td>deg = 0</td><td>No edges incident to it</td></tr>
+          <tr><td>Pendant/Leaf</td><td>deg = 1</td><td>Exactly one edge incident</td></tr>
+          <tr><td>k-regular</td><td>δ = Δ = k</td><td>Every vertex has degree exactly k</td></tr>
+        </table>
+
+        <h3>Degree Sequence</h3>
+        <p>The <em>degree sequence</em> of G is the non-increasing sequence of degrees of all vertices. A sequence is <em>graphical</em> if there exists a simple graph with that degree sequence. The <strong>Erdős–Gallai theorem</strong> provides the criterion: a sequence d₁ ≥ d₂ ≥ … ≥ dₙ is graphical iff it sums to an even number AND for every k ∈ {1,…,n}: Σᵢ₌₁ᵏ dᵢ ≤ k(k−1) + Σᵢ₌ₖ₊₁ⁿ min(dᵢ, k).</p>
+
+        <div class="tip">The Handshaking Lemma is tested constantly — state it, prove it, and apply its corollary (even number of odd-degree vertices). For digraphs, remember Σ deg⁺ = Σ deg⁻ = |E|. A common exam question: "Prove that no graph has an odd number of vertices with odd degree."</div>
+      </div>
+    </div>
+
+    <!-- 1.6 -->
+    <div class="topic u1" id="paths_cycles">
+      <div class="t-hdr" onclick="openTopic(this)">
+        <span class="t-num">1.6</span>
+        <span class="t-title">Paths and Cycles</span>
+        <span class="t-bdg">Core Structures</span>
+        <svg class="t-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+      <div class="t-body">
+        <div class="def u1">A <strong>path</strong> Pₙ is a sequence of n distinct vertices v₁, v₂, …, vₙ where consecutive vertices are adjacent; a <strong>cycle</strong> Cₙ (n ≥ 3) is a closed path where the first and last vertices are the same.</div>
+
+        <p>Paths are the foundation of graph connectivity — two vertices are connected if and only if a path exists between them. Cycles indicate that multiple routes exist between vertices and are central to the definition of trees (acyclic connected graphs) and circuit analysis.</p>
+
+        <h3>Distance and Diameter</h3>
+        <div class="formula">Distance d(u,v) = length of shortest path between u and v
+             = ∞ if u and v are in different components
+
+Eccentricity e(v) = max{d(v,u) : u ∈ V}
+
+Diameter   diam(G) = max{e(v) : v ∈ V}  =  max d(u,v)
+Radius     rad(G)  = min{e(v) : v ∈ V}
+
+Center of G = {v : e(v) = rad(G)}</div>
+
+        <h3>Girth and Circumference</h3>
+        <div class="g2">
+          <div class="card"><div class="c-lbl">Girth</div><div class="c-val">g(G)</div><div class="c-desc">Length of the shortest cycle in G. If G is acyclic, g(G) = ∞.</div></div>
+          <div class="card"><div class="c-lbl">Circumference</div><div class="c-val">c(G)</div><div class="c-desc">Length of the longest cycle in G. Equals |V| for Hamiltonian graphs.</div></div>
+        </div>
+
+        <table>
+          <tr><th>Property</th><th>Even Cycle (C₂ₖ)</th><th>Odd Cycle (C₂ₖ₊₁)</th></tr>
+          <tr><td>Bipartiteness</td><td>Always bipartite</td><td>Never bipartite</td></tr>
+          <tr><td>Chromatic number</td><td>χ = 2</td><td>χ = 3</td></tr>
+          <tr><td>All vertex degrees</td><td>2</td><td>2</td></tr>
+        </table>
+
+        <h3>Trees: Acyclic Connected Graphs</h3>
+        <p>A <em>tree</em> is a connected acyclic graph. A <em>forest</em> is an acyclic graph (possibly disconnected). For a tree T on n vertices, |E| = n − 1. Adding any edge to a tree creates exactly one cycle.</p>
+
+        <div class="formula">Tree T = (V,E):
+  |E| = |V| − 1
+  G is a tree ⟺ G is connected and acyclic
+             ⟺ G is connected and |E| = |V| − 1
+             ⟺ G is acyclic and |E| = |V| − 1</div>
+
+        <div class="tip">For paths and cycles, always memorize: a graph is bipartite ⟺ it contains no odd-length cycle. Distance, diameter, and eccentricity definitions are often asked in 2-mark questions. For trees: know all three equivalent characterizations.</div>
+      </div>
+    </div>
+
+    <!-- 1.7 -->
+    <div class="topic u1" id="regular_bipartite">
+      <div class="t-hdr" onclick="openTopic(this)">
+        <span class="t-num">1.7</span>
+        <span class="t-title">Regular and Bipartite Graphs</span>
+        <span class="t-bdg">Special Classes</span>
+        <svg class="t-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+      <div class="t-body">
+        <div class="def u1">A graph G is <strong>k-regular</strong> if every vertex has degree exactly k; it is <strong>bipartite</strong> if its vertex set can be partitioned into two disjoint independent sets X and Y such that every edge connects a vertex in X to a vertex in Y.</div>
+
+        <p>Regular graphs provide uniformity that simplifies analysis. The Petersen graph (3-regular, 10 vertices) is the most famous regular graph, serving as a counterexample to many conjectures. Bipartite graphs model two-sided relationships such as jobs and workers, students and courses, or reactants and products.</p>
+
+        <h3>Regular Graphs</h3>
+        <div class="g3">
+          <div class="card"><div class="c-lbl">0-regular</div><div class="c-val">Empty graph</div><div class="c-desc">No edges; each vertex isolated.</div></div>
+          <div class="card"><div class="c-lbl">1-regular</div><div class="c-val">Perfect matching</div><div class="c-desc">Every vertex has degree 1; set of disjoint edges.</div></div>
+          <div class="card"><div class="c-lbl">2-regular</div><div class="c-val">Disjoint cycles</div><div class="c-desc">Every connected component is a cycle.</div></div>
+          <div class="card"><div class="c-lbl">3-regular</div><div class="c-val">Cubic graph</div><div class="c-desc">Petersen graph is the quintessential example.</div></div>
+          <div class="card"><div class="c-lbl">(n−1)-regular</div><div class="c-val">Complete graph Kₙ</div><div class="c-desc">Every vertex connects to all others.</div></div>
+          <div class="card"><div class="c-lbl">k-regular on n vertices</div><div class="c-val">nk/2 edges</div><div class="c-desc">nk must be even (Handshaking Lemma).</div></div>
+        </div>
+
+        <h3>Bipartite Graphs</h3>
+        <div class="formula">G = (X ∪ Y, E) bipartite:
+  Every edge {u,v} has u ∈ X and v ∈ Y
+  
+  |E| ≤ |X| · |Y|  ≤  (|V|/2)²
+
+  Complete bipartite Kₘ,ₙ: every vertex in X connects to every vertex in Y
+  Kₘ,ₙ has m·n edges, m+n vertices
+
+  Theorem (König): G is bipartite ⟺ G contains no odd-length cycle</div>
+
+        <table>
+          <tr><th>Property</th><th>Regular Graph</th><th>Bipartite Graph</th><th>Regular Bipartite</th></tr>
+          <tr><td>Degree constraint</td><td>δ = Δ = k</td><td>None required</td><td>Both sides have degree k</td></tr>
+          <tr><td>Chromatic number</td><td>≤ Δ+1</td><td>χ ≤ 2</td><td>χ = 2 (if |E| > 0)</td></tr>
+          <tr><td>Euler circuit</td><td>Possible if k even</td><td>Possible if degrees even</td><td>Exists if k even</td></tr>
+          <tr><td>Perfect matching</td><td>Not guaranteed</td><td>By Hall's theorem</td><td>Always has one (König)</td></tr>
+        </table>
+
+        <p><strong>Real-world example:</strong> Job scheduling is modeled as a bipartite graph where one partition is workers and the other is tasks. Edges represent "worker can perform task". A maximum matching finds the optimal assignment, which is the heart of the Hungarian algorithm.</p>
+
+        <div class="tip">The characterization "bipartite ⟺ no odd cycle" is a theorem you must be able to state and prove (use BFS 2-coloring). Regular bipartite graphs always have perfect matchings — connect this to Hall's theorem and König's theorem in Unit V.</div>
+      </div>
+    </div>
+
+    <!-- 1.8 -->
+    <div class="topic u1" id="adj_inc_matrices">
+      <div class="t-hdr" onclick="openTopic(this)">
+        <span class="t-num">1.8</span>
+        <span class="t-title">Adjacency and Incidence Matrices</span>
+        <span class="t-bdg">Matrix Theory</span>
+        <svg class="t-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+      <div class="t-body">
+        <div class="def u1">The <strong>adjacency matrix</strong> A(G) is an n×n 0–1 matrix with A[i][j] = 1 iff {i,j} ∈ E; the <strong>incidence matrix</strong> B(G) is an n×m 0–1 matrix with B[v][e] = 1 iff vertex v is incident to edge e.</div>
+
+        <p>Matrix representations connect graph theory to linear algebra and spectral theory. The eigenvalues of the adjacency matrix encode deep structural properties: the largest eigenvalue (spectral radius) bounds the chromatic number, and eigenvalue gaps relate to graph expansion and random walks.</p>
+
+        <h3>Worked Example: Graph K₃</h3>
+        <p>Consider K₃ with vertices {1, 2, 3} and edges {e₁={1,2}, e₂={2,3}, e₃={1,3}}.</p>
+        <div class="formula">Adjacency Matrix A(K₃):
+       1  2  3
+  1  [ 0  1  1 ]
+  2  [ 1  0  1 ]
+  3  [ 1  1  0 ]
+
+Incidence Matrix B(K₃):
+       e₁ e₂ e₃
+  1  [ 1  0  1 ]
+  2  [ 1  1  0 ]
+  3  [ 0  1  1 ]</div>
+
+        <h3>Key Properties</h3>
+        <table>
+          <tr><th>Property</th><th>Adjacency Matrix A</th><th>Incidence Matrix B</th></tr>
+          <tr><td>Dimensions</td><td>n × n</td><td>n × m</td></tr>
+          <tr><td>Symmetry</td><td>A = Aᵀ (undirected)</td><td>Not symmetric</td></tr>
+          <tr><td>Row sum</td><td>deg(vᵢ)</td><td>deg(vᵢ)</td></tr>
+          <tr><td>Column sum</td><td>deg(vᵢ)</td><td>2 (each edge has 2 endpoints)</td></tr>
+          <tr><td>(Aᵏ)[i][j]</td><td># walks of length k from i to j</td><td>—</td></tr>
+          <tr><td>BBᵀ</td><td>—</td><td>D − A where D = degree matrix</td></tr>
+        </table>
+
+        <h3>Laplacian Matrix</h3>
+        <p>The <em>Laplacian</em> L = D − A, where D is the diagonal degree matrix. L is positive semi-definite; the number of zero eigenvalues equals the number of connected components. The second-smallest eigenvalue λ₂ (algebraic connectivity / Fiedler value) measures how well-connected the graph is.</p>
+
+        <div class="formula">Laplacian: L = D − A
+  D[i][i] = deg(vᵢ),  D[i][j] = 0 for i ≠ j
+
+  For K₃: L = D − A = diag(2,2,2) − A
+         = [ 2 −1 −1 ]
+           [−1  2 −1 ]
+           [−1 −1  2 ]
+
+  L = BBᵀ (undirected graph, B is incidence matrix)
+  rank(L) = n − (number of connected components)</div>
+
+        <div class="tip">BBᵀ = D − A = L is a key identity linking all three matrix representations. Know how to construct all three matrices from a given graph. The eigenvalue interpretation of Aᵏ is a common derivation question.</div>
+      </div>
+    </div>
+
+    <!-- 1.9 -->
+    <div class="topic u1" id="graph_traversals">
+      <div class="t-hdr" onclick="openTopic(this)">
+        <span class="t-num">1.9</span>
+        <span class="t-title">Graph Traversals (BFS & DFS)</span>
+        <span class="t-bdg">Algorithms</span>
+        <svg class="t-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+      <div class="t-body">
+        <div class="def u1"><strong>Graph traversal</strong> is the systematic process of visiting every vertex in a graph exactly once, following edges; <strong>BFS</strong> (Breadth-First Search) explores level by level using a queue, while <strong>DFS</strong> (Depth-First Search) explores as far as possible along each branch using a stack.</div>
+
+        <h3>BFS Algorithm</h3>
+        <div class="code"><span class="kw">procedure</span> <span class="fn">BFS</span>(G, s):
+  <span class="fn">color</span>[v] ← WHITE <span class="kw">for all</span> v ∈ V
+  <span class="fn">color</span>[s] ← GRAY;  <span class="fn">dist</span>[s] ← 0;  <span class="fn">parent</span>[s] ← NIL
+  Q ← empty queue;  <span class="fn">Enqueue</span>(Q, s)
+  <span class="kw">while</span> Q ≠ ∅:
+    u ← <span class="fn">Dequeue</span>(Q)
+    <span class="kw">for each</span> v ∈ <span class="fn">Adj</span>[u]:
+      <span class="kw">if</span> <span class="fn">color</span>[v] = WHITE:
+        <span class="fn">color</span>[v] ← GRAY
+        <span class="fn">dist</span>[v] ← <span class="fn">dist</span>[u] + <span class="num">1</span>
+        <span class="fn">parent</span>[v] ← u
+        <span class="fn">Enqueue</span>(Q, v)
+    <span class="fn">color</span>[u] ← BLACK</div>
+
+        <h3>DFS Algorithm</h3>
+        <div class="code"><span class="kw">procedure</span> <span class="fn">DFS</span>(G):
+  <span class="fn">color</span>[v] ← WHITE;  <span class="fn">parent</span>[v] ← NIL  <span class="kw">for all</span> v
+  time ← <span class="num">0</span>
+  <span class="kw">for each</span> v ∈ V:
+    <span class="kw">if</span> <span class="fn">color</span>[v] = WHITE: <span class="fn">DFS-Visit</span>(G, v)
+
+<span class="kw">procedure</span> <span class="fn">DFS-Visit</span>(G, u):
+  <span class="fn">color</span>[u] ← GRAY;  time ← time + <span class="num">1</span>;  d[u] ← time
+  <span class="kw">for each</span> v ∈ <span class="fn">Adj</span>[u]:
+    <span class="kw">if</span> <span class="fn">color</span>[v] = WHITE:
+      <span class="fn">parent</span>[v] ← u;  <span class="fn">DFS-Visit</span>(G, v)
+  <span class="fn">color</span>[u] ← BLACK;  time ← time + <span class="num">1</span>;  f[u] ← time</div>
+
+        <h3>DFS Edge Classification</h3>
+        <div class="g2">
+          <div class="card"><div class="c-lbl">Tree Edge</div><div class="c-val">v discovered via u</div><div class="c-desc">Edge in the DFS forest.</div></div>
+          <div class="card"><div class="c-lbl">Back Edge</div><div class="c-val">v is ancestor of u</div><div class="c-desc">Indicates a cycle in the graph.</div></div>
+          <div class="card"><div class="c-lbl">Forward Edge</div><div class="c-val">v is descendant, already black</div><div class="c-desc">Only in directed graphs.</div></div>
+          <div class="card"><div class="c-lbl">Cross Edge</div><div class="c-val">v unrelated to u</div><div class="c-desc">Only in directed graphs.</div></div>
+        </div>
+
+        <table>
+          <tr><th>Property</th><th>BFS</th><th>DFS</th></tr>
+          <tr><td>Data structure</td><td>Queue (FIFO)</td><td>Stack (LIFO) / recursion</td></tr>
+          <tr><td>Time complexity</td><td>O(V + E)</td><td>O(V + E)</td></tr>
+          <tr><td>Space complexity</td><td>O(V)</td><td>O(V) stack depth</td></tr>
+          <tr><td>Finds shortest path</td><td>Yes (unweighted)</td><td>No</td></tr>
+          <tr><td>Detects cycles</td><td>Yes (back edges)</td><td>Yes (back edges)</td></tr>
+          <tr><td>Topological sort</td><td>No</td><td>Yes (finish times)</td></tr>
+          <tr><td>Applications</td><td>Shortest path, bipartite check</td><td>Topological sort, SCC, articulation points</td></tr>
+        </table>
+
+        <div class="tip">Write out both algorithms from memory — examiners expect pseudocode. State the time complexity O(V+E) and justify it. BFS gives shortest paths in unweighted graphs; DFS gives topological ordering via finish times. The back-edge detection for cycles is critical.</div>
+      </div>
+    </div>
+
+    <!-- 1.10 -->
+    <div class="topic u1" id="four_cubes">
+      <div class="t-hdr" onclick="openTopic(this)">
+        <span class="t-num">1.10</span>
+        <span class="t-title">Application: Four Cubes Problem</span>
+        <span class="t-bdg">Application</span>
+        <svg class="t-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+      <div class="t-body">
+        <div class="def u1">The <strong>Four Cubes Problem</strong> asks: given four unit cubes each with colored faces, can they be stacked in a column such that all four colors appear on each of the four visible sides of the column?</div>
+
+        <p>This puzzle, also known as the "Instant Insanity" puzzle, was a popular 1960s toy with millions of units sold. It demonstrates how an apparently combinatorial problem can be elegantly solved using graph theory, specifically by finding two edge-disjoint spanning subgraphs in a multigraph.</p>
+
+        <h3>Graph Model</h3>
+        <p>Represent the four colors as vertices {R, G, B, W}. For each cube, add an edge between the colors of opposite faces. Each cube contributes exactly 3 edges (since a cube has 3 pairs of opposite faces). This yields a multigraph on 4 vertices with 12 edges (3 per cube).</p>
+
+        <div class="flow">
+          <span class="fs">Each cube: 3 pairs of opposite faces</span>
+          <span class="fa">→</span>
+          <span class="fs">Encode as 3 edges in multigraph</span>
+          <span class="fa">→</span>
+          <span class="fs">4 cubes → 12 edges total</span>
+          <span class="fa">→</span>
+          <span class="fs">Find 2 edge-disjoint 2-regular spanning subgraphs</span>
+        </div>
+
+        <h3>Solution Criterion</h3>
+        <p>A valid arrangement exists if and only if the multigraph contains two edge-disjoint subgraphs H₁ and H₂, each being a spanning subgraph where every vertex has degree exactly 2 (i.e., each is a union of cycles covering all 4 color-vertices). H₁ represents the front/back pair of faces; H₂ represents the left/right pair.</p>
+
+        <div class="formula">Conditions for solution:
+  H₁, H₂ are edge-disjoint subgraphs
+  Each Hᵢ is a 2-regular spanning subgraph (every vertex degree = 2)
+  Each cube contributes exactly 1 edge to each of H₁ and H₂
+  
+  This means Hᵢ covers all 4 colors with each color appearing exactly once
+  on each "ring" of visible faces.</div>
+
+        <table>
+          <tr><th>Step</th><th>Action</th><th>Graph Theory Concept</th></tr>
+          <tr><td>1</td><td>Label colors as vertices</td><td>Vertex set V = {R,G,B,W}</td></tr>
+          <tr><td>2</td><td>Encode each cube's opposite faces</td><td>3 edges per cube (multigraph)</td></tr>
+          <tr><td>3</td><td>Seek two edge-disjoint spanning subgraphs with degree 2</td><td>2-regular spanning subgraph</td></tr>
+          <tr><td>4</td><td>Each selected edge maps to one cube's orientation</td><td>Edge-to-cube assignment</td></tr>
+        </table>
+
+        <div class="tip">This is an important application topic. State the graph model clearly: 4 vertices (colors), 12 edges (3 per cube), then state the solution condition as finding two edge-disjoint 2-regular spanning subgraphs. This demonstrates how graph theory transforms combinatorial search into a structural problem.</div>
+      </div>
+    </div>
+
+    <!-- 1.11 -->
+    <div class="topic u1" id="social_networks">
+      <div class="t-hdr" onclick="openTopic(this)">
+        <span class="t-num">1.11</span>
+        <span class="t-title">Application: Social Networks</span>
+        <span class="t-bdg">Application</span>
+        <svg class="t-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+      <div class="t-body">
+        <div class="def u1">A <strong>social network</strong> is modeled as a graph G = (V, E) where vertices represent individuals (or entities) and edges represent relationships, interactions, or connections between them.</div>
+
+        <p>Social network analysis (SNA) applies graph theory to understand the structure of social relationships. Online platforms like Facebook, LinkedIn, and Twitter are analyzed using graph algorithms to detect communities, find influential users, recommend friends, and spread information.</p>
+
+        <h3>Key Graph-Theoretic Measures</h3>
+        <table>
+          <tr><th>Measure</th><th>Formula</th><th>Interpretation</th></tr>
+          <tr><td>Degree Centrality</td><td>Cᴅ(v) = deg(v)/(n−1)</td><td>How many direct connections; identifies hubs</td></tr>
+          <tr><td>Betweenness Centrality</td><td>Cʙ(v) = Σ σ(s,t|v)/σ(s,t)</td><td>How often v lies on shortest paths; bridges/brokers</td></tr>
+          <tr><td>Closeness Centrality</td><td>Cᴄ(v) = (n−1)/Σd(v,u)</td><td>How quickly information reaches v from all others</td></tr>
+          <tr><td>Clustering Coefficient</td><td>CC(v) = triangles(v)/(k(k−1)/2)</td><td>How tightly knit v's neighborhood is</td></tr>
+          <tr><td>PageRank</td><td>PR(v) = (1−d)/n + d·Σ PR(u)/deg(u)</td><td>Importance by link structure (Google's original algorithm)</td></tr>
+        </table>
+
+        <h3>Small World Phenomenon</h3>
+        <p>The famous "six degrees of separation" states that any two people are connected by a path of at most 6 acquaintances. Mathematically, real social networks exhibit <em>small diameter</em> (average shortest path length O(log n)) despite having low clustering locally — the "small world" property. This is formalized in the Watts–Strogatz model.</p>
+
+        <div class="formula">Scale-Free Networks (Barabási–Albert model):
+  P(deg = k) ∝ k⁻ᵞ  (power law degree distribution, γ ≈ 2–3)
+  
+  A few "hub" vertices have very high degree while
+  the majority have small degree — 80/20 rule applies.
+
+  Erdős number: shortest path in co-authorship graph to Paul Erdős</div>
+
+        <div class="g2">
+          <div class="card"><div class="c-lbl">Clique</div><div class="c-val">Complete subgraph</div><div class="c-desc">Group where everyone knows everyone — community detection target.</div></div>
+          <div class="card"><div class="c-lbl">Bridge</div><div class="c-val">Cut edge</div><div class="c-desc">Removing it disconnects the network — critical information bottleneck.</div></div>
+        </div>
+
+        <div class="tip">SNA questions often ask you to compute centrality measures for a small graph. Know all four centrality definitions and their formulas. The small-world and scale-free properties of real networks (short diameter, power-law degrees) are conceptual answers worth 2–5 marks each.</div>
+      </div>
+    </div>
+    <!-- ═══════════════════════════════════════════════ UNIT 2 ═══ -->
+    <div class="sec-ban">
+      <span class="sec-num u2">UNIT II</span>
+      <span class="sec-title">Eulerian and Hamiltonian Graphs</span>
+      <div class="sec-line"></div>
+    </div>
+
+    <!-- 2.1 -->
+    <div class="topic u2" id="exploring_travelling">
+      <div class="t-hdr" onclick="openTopic(this)">
+        <span class="t-num">2.1</span>
+        <span class="t-title">Exploring and Travelling</span>
+        <span class="t-bdg">Motivation</span>
+        <svg class="t-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+      <div class="t-body">
+        <div class="def u2">Graph <strong>exploration</strong> refers to traversing all edges of a graph (Eulerian view), while graph <strong>travelling</strong> refers to visiting all vertices (Hamiltonian view); these two distinct goals give rise to fundamentally different algorithmic challenges.</div>
+
+        <p>The distinction between "traversing all edges" and "visiting all vertices" is one of the most profound in all of graph theory. Eulerian circuits (traversing every edge exactly once) can be detected in polynomial time O(V+E), while Hamiltonian cycles (visiting every vertex exactly once) are NP-complete — no polynomial algorithm is known.</p>
+
+        <div class="flow">
+          <span class="fs">Explore every EDGE once</span>
+          <span class="fa">→</span>
+          <span class="fs">Eulerian Circuit / Trail</span>
+          <span class="fa">→</span>
+          <span class="fs">O(V+E) solvable</span>
+        </div>
+        <div class="flow">
+          <span class="fs">Visit every VERTEX once</span>
+          <span class="fa">→</span>
+          <span class="fs">Hamiltonian Cycle / Path</span>
+          <span class="fa">→</span>
+          <span class="fs">NP-complete</span>
+        </div>
+
+        <table>
+          <tr><th>Criterion</th><th>Eulerian Circuit</th><th>Hamiltonian Cycle</th></tr>
+          <tr><td>Objective</td><td>Every edge exactly once</td><td>Every vertex exactly once</td></tr>
+          <tr><td>Returns to start?</td><td>Yes (circuit)</td><td>Yes (cycle)</td></tr>
+          <tr><td>Decision complexity</td><td>P (polynomial)</td><td>NP-complete</td></tr>
+          <tr><td>Characterization</td><td>Neat necessary & sufficient conditions</td><td>Sufficient conditions only (Dirac, Ore)</td></tr>
+          <tr><td>Algorithm</td><td>Fleury's / Hierholzer's</td><td>No efficient algorithm in general</td></tr>
+        </table>
+
+        <div class="tip">This introductory topic is typically a 2-mark definition question. Emphasize the complexity difference: Eulerian is in P; Hamiltonian is NP-complete. This is one of the most famous dichotomies in theoretical computer science.</div>
+      </div>
+    </div>
+
+    <!-- 2.2 -->
+    <div class="topic u2" id="eulerian_graphs">
+      <div class="t-hdr" onclick="openTopic(this)">
+        <span class="t-num">2.2</span>
+        <span class="t-title">Eulerian Graphs</span>
+        <span class="t-bdg">Core Theorem</span>
+        <svg class="t-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+      <div class="t-body">
+        <div class="def u2">A connected graph G is <strong>Eulerian</strong> if it contains an <em>Eulerian circuit</em> — a closed trail that visits every edge of G exactly once; a graph with an <em>Eulerian trail</em> (open) is called semi-Eulerian.</div>
+
+        <p>Euler's 1736 characterization of Eulerian graphs is considered the first theorem of graph theory. The beauty of the result is its complete characterization: a simple necessary and sufficient condition on vertex degrees.</p>
+
+        <h3>Euler's Theorem (Main Characterization)</h3>
+        <div class="formula">A connected graph G has an Eulerian circuit
+  ⟺  every vertex of G has EVEN degree
+
+A connected graph G has an Eulerian trail (not circuit)
+  ⟺  G has exactly TWO vertices of odd degree
+     (the trail starts at one odd-degree vertex and ends at the other)
+
+For directed graphs (digraphs):
+  Eulerian circuit ⟺ for every vertex v: in-degree(v) = out-degree(v)
+  Eulerian trail   ⟺ exactly one vertex has out-degree − in-degree = 1 (start)
+                    and exactly one has in-degree − out-degree = 1 (end)</div>
+
+        <h3>Fleury's Algorithm</h3>
+        <div class="code"><span class="kw">procedure</span> <span class="fn">Fleury</span>(G):
+  <span class="cm">// Prerequisite: G is Eulerian (all degrees even) or semi-Eulerian</span>
+  v ← any vertex (odd-degree vertex if semi-Eulerian)
+  trail ← [v]
+  <span class="kw">while</span> G has edges:
+    <span class="cm">// From current vertex v, pick an edge e = {v, u}</span>
+    <span class="cm">// Prefer non-bridge (bridge only if no other choice)</span>
+    e ← <span class="fn">non_bridge_edge</span>(v) <span class="kw">if available</span> <span class="kw">else</span> <span class="fn">bridge_edge</span>(v)
+    trail.<span class="fn">append</span>(u)
+    G ← G − {e}   <span class="cm">// Remove the edge</span>
+    v ← u
+  <span class="kw">return</span> trail</div>
+
+        <h3>Hierholzer's Algorithm (O(E) — more efficient)</h3>
+        <div class="code"><span class="kw">procedure</span> <span class="fn">Hierholzer</span>(G):
+  <span class="cm">// Start with any cycle, then extend</span>
+  stack ← [start_vertex];  circuit ← []
+  <span class="kw">while</span> stack ≠ ∅:
+    v ← stack.<span class="fn">top</span>()
+    <span class="kw">if</span> <span class="fn">Adj</span>[v] ≠ ∅:
+      u ← <span class="fn">Adj</span>[v].<span class="fn">pop</span>()
+      stack.<span class="fn">push</span>(u)
+    <span class="kw">else</span>:
+      circuit.<span class="fn">append</span>(stack.<span class="fn">pop</span>())
+  <span class="kw">return</span> <span class="fn">reverse</span>(circuit)  <span class="cm">// O(E) time</span></div>
+
+        <table>
+          <tr><th>Scenario</th><th>Condition</th><th>Result</th></tr>
+          <tr><td>Eulerian circuit</td><td>All vertices even degree, connected</td><td>Closed trail covering all edges</td></tr>
+          <tr><td>Eulerian trail</td><td>Exactly 2 odd-degree vertices, connected</td><td>Open trail from one odd vertex to other</td></tr>
+          <tr><td>Neither</td><td>More than 2 odd-degree vertices</td><td>No Eulerian trail exists</td></tr>
+        </table>
+
+        <div class="tip">State the theorem precisely with both directions (⟺). Prove it — the proof uses induction on edges and the key lemma that any connected graph with all even degrees contains a cycle. For Fleury's, emphasize "avoid bridges" as the guiding principle. Know Hierholzer's O(E) algorithm too.</div>
+      </div>
+    </div>
+
+    <!-- 2.3 -->
+    <div class="topic u2" id="konigsberg">
+      <div class="t-hdr" onclick="openTopic(this)">
+        <span class="t-num">2.3</span>
+        <span class="t-title">Königsberg Bridge Problem</span>
+        <span class="t-bdg">Historical Origin</span>
+        <svg class="t-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+      <div class="t-body">
+        <div class="def u2">The <strong>Königsberg Bridge Problem</strong> (1736) asks whether it is possible to walk through the city of Königsberg crossing each of its seven bridges exactly once; Euler proved it impossible, founding graph theory.</div>
+
+        <p>The city of Königsberg (now Kaliningrad, Russia) was divided by the Pregel River into four landmasses, connected by seven bridges. Citizens wondered if a walk existed crossing each bridge exactly once. Euler abstracted landmasses as vertices and bridges as edges, creating the first graph-theoretic argument.</p>
+
+        <h3>The Graph Model</h3>
+        <div class="g2">
+          <div class="card"><div class="c-lbl">Vertex A (North bank)</div><div class="c-val">deg = 3</div><div class="c-desc">Connected to 3 bridges — ODD degree.</div></div>
+          <div class="card"><div class="c-lbl">Vertex B (South bank)</div><div class="c-val">deg = 3</div><div class="c-desc">Connected to 3 bridges — ODD degree.</div></div>
+          <div class="card"><div class="c-lbl">Vertex C (East island)</div><div class="c-val">deg = 3</div><div class="c-desc">Connected to 3 bridges — ODD degree.</div></div>
+          <div class="card"><div class="c-lbl">Vertex D (West island)</div><div class="c-val">deg = 5</div><div class="c-desc">Connected to 5 bridges — ODD degree.</div></div>
+        </div>
+
+        <div class="formula">Königsberg Bridge Graph:
+  Vertices: {A, B, C, D}  (four landmasses)
+  Edges: 7 bridges (multigraph — multiple edges between same pair)
+  
+  Degree sequence: deg(A)=3, deg(B)=3, deg(C)=3, deg(D)=5
+  All four vertices have ODD degree
+  
+  For an Eulerian trail: need exactly 0 or 2 odd-degree vertices
+  For an Eulerian circuit: need 0 odd-degree vertices
+  
+  Result: 4 odd-degree vertices → NEITHER exists → Problem is IMPOSSIBLE</div>
+
+        <h3>Euler's Proof Structure</h3>
+        <div class="flow">
+          <span class="fs">Abstract city → multigraph</span>
+          <span class="fa">→</span>
+          <span class="fs">Count vertex degrees</span>
+          <span class="fa">→</span>
+          <span class="fs">4 vertices, all odd degree</span>
+          <span class="fa">→</span>
+          <span class="fs">Euler's theorem → impossible</span>
+        </div>
+
+        <p><strong>Historical significance:</strong> Euler's solution introduced the ideas of graph connectivity, vertex degrees, and the abstract representation of geometric configurations — founding graph theory as a mathematical discipline in 1736.</p>
+
+        <div class="tip">This is a near-certain exam question. Draw the multigraph, list the degree of each vertex, and invoke Euler's theorem. The answer is always: "Impossible because all four vertices have odd degree; an Eulerian circuit requires all even degrees, and an Eulerian trail requires exactly two odd-degree vertices."</div>
+      </div>
+    </div>
+
+    <!-- 2.4 -->
+    <div class="topic u2" id="hamiltonian_graphs">
+      <div class="t-hdr" onclick="openTopic(this)">
+        <span class="t-num">2.4</span>
+        <span class="t-title">Hamiltonian Graphs</span>
+        <span class="t-bdg">NP-Hard Problem</span>
+        <svg class="t-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+      <div class="t-body">
+        <div class="def u2">A graph G is <strong>Hamiltonian</strong> if it contains a <em>Hamiltonian cycle</em> — a cycle that visits every vertex exactly once; it is <strong>semi-Hamiltonian</strong> if it contains a Hamiltonian path (open walk visiting every vertex once).</div>
+
+        <p>Named after William Rowan Hamilton, who marketed the "Icosian game" (1857) — find a cycle along the edges of a dodecahedron visiting each vertex once. Unlike Eulerian graphs, no clean necessary-and-sufficient condition is known. Several sufficient conditions exist.</p>
+
+        <h3>Sufficient Conditions (Not Necessary!)</h3>
+        <div class="formula">Dirac's Theorem (1952):
+  If G is a simple graph with n ≥ 3 vertices and δ(G) ≥ n/2,
+  then G is Hamiltonian.
+
+Ore's Theorem (1960):
+  If G is a simple graph with n ≥ 3 vertices and for every pair
+  of non-adjacent vertices u, v: deg(u) + deg(v) ≥ n,
+  then G is Hamiltonian.
+
+  Note: Ore's theorem IMPLIES Dirac's theorem (stronger result)</div>
+
+        <h3>Necessary Conditions (for non-Hamiltonicity)</h3>
+        <div class="formula">If G is Hamiltonian, then for every S ⊆ V:
+  ω(G − S) ≤ |S|
+  where ω(G − S) = number of connected components of G after removing S.
+
+  This is used to PROVE a graph is NOT Hamiltonian:
+  Find S such that ω(G − S) > |S| → G is not Hamiltonian.</div>
+
+        <table>
+          <tr><th>Property</th><th>Eulerian</th><th>Hamiltonian</th></tr>
+          <tr><td>Edge vs Vertex</td><td>All edges once</td><td>All vertices once</td></tr>
+          <tr><td>Iff condition</td><td>Yes — all even degrees</td><td>No clean iff known</td></tr>
+          <tr><td>Complexity</td><td>O(V+E) — polynomial</td><td>NP-complete</td></tr>
+          <tr><td>Key theorems</td><td>Euler's theorem</td><td>Dirac's, Ore's (sufficient only)</td></tr>
+          <tr><td>Algorithm</td><td>Hierholzer's O(E)</td><td>Backtracking, DP O(2ⁿ·n)</td></tr>
+        </table>
+
+        <h3>Hamiltonian Cycle via Dynamic Programming</h3>
+        <div class="code"><span class="cm">// Held-Karp DP: O(2ⁿ · n) time, O(2ⁿ · n) space</span>
+<span class="cm">// dp[S][v] = True if Hamiltonian path exists visiting exactly</span>
+<span class="cm">//            the vertices in set S, ending at vertex v</span>
+dp[{start}][start] ← <span class="kw">True</span>
+<span class="kw">for each</span> subset S (in increasing size):
+  <span class="kw">for each</span> v ∈ S:
+    <span class="kw">for each</span> u ∈ S, u ≠ v:
+      <span class="kw">if</span> dp[S − {v}][u] <span class="kw">and</span> {u,v} ∈ E:
+        dp[S][v] ← <span class="kw">True</span>
+<span class="cm">// Hamiltonian cycle exists if dp[V][start] = True for some back edge</span></div>
+
+        <div class="tip">Dirac's and Ore's theorems are sufficient conditions, NOT necessary — always state this. The NP-completeness of Hamiltonian cycle is a landmark result. For proofs of non-Hamiltonicity, use the component argument: find S with ω(G−S) > |S|.</div>
+      </div>
+    </div>
+
+    <!-- 2.5 -->
+    <div class="topic u2" id="dominoes">
+      <div class="t-hdr" onclick="openTopic(this)">
+        <span class="t-num">2.5</span>
+        <span class="t-title">Application: Dominoes</span>
+        <span class="t-bdg">Application</span>
+        <svg class="t-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+      <div class="t-body">
+        <div class="def u2">The <strong>Domino problem</strong> asks whether a complete set of dominoes (all pairs {i,j} for 0 ≤ i ≤ j ≤ n) can be arranged in a chain such that adjacent dominoes share a matching number — a direct application of Eulerian trails.</div>
+
+        <p>A standard double-6 domino set contains 28 tiles: all pairs {i,j} with 0 ≤ i ≤ j ≤ 6. The chaining problem (can they be laid end-to-end so touching ends match?) maps perfectly onto Eulerian trail existence in a multigraph.</p>
+
+        <h3>Graph Model</h3>
+        <div class="flow">
+          <span class="fs">Vertices: numbers 0–6</span>
+          <span class="fa">→</span>
+          <span class="fs">Each domino {i,j} = one edge</span>
+          <span class="fa">→</span>
+          <span class="fs">Chain = Eulerian trail</span>
+          <span class="fa">→</span>
+          <span class="fs">Circuit = closed chain</span>
+        </div>
+
+        <div class="formula">Double-6 domino set:
+  Vertices: {0, 1, 2, 3, 4, 5, 6}  (7 vertices)
+  Edges: 28 tiles (21 non-doubles + 7 doubles as loops)
+  
+  Treating doubles as loops: each doubles tile {i,i} contributes 2 to deg(i)
+  Non-double {i,j} contributes 1 to deg(i) and 1 to deg(j)
+  
+  Degree of vertex i = (number of tiles with value i)
+                     = (i + 1) + (6 − i) = 7  for all i ∈ {0,...,6}
+  All 7 vertices have degree 7 (ODD)
+  
+  7 odd-degree vertices → no Eulerian trail of the full set
+  But removing one domino can make exactly 2 vertices odd → trail exists!</div>
+
+        <table>
+          <tr><th>Domino Variant</th><th>Graph Property</th><th>Chain Possible?</th></tr>
+          <tr><td>Double-n set (n ≥ 1)</td><td>All degrees = n+1</td><td>If n+1 is even → circuit; if odd → no trail without omission</td></tr>
+          <tr><td>Subset of dominoes</td><td>Check degree parity</td><td>Eulerian trail iff 0 or 2 odd-degree vertices</td></tr>
+          <tr><td>Circular arrangement</td><td>Eulerian circuit</td><td>All degrees must be even</td></tr>
+        </table>
+
+        <div class="tip">State the bijection clearly: domino ↔ edge, number ↔ vertex, chain ↔ trail. Then apply Euler's theorem directly. Compute degrees to determine feasibility. This demonstrates the power of graph modeling for recreational mathematics.</div>
+      </div>
+    </div>
+
+    <!-- 2.6 -->
+    <div class="topic u2" id="chinese_postman">
+      <div class="t-hdr" onclick="openTopic(this)">
+        <span class="t-num">2.6</span>
+        <span class="t-title">Chinese Postman Problem</span>
+        <span class="t-bdg">Optimization</span>
+        <svg class="t-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+      <div class="t-body">
+        <div class="def u2">The <strong>Chinese Postman Problem</strong> (Route Inspection Problem) asks for the minimum-weight closed walk that traverses every edge of a weighted graph at least once — finding the most efficient postal delivery route.</div>
+
+        <p>Formulated by Chinese mathematician Mei-Ko Kwan in 1962, this problem is efficiently solvable in polynomial time. The key insight: if the graph is already Eulerian, the circuit itself is optimal; otherwise, we must repeat some edges, and the minimum cost of repetition equals the minimum weight perfect matching on odd-degree vertices.</p>
+
+        <h3>Algorithm</h3>
+        <div class="flow">
+          <span class="fs">Find all odd-degree vertices</span>
+          <span class="fa">→</span>
+          <span class="fs">Find min-weight perfect matching on odd vertices</span>
+          <span class="fa">→</span>
+          <span class="fs">Duplicate matched edges</span>
+          <span class="fa">→</span>
+          <span class="fs">Find Eulerian circuit in augmented graph</span>
+        </div>
+
+        <div class="code"><span class="kw">procedure</span> <span class="fn">ChinesePostman</span>(G, w):
+  <span class="cm">// Step 1: Identify odd-degree vertices</span>
+  O ← {v ∈ V : deg(v) is odd}
+  <span class="kw">if</span> O = ∅: <span class="kw">return</span> <span class="fn">EulerianCircuit</span>(G)
+  
+  <span class="cm">// Step 2: Find shortest paths between all pairs in O</span>
+  D ← <span class="fn">AllPairsShortestPaths</span>(G, w)  <span class="cm">// Floyd-Warshall</span>
+  
+  <span class="cm">// Step 3: Find min-weight perfect matching M on vertex set O</span>
+  M ← <span class="fn">MinWeightPerfectMatching</span>(O, D)
+  
+  <span class="cm">// Step 4: Augment G by duplicating edges on matched paths</span>
+  G' ← G ∪ <span class="fn">DuplicateEdges</span>(M)
+  
+  <span class="cm">// Step 5: G' is now Eulerian — find circuit</span>
+  <span class="kw">return</span> <span class="fn">Hierholzer</span>(G')</div>
+
+        <div class="formula">Minimum extra cost = min-weight perfect matching on odd-degree vertices
+
+Total route cost = Σ w(e) + extra_matching_cost
+                   e∈E
+
+Time complexity:
+  Finding odd vertices:      O(V)
+  All-pairs shortest paths:  O(V³) Floyd-Warshall
+  Min-weight matching:       O(|O|³) where |O| = # odd vertices
+  Eulerian circuit:          O(E)
+  
+  Overall: O(V³)</div>
+
+        <table>
+          <tr><th>Step</th><th>Operation</th><th>Purpose</th></tr>
+          <tr><td>1</td><td>Find odd-degree vertices</td><td>Identify where Eulerian property fails</td></tr>
+          <tr><td>2</td><td>All-pairs shortest paths</td><td>Compute cost to "fix" each pair of odd vertices</td></tr>
+          <tr><td>3</td><td>Min-weight perfect matching</td><td>Pair up odd vertices at minimum extra cost</td></tr>
+          <tr><td>4</td><td>Duplicate edges on matching paths</td><td>Make all degrees even (Eulerian)</td></tr>
+          <tr><td>5</td><td>Euler circuit</td><td>Optimal route traverses all edges</td></tr>
+        </table>
+
+        <p><strong>Real-world applications:</strong> Mail delivery routes, road inspection, snow plowing, garbage collection — any scenario where all edges (roads/streets) must be traversed at minimum total cost.</p>
+
+        <div class="tip">The key insight is: the extra cost is the minimum-weight perfect matching on odd-degree vertices. This connects to Unit V matching theory. Know all 5 steps and their time complexities. The Chinese Postman is in P; distinguish from TSP which is NP-hard.</div>
+      </div>
+    </div>
+
+    <!-- 2.7 -->
+    <div class="topic u2" id="tsp">
+      <div class="t-hdr" onclick="openTopic(this)">
+        <span class="t-num">2.7</span>
+        <span class="t-title">Travelling Salesman Problem (TSP)</span>
+        <span class="t-bdg">NP-Hard</span>
+        <svg class="t-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+      <div class="t-body">
+        <div class="def u2">The <strong>Travelling Salesman Problem (TSP)</strong> asks for the minimum-weight Hamiltonian cycle in a complete weighted graph — find the shortest tour visiting every city exactly once and returning to the start.</div>
+
+        <p>TSP is one of the most famous and intensively studied problems in combinatorial optimization. It is NP-hard in general, meaning no polynomial-time algorithm is known. The problem has enormous practical applications in logistics, circuit board drilling, DNA sequencing, and vehicle routing.</p>
+
+        <h3>Exact Approaches</h3>
+        <div class="code"><span class="cm">// Brute force: O(n!) — try all Hamiltonian cycles</span>
+<span class="kw">for each</span> permutation π <span class="kw">of</span> {1,...,n}:
+  cost ← w(π[n],π[1]) + Σᵢ w(π[i],π[i+1])
+  <span class="fn">best</span> ← <span class="fn">min</span>(best, cost)
+
+<span class="cm">// Held-Karp DP: O(2ⁿ · n²) time — much better than O(n!)</span>
+dp[S][v] = min cost to visit all vertices in S, ending at v, starting at 1
+dp[{1}][1] ← 0
+<span class="kw">for each</span> S containing 1:
+  <span class="kw">for each</span> v ∈ S:
+    <span class="kw">for each</span> u ∉ S:
+      dp[S∪{u}][u] ← <span class="fn">min</span>(dp[S∪{u}][u], dp[S][v] + w(v,u))
+Answer: <span class="fn">min</span>ᵥ(dp[V][v] + w(v,1))</div>
+
+        <h3>Approximation Algorithms</h3>
+        <table>
+          <tr><th>Algorithm</th><th>Ratio</th><th>Method</th><th>Requirement</th></tr>
+          <tr><td>Nearest Neighbor</td><td>O(log n)</td><td>Greedy: always visit nearest unvisited city</td><td>None</td></tr>
+          <tr><td>Christofides-Serdyukov</td><td>3/2</td><td>MST + min-weight matching + Euler circuit shortcut</td><td>Triangle inequality</td></tr>
+          <tr><td>2-Opt / 3-Opt</td><td>Local optimal</td><td>Iterative edge swap to reduce tour length</td><td>None (heuristic)</td></tr>
+          <tr><td>MST-based 2-approx</td><td>2</td><td>DFS preorder on MST</td><td>Triangle inequality</td></tr>
+        </table>
+
+        <h3>Christofides Algorithm (Best known approximation)</h3>
+        <div class="flow">
+          <span class="fs">Compute MST T</span>
+          <span class="fa">→</span>
+          <span class="fs">Find odd-degree vertices in T</span>
+          <span class="fa">→</span>
+          <span class="fs">Min-weight perfect matching M on odd vertices</span>
+          <span class="fa">→</span>
+          <span class="fs">Combine T ∪ M (Eulerian multigraph)</span>
+          <span class="fa">→</span>
+          <span class="fs">Find Euler circuit</span>
+          <span class="fa">→</span>
+          <span class="fs">Shortcut repeated vertices</span>
+        </div>
+
+        <div class="formula">Christofides Guarantee (metric TSP):
+  Cost(Christofides tour) ≤ (3/2) · OPT
+  
+  Proof sketch:
+    cost(MST) ≤ OPT  (remove one edge from optimal tour → spanning tree)
+    cost(matching) ≤ OPT/2  (optimal tour on odd vertices costs ≤ OPT/2)
+    Total ≤ OPT + OPT/2 = (3/2)·OPT</div>
+
+        <div class="tip">TSP is a near-certain 10-mark question. Know: (1) NP-hardness, (2) exact O(2ⁿn²) DP, (3) Christofides 3/2-approximation with proof, (4) MST-based 2-approximation. The comparison with Chinese Postman (P vs NP-hard) is a key contrast to draw.</div>
+      </div>
+    </div>
+    <!-- ═══════════════════════════════════════════════ UNIT 3 ═══ -->
+    <div class="sec-ban">
+      <span class="sec-num u3">UNIT III</span>
+      <span class="sec-title">Paths and Connectivity</span>
+      <div class="sec-line"></div>
+    </div>
+
+    <!-- 3.1 -->
+    <div class="topic u3" id="connected_graphs">
+      <div class="t-hdr" onclick="openTopic(this)">
+        <span class="t-num">3.1</span>
+        <span class="t-title">Connected Graphs and Digraphs</span>
+        <span class="t-bdg">Connectivity</span>
+        <svg class="t-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+      <div class="t-body">
+        <div class="def u3">A graph G is <strong>connected</strong> if there exists a path between every pair of vertices; a digraph is <strong>strongly connected</strong> if for every ordered pair (u,v) there is a directed path from u to v and from v to u.</div>
+
+        <p>Connectivity is one of the most important structural properties of a graph. In network design, connectivity relates to fault tolerance — a highly connected network can survive more failures. Graph theory provides precise measures of "how connected" a graph is through vertex connectivity κ(G) and edge connectivity λ(G).</p>
+
+        <h3>Connectivity Measures</h3>
+        <div class="formula">Vertex connectivity κ(G):
+  Minimum number of vertices whose removal disconnects G
+  (or makes it trivial — single vertex)
+  
+Edge connectivity λ(G):
+  Minimum number of edges whose removal disconnects G
+
+Minimum degree δ(G):
+  Minimum degree over all vertices
+
+Whitney's Inequality:  κ(G) ≤ λ(G) ≤ δ(G)
+
+For complete graph Kₙ: κ = λ = δ = n−1</div>
+
+        <h3>Cut Vertices and Bridges</h3>
+        <div class="g2">
+          <div class="card"><div class="c-lbl">Cut Vertex (Articulation Point)</div><div class="c-val">κ drops when removed</div><div class="c-desc">Removing v increases the number of connected components. Found by DFS — a vertex v is a cut vertex if it has a child in the DFS tree with no back edge to an ancestor of v.</div></div>
+          <div class="card"><div class="c-lbl">Bridge (Cut Edge)</div><div class="c-val">λ drops when removed</div><div class="c-desc">Removing edge e increases connected components. An edge is a bridge iff it is not part of any cycle.</div></div>
+        </div>
+
+        <h3>Strong Connectivity in Digraphs</h3>
+        <table>
+          <tr><th>Connectivity Type</th><th>Definition</th><th>Detection</th></tr>
+          <tr><td>Strongly connected</td><td>∀ u,v: path u→v and v→u exist</td><td>Two DFS passes (Kosaraju/Tarjan)</td></tr>
+          <tr><td>Weakly connected</td><td>Connected when arc directions ignored</td><td>One BFS/DFS on underlying undirected graph</td></tr>
+          <tr><td>Unilaterally connected</td><td>∀ u,v: path u→v OR v→u (at least one)</td><td>Check SCCs form a path in DAG</td></tr>
+        </table>
+
+        <h3>Kosaraju's SCC Algorithm</h3>
+        <div class="code"><span class="kw">procedure</span> <span class="fn">Kosaraju</span>(G):
+  <span class="cm">// Step 1: DFS on G; record finish order</span>
+  <span class="fn">DFS</span>(G) → finish_order stack
+  
+  <span class="cm">// Step 2: Compute transpose graph G^T</span>
+  G_T ← <span class="fn">Transpose</span>(G)
+  
+  <span class="cm">// Step 3: DFS on G^T in reverse finish order</span>
+  <span class="kw">while</span> stack ≠ ∅:
+    v ← stack.<span class="fn">pop</span>()
+    <span class="kw">if</span> v not visited:
+      <span class="fn">DFS</span>(G_T, v)  <span class="cm">// Each DFS tree = one SCC</span>
+<span class="cm">// Time: O(V + E)</span></div>
+
+        <div class="tip">Know Whitney's inequality κ ≤ λ ≤ δ and be able to give examples where strict inequalities hold. For digraphs, distinguish strongly, weakly, and unilaterally connected. Kosaraju's algorithm (two DFS passes) should be written from memory.</div>
+      </div>
+    </div>
+
+    <!-- 3.2 -->
+    <div class="topic u3" id="mengers_theorem">
+      <div class="t-hdr" onclick="openTopic(this)">
+        <span class="t-num">3.2</span>
+        <span class="t-title">Menger's Theorem</span>
+        <span class="t-bdg">Key Theorem</span>
+        <svg class="t-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+      <div class="t-body">
+        <div class="def u3"><strong>Menger's Theorem</strong> (1927) states that for any two non-adjacent vertices u and v in a graph G, the maximum number of internally vertex-disjoint u-v paths equals the minimum number of vertices in any u-v separator (vertex cut separating u from v).</div>
+
+        <p>Menger's theorem is the graph-theoretic analogue of the max-flow min-cut theorem and is fundamental to connectivity theory. It provides the mathematical basis for fault-tolerant network design: if you need k independent paths, you must "cut" at least k vertices to disconnect the source from the destination.</p>
+
+        <h3>Both Versions of Menger's Theorem</h3>
+        <div class="formula">Vertex version:
+  max {|P| : P is a set of internally vertex-disjoint u-v paths}
+  = min {|S| : S is a u-v vertex separator}
+  where S ⊆ V \ {u,v} and S separates u from v.
+
+Edge version:
+  max {|P| : P is a set of edge-disjoint u-v paths}
+  = min {|F| : F ⊆ E, removing F disconnects u from v}
+  = local edge connectivity λ(u,v)
+
+Global vertex connectivity κ(G) = min over all non-adjacent pairs u,v
+  of the local vertex connectivity κ(u,v)</div>
+
+        <h3>Relation to Max-Flow</h3>
+        <p>The edge version of Menger's theorem is a direct consequence of the max-flow min-cut theorem: assign unit capacity to each edge, then the max flow from u to v equals the minimum cut capacity, which equals the minimum number of edges to remove.</p>
+
+        <div class="flow">
+          <span class="fs">Set unit capacities on all edges</span>
+          <span class="fa">→</span>
+          <span class="fs">Max-flow from u to v</span>
+          <span class="fa">→</span>
+          <span class="fs">= Min edge cut (Menger edge)</span>
+          <span class="fa">→</span>
+          <span class="fs">= Max edge-disjoint paths</span>
+        </div>
+
+        <table>
+          <tr><th>Version</th><th>Disjoint Paths</th><th>Separator</th><th>Application</th></tr>
+          <tr><td>Vertex</td><td>Internally vertex-disjoint</td><td>Vertex cut set</td><td>Node-fault tolerance</td></tr>
+          <tr><td>Edge</td><td>Edge-disjoint</td><td>Edge cut (bond)</td><td>Link-fault tolerance</td></tr>
+          <tr><td>Global</td><td>κ(G) vertex-disjoint paths</td><td>Minimum vertex cut</td><td>Overall robustness</td></tr>
+        </table>
+
+        <div class="hbox">Menger's Theorem is equivalent to the max-flow min-cut theorem when applied to unit-capacity networks. This connection unifies connectivity and flow theory.</div>
+
+        <div class="tip">State both vertex and edge versions precisely. The proof uses induction on the number of edges and the concept of flow augmentation. Always link Menger's theorem to max-flow min-cut. Applications: network fault tolerance — need k vertex-disjoint paths to tolerate k−1 node failures.</div>
+      </div>
+    </div>
+
+    <!-- 3.3 -->
+    <div class="topic u3" id="telecom_networks">
+      <div class="t-hdr" onclick="openTopic(this)">
+        <span class="t-num">3.3</span>
+        <span class="t-title">Application: Reliable Telecommunication Networks</span>
+        <span class="t-bdg">Application</span>
+        <svg class="t-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+      <div class="t-body">
+        <div class="def u3">A <strong>reliable telecommunication network</strong> must maintain connectivity even under partial failures; graph connectivity metrics (κ, λ) directly quantify the number of simultaneous node or link failures the network can survive.</div>
+
+        <p>In telecommunications, networks must tolerate equipment failures without losing service. Routers and switches can fail (vertex failures) and links can break (edge failures). Graph theory provides the mathematical framework for designing networks that survive a given number of failures.</p>
+
+        <h3>Fault Tolerance via Graph Connectivity</h3>
+        <div class="g2">
+          <div class="card"><div class="c-lbl">k-connected network</div><div class="c-val">κ(G) = k</div><div class="c-desc">Can tolerate k−1 simultaneous node failures. By Menger's theorem, k vertex-disjoint paths exist between any pair of nodes.</div></div>
+          <div class="card"><div class="c-lbl">k-edge-connected</div><div class="c-val">λ(G) = k</div><div class="c-desc">Can tolerate k−1 simultaneous link failures. k edge-disjoint paths exist between any pair.</div></div>
+        </div>
+
+        <h3>Design Principles</h3>
+        <table>
+          <tr><th>Requirement</th><th>Graph Property</th><th>Design Implication</th></tr>
+          <tr><td>Single failure tolerance</td><td>κ(G) ≥ 2 (2-connected)</td><td>No single point of failure; no cut vertices</td></tr>
+          <tr><td>Dual failure tolerance</td><td>κ(G) ≥ 3 (3-connected)</td><td>Any 2 nodes can fail and network stays connected</td></tr>
+          <tr><td>Link redundancy</td><td>λ(G) ≥ 2</td><td>No bridge edges; every link has a backup</td></tr>
+          <tr><td>Internet backbone</td><td>High κ, λ</td><td>BGP routing exploits multiple disjoint paths</td></tr>
+        </table>
+
+        <div class="formula">Minimum cost k-connected network:
+  Find a spanning subgraph H of G such that κ(H) ≥ k
+  and Σ w(e) is minimized for e ∈ E(H).
+  
+  For k=1: Minimum Spanning Tree (MST)
+  For k=2: Minimum 2-connected spanning subgraph (harder)
+  For k≥2: Generally NP-hard</div>
+
+        <p><strong>Real-world example:</strong> Internet backbone networks like AT&T and Verizon maintain extremely high edge connectivity (λ > 10 for core routers). ARPANET, the precursor to the Internet, was specifically designed to maintain connectivity even after nuclear strikes — requiring κ ≥ 2 across all nodes.</p>
+
+        <div class="tip">Connect this topic explicitly to Menger's theorem: k-connectivity implies k vertex-disjoint paths by Menger's, which means the network survives k−1 node failures. The internet's robustness comes from this principle. Minimum spanning tree solves the k=1 case optimally.</div>
+      </div>
+    </div>
+
+    <!-- 3.4 -->
+    <div class="topic u3" id="network_flows">
+      <div class="t-hdr" onclick="openTopic(this)">
+        <span class="t-num">3.4</span>
+        <span class="t-title">Network Flows and Applications</span>
+        <span class="t-bdg">Flow Theory</span>
+        <svg class="t-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+      <div class="t-body">
+        <div class="def u3">A <strong>flow network</strong> is a directed graph G = (V, E) with a capacity function c: E → ℝ≥0, a designated source s, and a sink t; a <strong>flow</strong> f is an assignment of non-negative values to edges satisfying capacity and conservation constraints.</div>
+
+        <p>Network flow theory, developed by Ford and Fulkerson in the 1950s, provides a unified framework for solving a wide class of optimization problems including matching, transportation, scheduling, and connectivity. The central result — the max-flow min-cut theorem — is one of the most influential theorems in combinatorial optimization.</p>
+
+        <h3>Flow Conditions</h3>
+        <div class="formula">Capacity constraint:    0 ≤ f(u,v) ≤ c(u,v)  ∀ (u,v) ∈ E
+
+Flow conservation:     Σᵥ f(u,v) = Σᵥ f(v,u)  ∀ u ∈ V \ {s,t}
+  (flow in = flow out at every non-source, non-sink vertex)
+
+Value of flow:         |f| = Σᵥ f(s,v) − Σᵥ f(v,s)
+                            = net flow out of source s</div>
+
+        <h3>Residual Graph</h3>
+        <p>The <em>residual graph</em> Gf has the same vertices as G. For each edge (u,v) with f(u,v) < c(u,v), add a forward edge with residual capacity c(u,v) − f(u,v). For each edge with f(u,v) > 0, add a backward edge with capacity f(u,v). Augmenting paths exist in Gf to increase flow.</p>
+
+        <div class="formula">Residual capacity:
+  cf(u,v) = c(u,v) − f(u,v)  for forward edge
+  cf(v,u) = f(u,v)            for backward (cancellation) edge</div>
+
+        <h3>Applications of Network Flow</h3>
+        <table>
+          <tr><th>Problem</th><th>Flow Reduction</th><th>Complexity</th></tr>
+          <tr><td>Maximum bipartite matching</td><td>Unit capacity flow; s connects to left, t connects from right</td><td>O(E√V)</td></tr>
+          <tr><td>Assignment problem</td><td>Unit capacity bipartite flow</td><td>O(V·E)</td></tr>
+          <tr><td>Transportation problem</td><td>Min-cost flow on bipartite network</td><td>O(V·E·log V)</td></tr>
+          <tr><td>Project scheduling</td><td>Longest path in DAG via flow</td><td>O(V+E)</td></tr>
+          <tr><td>Connectivity (Menger's)</td><td>Unit capacity, max flow = max disjoint paths</td><td>O(V·E)</td></tr>
+        </table>
+
+        <div class="tip">Define flow carefully with both constraints. The residual graph concept is crucial — every max-flow algorithm operates on the residual graph. Know the applications: bipartite matching reduces to max flow with unit capacities, and this is how Hall's theorem connects to flow theory.</div>
+      </div>
+    </div>
+
+    <!-- 3.5 -->
+    <div class="topic u3" id="flows_cuts">
+      <div class="t-hdr" onclick="openTopic(this)">
+        <span class="t-num">3.5</span>
+        <span class="t-title">Flows and Cuts in Networks</span>
+        <span class="t-bdg">Duality</span>
+        <svg class="t-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+      <div class="t-body">
+        <div class="def u3">An <strong>s-t cut</strong> (S, T) in a flow network is a partition of V into sets S (containing s) and T (containing t); the <strong>capacity</strong> of the cut is the sum of capacities of edges from S to T. The min-cut is the cut of minimum capacity.</div>
+
+        <p>The duality between maximum flow and minimum cut is the cornerstone of network flow theory. Every flow provides a lower bound on the min cut; every cut provides an upper bound on the max flow. The max-flow min-cut theorem says these bounds meet — a profound linear programming duality result.</p>
+
+        <h3>Max-Flow Min-Cut Theorem</h3>
+        <div class="formula">For any flow network with source s and sink t:
+
+  max |f| = min capacity(S,T) over all s-t cuts (S,T)
+
+Weak duality: |f| ≤ capacity(S,T) for ANY flow f and cut (S,T)
+
+Strong duality (max-flow min-cut): the maximum achievable flow
+  equals the capacity of the minimum cut.
+
+Proof via augmenting paths:
+  f is a max flow ⟺ there is no augmenting path in Gf
+                  ⟺ min cut is saturated</div>
+
+        <h3>Cut Capacity Calculation</h3>
+        <div class="formula">capacity(S,T) = Σ c(u,v)  for all edges u ∈ S, v ∈ T
+  (only forward edges from S to T count — not backward edges T→S)
+
+Net flow across cut = |f| (flow conservation implies this)
+Flow ≤ capacity of any cut → max flow ≤ min cut capacity</div>
+
+        <table>
+          <tr><th>Concept</th><th>Primal (Flow)</th><th>Dual (Cut)</th></tr>
+          <tr><td>Objective</td><td>Maximize flow value |f|</td><td>Minimize cut capacity</td></tr>
+          <tr><td>Bound</td><td>Lower bound on min cut</td><td>Upper bound on max flow</td></tr>
+          <tr><td>Optimality</td><td>Max flow reached</td><td>Min cut reached</td></tr>
+          <tr><td>Certificate</td><td>Augmenting path free Gf</td><td>Saturated cut edges</td></tr>
+        </table>
+
+        <p><strong>Example:</strong> In a pipeline network, maximum oil throughput from refinery (s) to distribution hub (t) equals the bottleneck capacity of the pipeline network, identified by the minimum cut across the network.</p>
+
+        <div class="tip">State max-flow min-cut as a theorem with proof sketch. Know the weak duality (any flow ≤ any cut) and strong duality (max flow = min cut). When computing min cut, show both S, T sets and sum only forward-edge capacities from S to T.</div>
+      </div>
+    </div>
+
+    <!-- 3.6 -->
+    <div class="topic u3" id="maxflow">
+      <div class="t-hdr" onclick="openTopic(this)">
+        <span class="t-num">3.6</span>
+        <span class="t-title">Maximum-Flow Problem</span>
+        <span class="t-bdg">Algorithm</span>
+        <svg class="t-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+      <div class="t-body">
+        <div class="def u3">The <strong>maximum-flow problem</strong> is to find a flow of maximum value in a network; the <strong>Ford-Fulkerson method</strong> solves it by repeatedly finding augmenting paths in the residual graph and augmenting the flow along them.</div>
+
+        <h3>Ford-Fulkerson Method</h3>
+        <div class="code"><span class="kw">procedure</span> <span class="fn">FordFulkerson</span>(G, s, t):
+  f(u,v) ← <span class="num">0</span> <span class="kw">for all</span> (u,v) ∈ E   <span class="cm">// Initialize zero flow</span>
+  <span class="kw">while</span> ∃ augmenting path p from s to t in Gf:
+    cf(p) ← <span class="fn">min</span>{cf(u,v) : (u,v) ∈ p}  <span class="cm">// Bottleneck capacity</span>
+    <span class="kw">for each</span> edge (u,v) ∈ p:
+      f(u,v) ← f(u,v) + cf(p)
+      f(v,u) ← f(v,u) − cf(p)   <span class="cm">// Update reverse flow</span>
+  <span class="kw">return</span> f</div>
+
+        <h3>Edmonds-Karp (BFS augmenting paths)</h3>
+        <div class="code"><span class="kw">procedure</span> <span class="fn">EdmondsKarp</span>(G, s, t):
+  <span class="cm">// Same as Ford-Fulkerson but ALWAYS use BFS for augmenting path</span>
+  <span class="cm">// BFS finds shortest augmenting path (fewest edges)</span>
+  <span class="kw">while</span> ∃ path (found by <span class="fn">BFS</span> in Gf):
+    <span class="fn">augment</span>(p)
+  <span class="cm">// Guaranteed O(VE²) time — no infinite loop risk</span></div>
+
+        <table>
+          <tr><th>Algorithm</th><th>Path Selection</th><th>Time Complexity</th><th>Notes</th></tr>
+          <tr><td>Ford-Fulkerson</td><td>Any augmenting path</td><td>O(E · |f*|)</td><td>May not terminate for irrational capacities</td></tr>
+          <tr><td>Edmonds-Karp</td><td>BFS shortest path</td><td>O(VE²)</td><td>Polynomial; standard choice</td></tr>
+          <tr><td>Dinic's</td><td>Blocking flows on level graph</td><td>O(V²E)</td><td>Better for unit-capacity networks</td></tr>
+          <tr><td>Push-Relabel</td><td>Node-by-node preflow</td><td>O(V²E)</td><td>Often fastest in practice</td></tr>
+        </table>
+
+        <h3>Worked Example: Augmentation</h3>
+        <div class="flow">
+          <span class="fs">Initialize f = 0</span>
+          <span class="fa">→</span>
+          <span class="fs">BFS finds s→a→b→t in Gf</span>
+          <span class="fa">→</span>
+          <span class="fs">Bottleneck = min capacity on path</span>
+          <span class="fa">→</span>
+          <span class="fs">Push bottleneck flow along path</span>
+          <span class="fa">→</span>
+          <span class="fs">Update residual graph</span>
+          <span class="fa">→</span>
+          <span class="fs">Repeat until no augmenting path</span>
+        </div>
+
+        <div class="formula">Augmenting path bottleneck:
+  cf(p) = min { cf(u,v) : (u,v) ∈ p }
+  
+  After augmentation:
+    f(u,v) increases by cf(p)  on forward edges
+    f(v,u) decreases by cf(p)  (residual cancellation)
+    
+  Edmonds-Karp guarantees at most O(VE) augmentations,
+  each O(E) via BFS → O(VE²) total.</div>
+
+        <div class="tip">Write Ford-Fulkerson pseudocode from memory. State why Edmonds-Karp (BFS) is preferred: it guarantees polynomial time O(VE²) while Ford-Fulkerson can be O(E·|f*|), potentially infinite for irrational capacities (Zwick-Paterson example). The residual graph update (forward increase, backward decrease) must be shown explicitly.</div>
+      </div>
+    </div>
+
+    <!-- 3.7 -->
+    <div class="topic u3" id="flows_connectivity">
+      <div class="t-hdr" onclick="openTopic(this)">
+        <span class="t-num">3.7</span>
+        <span class="t-title">Flows and Connectivity</span>
+        <span class="t-bdg">Unification</span>
+        <svg class="t-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+      <div class="t-body">
+        <div class="def u3">The relationship between <strong>maximum flow</strong> and <strong>graph connectivity</strong> is captured by Menger's theorem: the max number of edge-disjoint s-t paths equals the max s-t flow when all capacities are one, which equals the min edge cut.</div>
+
+        <p>Network flow provides a unified algorithmic framework for computing all connectivity parameters. The key reduction: to compute κ(u,v) (vertex connectivity), split each vertex v into two nodes v_in and v_out with edge (v_in, v_out) of capacity 1; original edges get infinite capacity. Then max-flow = local vertex connectivity.</p>
+
+        <h3>Vertex Connectivity via Flow</h3>
+        <div class="formula">Node splitting reduction:
+  For each vertex v (v ≠ s, v ≠ t):
+    Create v_in and v_out
+    Add edge (v_in, v_out) with capacity 1
+    
+  For each original edge (u,v):
+    Add (u_out, v_in) with capacity ∞
+    Add (v_out, u_in) with capacity ∞ (if undirected)
+    
+  Max flow from s_out to t_in = κ(s,t) (local vertex connectivity)
+  
+  κ(G) = min over all non-adjacent pairs (s,t) of κ(s,t)</div>
+
+        <table>
+          <tr><th>Connectivity Parameter</th><th>Flow Reduction</th><th>Capacities</th></tr>
+          <tr><td>Edge connectivity λ(G)</td><td>Max flow, unit capacity edges</td><td>c(e) = 1 for all e</td></tr>
+          <tr><td>Vertex connectivity κ(G)</td><td>Node splitting + max flow</td><td>c(v_in,v_out) = 1; others ∞</td></tr>
+          <tr><td>Max edge-disjoint s-t paths</td><td>Max flow directly</td><td>c(e) = 1</td></tr>
+          <tr><td>Max vertex-disjoint s-t paths</td><td>Node splitting + max flow</td><td>c(v) = 1, c(e) = ∞</td></tr>
+        </table>
+
+        <h3>Summary of Flow-Connectivity Connections</h3>
+        <div class="flow">
+          <span class="fs">Max-Flow Min-Cut</span>
+          <span class="fa">→</span>
+          <span class="fs">Menger's Theorem</span>
+          <span class="fa">→</span>
+          <span class="fs">Vertex/Edge Connectivity</span>
+          <span class="fa">→</span>
+          <span class="fs">Fault-tolerant Network Design</span>
+        </div>
+
+        <div class="hbox">The node-splitting trick (v → v_in — v_out) is a powerful general technique. It converts vertex capacity constraints to edge capacity constraints, enabling the use of standard max-flow algorithms for vertex connectivity problems.</div>
+
+        <div class="tip">The node-splitting reduction is a classic exam answer for "how do you compute vertex connectivity using max-flow?" State the capacity assignments clearly. Connect the full chain: max-flow min-cut → Menger's theorem → connectivity parameters → fault-tolerant design.</div>
+      </div>
+    </div>
+    <!-- ═══════════════════════════════════════════════ UNIT 4 ═══ -->
+    <div class="sec-ban">
+      <span class="sec-num u4">UNIT IV</span>
+      <span class="sec-title">Vertex Coloring</span>
+      <div class="sec-line"></div>
+    </div>
+
+    <!-- 4.1 -->
+    <div class="topic u4" id="vertex_coloring">
+      <div class="t-hdr" onclick="openTopic(this)">
+        <span class="t-num">4.1</span>
+        <span class="t-title">Vertex Coloring</span>
+        <span class="t-bdg">Foundations</span>
+        <svg class="t-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+      <div class="t-body">
+        <div class="def u4">A <strong>proper k-coloring</strong> of graph G is a function c: V → {1,2,…,k} such that no two adjacent vertices receive the same color; G is <strong>k-colorable</strong> if such a coloring exists, and the minimum k for which G is k-colorable is the <strong>chromatic number χ(G)</strong>.</div>
+
+        <p>Vertex coloring is one of the most extensively studied topics in graph theory, motivated by the famous Four Color Theorem and a vast range of practical applications. The problem of determining χ(G) is NP-hard in general, but polynomial-time algorithms exist for special graph classes.</p>
+
+        <h3>Properties and Bounds</h3>
+        <div class="formula">Lower bounds on χ(G):
+  χ(G) ≥ ω(G)              (clique number — largest clique needs that many colors)
+  χ(G) ≥ n / α(G)          (independence number α = largest independent set)
+  χ(G) ≥ 1 + max δ(H)       over all subgraphs H
+
+Upper bounds on χ(G):
+  χ(G) ≤ Δ(G) + 1           (always; Greedy bound)
+  χ(G) ≤ Δ(G)               if G is connected, not complete, not odd cycle (Brooks' theorem)
+  χ(G) = 2                   iff G is bipartite (and |E| > 0)</div>
+
+        <h3>Chromatic Polynomial</h3>
+        <p>The <em>chromatic polynomial</em> P(G, k) counts the number of proper k-colorings of G. For a tree Tₙ on n vertices: P(Tₙ, k) = k(k−1)^(n−1). For complete graph Kₙ: P(Kₙ, k) = k(k−1)(k−2)···(k−n+1) = k↓ₙ (falling factorial).</p>
+
+        <div class="formula">Deletion-Contraction recurrence:
+  P(G, k) = P(G − e, k) − P(G / e, k)
+  where G − e removes edge e and G / e contracts it.
+
+  This gives a recursive way to compute P(G, k).</div>
+
+        <table>
+          <tr><th>Graph</th><th>χ(G)</th><th>Reason</th></tr>
+          <tr><td>Empty graph Eₙ</td><td>1</td><td>No edges; all vertices same color</td></tr>
+          <tr><td>Bipartite graph</td><td>2</td><td>Two-part coloring</td></tr>
+          <tr><td>Odd cycle C₂ₖ₊₁</td><td>3</td><td>Cannot 2-color; no odd cycle is bipartite</td></tr>
+          <tr><td>Complete graph Kₙ</td><td>n</td><td>All vertices adjacent; all different</td></tr>
+          <tr><td>Petersen graph</td><td>3</td><td>Not bipartite, Δ=3, requires 3 colors</td></tr>
+          <tr><td>Planar graph</td><td>≤ 4</td><td>Four Color Theorem (Appel & Haken, 1976)</td></tr>
+        </table>
+
+        <div class="tip">Know the Four Color Theorem (every planar graph is 4-colorable) and Brooks' theorem (χ ≤ Δ except for complete graphs and odd cycles). The chromatic polynomial and deletion-contraction are commonly asked. For lower bounds, use both clique number ω(G) and independence number arguments.</div>
+      </div>
+    </div>
+
+    <!-- 4.2 -->
+    <div class="topic u4" id="chromatic_number">
+      <div class="t-hdr" onclick="openTopic(this)">
+        <span class="t-num">4.2</span>
+        <span class="t-title">Chromatic Number of a Graph</span>
+        <span class="t-bdg">Theory</span>
+        <svg class="t-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+      <div class="t-body">
+        <div class="def u4">The <strong>chromatic number</strong> χ(G) is the minimum number of colors required for a proper vertex coloring of G; determining χ(G) for a general graph is NP-hard, but can be computed efficiently for special classes.</div>
+
+        <p>The chromatic number captures the "coloring complexity" of a graph. While computing χ(G) is NP-hard in general, bounds and exact values are known for many graph families. The relationship between χ(G) and graph structure (bipartiteness, planarity, clique number) is a central theme.</p>
+
+        <h3>Key Theorems</h3>
+        <div class="formula">Brooks' Theorem:
+  For connected graph G that is neither a complete graph nor an odd cycle:
+  χ(G) ≤ Δ(G)
+
+Four Color Theorem (Appel & Haken, 1976):
+  Every planar graph satisfies χ(G) ≤ 4.
+  First major theorem proved with computer assistance.
+
+Five Color Theorem (Heawood, 1890):
+  Every planar graph satisfies χ(G) ≤ 5.
+  (Simpler proof, historically earlier)
+
+Mycielski's Construction:
+  For every k, there exists a triangle-free graph with χ(G) = k
+  (showing ω and χ can be arbitrarily far apart)</div>
+
+        <h3>Chromatic Number for Special Classes</h3>
+        <table>
+          <tr><th>Graph Class</th><th>χ(G)</th><th>Algorithm</th></tr>
+          <tr><td>Bipartite graphs</td><td>≤ 2</td><td>BFS 2-coloring, O(V+E)</td></tr>
+          <tr><td>Trees</td><td>2 (if |E|>0)</td><td>BFS, O(V)</td></tr>
+          <tr><td>Chordal graphs</td><td>ω(G)</td><td>Perfect elimination ordering, O(V+E)</td></tr>
+          <tr><td>Planar graphs</td><td>≤ 4</td><td>Polynomial (complex algorithm)</td></tr>
+          <tr><td>Interval graphs</td><td>ω(G)</td><td>Greedy on sorted intervals, O(n log n)</td></tr>
+          <tr><td>General graphs</td><td>NP-hard</td><td>Backtracking, DP O(2ⁿ·n)</td></tr>
+        </table>
+
+        <h3>Perfect Graphs</h3>
+        <p>A graph is <em>perfect</em> if χ(H) = ω(H) for every induced subgraph H. The Strong Perfect Graph Theorem (Chudnovsky et al., 2006): a graph is perfect iff it contains neither an odd hole (odd cycle of length ≥ 5) nor its complement as an induced subgraph.</p>
+
+        <div class="tip">Know Brooks' theorem precisely (exclude Kₙ and odd cycles). The Four Color Theorem is a landmark result — state it and note it was the first major computer-assisted proof. Mycielski's construction shows that triangle-free graphs can have arbitrarily large chromatic number (ω ≠ χ in general).</div>
+      </div>
+    </div>
+
+    <!-- 4.3 -->
+    <div class="topic u4" id="sequential_coloring">
+      <div class="t-hdr" onclick="openTopic(this)">
+        <span class="t-num">4.3</span>
+        <span class="t-title">Sequential Vertex Coloring</span>
+        <span class="t-bdg">Algorithm</span>
+        <svg class="t-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+      <div class="t-body">
+        <div class="def u4">The <strong>sequential (greedy) coloring algorithm</strong> assigns colors to vertices one by one in a fixed order, giving each vertex the smallest color not used by any of its already-colored neighbors.</div>
+
+        <p>Sequential coloring is the simplest coloring heuristic. While it does not guarantee the optimal (minimum) number of colors, it runs in O(V + E) time and provides an upper bound of Δ + 1 colors. The quality of the result heavily depends on the vertex ordering used.</p>
+
+        <h3>Algorithm</h3>
+        <div class="code"><span class="kw">procedure</span> <span class="fn">SequentialColoring</span>(G, order):
+  <span class="cm">// order = sequence [v₁, v₂, ..., vₙ] of all vertices</span>
+  color[v] ← <span class="num">0</span> <span class="kw">for all</span> v ∈ V  <span class="cm">// 0 = uncolored</span>
+  <span class="kw">for each</span> vᵢ <span class="kw">in</span> order:
+    <span class="cm">// Find smallest color not used by any neighbor</span>
+    used ← { color[u] : u ∈ <span class="fn">Adj</span>[vᵢ] and color[u] ≠ <span class="num">0</span> }
+    color[vᵢ] ← <span class="fn">min</span>( {<span class="num">1</span>,<span class="num">2</span>,<span class="num">3</span>,...} \ used )
+  <span class="kw">return</span> color</div>
+
+        <h3>Analysis</h3>
+        <div class="formula">Guarantee: Sequential coloring uses at most Δ(G) + 1 colors
+           (always achievable regardless of ordering)
+
+For a specific ordering σ:
+  colors used ≤ 1 + max{d⁻(v) : v ∈ V}
+  where d⁻(v) = number of neighbors of v that appear BEFORE v in σ
+
+Best case: Optimal ordering → χ(G) colors
+Worst case: Bad ordering → Δ(G) + 1 colors</div>
+
+        <table>
+          <tr><th>Ordering Strategy</th><th>Colors Used</th><th>Notes</th></tr>
+          <tr><td>Arbitrary</td><td>≤ Δ+1</td><td>No guarantee beyond upper bound</td></tr>
+          <tr><td>Largest Degree First (LDF)</td><td>Close to optimal</td><td>High-degree vertices colored first with flexibility</td></tr>
+          <tr><td>Smallest Last (SL)</td><td>≤ 1 + col(G)</td><td>Guaranteed d-degenerate bound</td></tr>
+          <tr><td>Reverse BFS/DFS</td><td>Often good</td><td>Structure-aware; works on sparse graphs</td></tr>
+          <tr><td>Optimal order</td><td>χ(G)</td><td>NP-hard to find in general</td></tr>
+        </table>
+
+        <p><strong>Example:</strong> For K₄, any ordering yields 4 colors (optimal). For a path P₅ ordered as the natural sequence 1-2-3-4-5, sequential coloring yields 2 colors (optimal), alternating color 1 and color 2.</p>
+
+        <div class="tip">Write the algorithm explicitly with pseudocode. State the Δ+1 guarantee and prove it: when coloring vertex v, at most deg(v) ≤ Δ neighbors have been colored before v, so at most Δ colors are forbidden, leaving at least one of the first Δ+1 colors available.</div>
+      </div>
+    </div>
+
+    <!-- 4.4 -->
+    <div class="topic u4" id="largest_degree_first">
+      <div class="t-hdr" onclick="openTopic(this)">
+        <span class="t-num">4.4</span>
+        <span class="t-title">Largest Degree First Algorithm</span>
+        <span class="t-bdg">Algorithm</span>
+        <svg class="t-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+      <div class="t-body">
+        <div class="def u4">The <strong>Largest Degree First (LDF)</strong> algorithm, also called the Welsh-Powell algorithm, colors vertices in non-increasing order of degree, assigning the smallest available color to each vertex — typically yielding near-optimal colorings in practice.</div>
+
+        <p>LDF was proposed by Welsh and Powell (1967) as an improvement over arbitrary-order sequential coloring. The intuition: high-degree vertices are hardest to color (most constraints), so they should be colored first while the most colors are available.</p>
+
+        <h3>Welsh-Powell Algorithm</h3>
+        <div class="code"><span class="kw">procedure</span> <span class="fn">WelshPowell</span>(G):
+  <span class="cm">// Step 1: Sort vertices in non-increasing degree order</span>
+  order ← <span class="fn">SortByDegreeDescending</span>(V)
+  <span class="cm">// Example: [v₃(deg=5), v₁(deg=4), v₄(deg=4), v₂(deg=2), ...]</span>
+  
+  <span class="cm">// Step 2: Apply sequential coloring with this order</span>
+  color[] ← <span class="num">0</span>
+  <span class="kw">for each</span> v <span class="kw">in</span> order:
+    used ← { color[u] : u ∈ <span class="fn">Adj</span>[v], color[u] ≠ <span class="num">0</span> }
+    color[v] ← <span class="fn">min</span>({<span class="num">1</span>,<span class="num">2</span>,...} \ used)
+  <span class="kw">return</span> color
+
+<span class="cm">// Time: O(V log V + E)   (sorting dominates for sparse graphs)</span></div>
+
+        <h3>Saturation Degree (DSATUR Algorithm)</h3>
+        <p>An even better ordering strategy: at each step, color the uncolored vertex with the highest <em>saturation degree</em> (number of distinct colors in its neighborhood). Ties broken by degree.</p>
+        <div class="code"><span class="kw">procedure</span> <span class="fn">DSATUR</span>(G):
+  sat[v] ← <span class="num">0</span>;  color[v] ← <span class="num">0</span>  <span class="kw">for all</span> v
+  <span class="kw">for</span> i ← <span class="num">1</span> <span class="kw">to</span> n:
+    v ← <span class="fn">argmax</span>(sat[u] : u uncolored)  <span class="cm">// break ties by degree</span>
+    color[v] ← <span class="fn">min available color</span>
+    <span class="kw">for each</span> u ∈ <span class="fn">Adj</span>[v]:
+      <span class="fn">update</span> sat[u]  <span class="cm">// add new color to neighborhood color set</span></div>
+
+        <table>
+          <tr><th>Algorithm</th><th>Ordering</th><th>Optimality</th><th>Time</th></tr>
+          <tr><td>Sequential (arbitrary)</td><td>Any</td><td>≤ Δ+1</td><td>O(V+E)</td></tr>
+          <tr><td>Welsh-Powell (LDF)</td><td>Non-increasing degree</td><td>Often close to χ(G)</td><td>O(V log V + E)</td></tr>
+          <tr><td>DSATUR</td><td>Dynamic saturation</td><td>Optimal on bipartite/chordal</td><td>O(V² + E)</td></tr>
+          <tr><td>Optimal (backtrack)</td><td>Exact</td><td>χ(G) always</td><td>NP-hard</td></tr>
+        </table>
+
+        <h3>Worked Example</h3>
+        <p>Graph with vertices A(deg 4), B(deg 3), C(deg 3), D(deg 2), E(deg 2). LDF order: A, B, C, D, E. Color A=1, B=2 (adjacent to A), C=1 (not adjacent to A or B might be feasible depending on structure), etc. The key is always to check adjacency before assigning the minimum available color.</p>
+
+        <div class="tip">LDF/Welsh-Powell is a common exam algorithm. Write the two steps: sort by degree descending, then greedy sequential. DSATUR achieves exact coloring for bipartite and chordal graphs. Common mistake: forgetting to sort or sorting in increasing order (wrong direction).</div>
+      </div>
+    </div>
+
+    <!-- 4.5 -->
+    <div class="topic u4" id="scheduling_coloring">
+      <div class="t-hdr" onclick="openTopic(this)">
+        <span class="t-num">4.5</span>
+        <span class="t-title">Application: Scheduling Problem</span>
+        <span class="t-bdg">Application</span>
+        <svg class="t-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+      <div class="t-body">
+        <div class="def u4">In the <strong>scheduling application</strong> of vertex coloring, tasks (or events) are vertices, a conflict edge exists between tasks that cannot occur simultaneously, and a proper coloring assigns time slots such that no conflicting tasks share a slot; χ(G) gives the minimum number of time slots needed.</div>
+
+        <p>Graph coloring provides an elegant model for resource scheduling with conflicts. The chromatic number directly answers "what is the minimum number of time slots (or resources) needed?" Efficient coloring algorithms translate to efficient scheduling algorithms.</p>
+
+        <h3>Exam Timetabling</h3>
+        <div class="flow">
+          <span class="fs">Courses = vertices</span>
+          <span class="fa">→</span>
+          <span class="fs">Shared students → conflict edge</span>
+          <span class="fa">→</span>
+          <span class="fs">Proper coloring → time slot assignment</span>
+          <span class="fa">→</span>
+          <span class="fs">χ(G) = min exam periods needed</span>
+        </div>
+
+        <h3>Other Scheduling Models</h3>
+        <table>
+          <tr><th>Scheduling Problem</th><th>Vertices</th><th>Edges</th><th>Colors</th></tr>
+          <tr><td>Exam timetabling</td><td>Exams</td><td>Students in common</td><td>Time slots</td></tr>
+          <tr><td>Compiler register allocation</td><td>Variables</td><td>Live simultaneously</td><td>Registers</td></tr>
+          <tr><td>Frequency assignment</td><td>Base stations</td><td>Interference range</td><td>Frequencies</td></tr>
+          <tr><td>Job scheduling</td><td>Jobs</td><td>Resource conflict</td><td>Time slots</td></tr>
+          <tr><td>Classroom scheduling</td><td>Courses</td><td>Common instructor/students</td><td>Rooms+times</td></tr>
+        </table>
+
+        <h3>Interval Graph Scheduling</h3>
+        <p>If tasks have start/finish times, the conflict graph is an <em>interval graph</em> (vertices are intervals; edges connect overlapping intervals). Interval graphs are perfect (χ = ω), and an optimal coloring is found greedily by scanning endpoints in sorted order — this is equivalent to the classic interval scheduling algorithm.</p>
+
+        <div class="formula">Interval Graph Coloring (optimal greedy):
+  Sort all start/finish times
+  Scan left to right:
+    At start time: assign smallest available color
+    At finish time: release color
+  
+  Colors used = max simultaneous overlapping intervals
+              = ω(interval graph)
+              = χ(interval graph)</div>
+
+        <div class="tip">This topic requires: (1) stating the graph model, (2) identifying conflict edges, (3) applying a coloring algorithm, and (4) interpreting colors as time slots. For interval graphs, the greedy sweep is optimal. State clearly: χ(G) = minimum number of resources needed.</div>
+      </div>
+    </div>
+
+    <!-- 4.6 -->
+    <div class="topic u4" id="register_allocation">
+      <div class="t-hdr" onclick="openTopic(this)">
+        <span class="t-num">4.6</span>
+        <span class="t-title">Application: Register Allocation</span>
+        <span class="t-bdg">Application</span>
+        <svg class="t-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+      <div class="t-body">
+        <div class="def u4">In <strong>register allocation</strong>, the compiler assigns program variables to CPU registers; two variables conflict if they are <em>live simultaneously</em> at any program point, forming an <em>interference graph</em> whose chromatic number equals the minimum registers needed.</div>
+
+        <p>Register allocation is one of the most important compiler optimizations, directly impacting program execution speed. Modern CPUs have a small number of fast registers (e.g., 16–32 general-purpose registers in x86-64). Variables that cannot fit in registers must be "spilled" to slower memory.</p>
+
+        <h3>Interference Graph Construction</h3>
+        <div class="flow">
+          <span class="fs">Compute live ranges of all variables</span>
+          <span class="fa">→</span>
+          <span class="fs">Create vertex per variable</span>
+          <span class="fa">→</span>
+          <span class="fs">Add edge if live at same point</span>
+          <span class="fa">→</span>
+          <span class="fs">Color with k colors (registers)</span>
+          <span class="fa">→</span>
+          <span class="fs">Spill uncolorable vertices</span>
+        </div>
+
+        <div class="code"><span class="cm">// Example: simple code block</span>
+<span class="ty">a</span> = <span class="num">1</span>            <span class="cm">// a alive: lines 1–4</span>
+<span class="ty">b</span> = a + <span class="num">2</span>       <span class="cm">// b alive: lines 2–5</span>
+<span class="ty">c</span> = a * <span class="num">3</span>       <span class="cm">// c alive: lines 3–6</span>
+<span class="ty">d</span> = b + c       <span class="cm">// d alive: lines 4–7</span>
+<span class="kw">return</span> d
+
+<span class="cm">// Interference: a-b (lines 2-4), a-c (lines 3-4), b-c (lines 3-5)</span>
+<span class="cm">// a-d (line 4), b-d (lines 4-5), c-d (lines 4-6)</span>
+<span class="cm">// χ(interference graph) = min registers needed</span></div>
+
+        <table>
+          <tr><th>Step</th><th>Action</th><th>Graph Theory</th></tr>
+          <tr><td>1. Liveness analysis</td><td>Compute live ranges via dataflow</td><td>Computes edge set of interference graph</td></tr>
+          <tr><td>2. Build interference graph</td><td>Vertex per variable, edge per conflict</td><td>Graph construction O(V²) worst case</td></tr>
+          <tr><td>3. Simplification</td><td>Iteratively remove low-degree nodes</td><td>Graph coloring heuristic (Chaitin)</td></tr>
+          <tr><td>4. Spilling</td><td>Mark high-degree nodes for memory</td><td>Uncolorable vertices → store in RAM</td></tr>
+          <tr><td>5. Coloring</td><td>Assign registers during rebuild</td><td>Sequential coloring in reverse removal order</td></tr>
+        </table>
+
+        <h3>Chaitin's Algorithm</h3>
+        <div class="code"><span class="kw">procedure</span> <span class="fn">Chaitin</span>(G, k):  <span class="cm">// k = number of registers</span>
+  stack ← []
+  <span class="kw">while</span> G has vertices:
+    <span class="kw">if</span> ∃v with deg(v) < k:
+      stack.<span class="fn">push</span>(v);  G ← G − {v}   <span class="cm">// Simplify: safe to color</span>
+    <span class="kw">else</span>:
+      v ← heuristic spill candidate
+      <span class="fn">SpillToMemory</span>(v);  G ← G − {v}
+  <span class="kw">while</span> stack ≠ ∅:
+    v ← stack.<span class="fn">pop</span>()
+    color[v] ← <span class="fn">min available</span> register in {1..k}</code></div>
+
+        <div class="tip">This application is important in compiler design courses. Key points: (1) live range analysis builds the interference graph, (2) χ(interference graph) = minimum registers, (3) Chaitin's algorithm simplifies nodes with degree < k, (4) if k registers available and graph is k-colorable: no spilling needed. Connect to chromatic number and register pressure.</div>
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════════ UNIT 5 ═══ -->
+    <div class="sec-ban">
+      <span class="sec-num u5">UNIT V</span>
+      <span class="sec-title">Matching and Factors</span>
+      <div class="sec-line"></div>
+    </div>
+
+    <!-- 5.1 -->
+    <div class="topic u5" id="matching">
+      <div class="t-hdr" onclick="openTopic(this)">
+        <span class="t-num">5.1</span>
+        <span class="t-title">Matching</span>
+        <span class="t-bdg">Foundations</span>
+        <svg class="t-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+      <div class="t-body">
+        <div class="def u5">A <strong>matching</strong> M in graph G is a set of pairwise non-adjacent edges (no two edges share a vertex); a vertex is <strong>matched</strong> if it is an endpoint of some edge in M, otherwise it is <strong>free</strong> (exposed).</div>
+
+        <p>Matching theory addresses the fundamental question of optimal pairing. It models problems ranging from job assignments and stable marriages to network routing and protein interactions. The theory, developed by Berge, Hall, and Tutte, is one of the most beautiful in combinatorics.</p>
+
+        <h3>Types of Matchings</h3>
+        <div class="g3">
+          <div class="card"><div class="c-lbl">Matching</div><div class="c-val">M ⊆ E, pairwise non-adj</div><div class="c-desc">Basic definition; vertices are either matched or free.</div></div>
+          <div class="card"><div class="c-lbl">Maximum Matching</div><div class="c-val">max |M|</div><div class="c-desc">Matching with the most edges. Not necessarily perfect.</div></div>
+          <div class="card"><div class="c-lbl">Perfect Matching</div><div class="c-val">|M| = |V|/2</div><div class="c-desc">Every vertex is matched. Requires |V| even.</div></div>
+          <div class="card"><div class="c-lbl">Maximal Matching</div><div class="c-val">Cannot add edges</div><div class="c-desc">No edge can be added. Minimum |maximal M| ≥ |V|/(2Δ+2).</div></div>
+          <div class="card"><div class="c-lbl">Maximum weight</div><div class="c-val">max Σ w(e)</div><div class="c-desc">Among all matchings, maximum total edge weight (Hungarian algorithm).</div></div>
+          <div class="card"><div class="c-lbl">Alternating path</div><div class="c-val">Alt. M / non-M edges</div><div class="c-desc">Path alternating between matched and unmatched edges.</div></div>
+        </div>
+
+        <h3>Augmenting Paths — Berge's Theorem</h3>
+        <div class="formula">An augmenting path is an alternating path
+  that starts and ends at FREE (unmatched) vertices.
+
+Berge's Theorem:
+  M is a maximum matching in G
+  ⟺  there is no augmenting path in G with respect to M
+
+Augmentation: if P is an augmenting path of length 2k+1:
+  M' = M △ E(P)  (symmetric difference)
+  |M'| = |M| + 1  (one more edge matched)</div>
+
+        <h3>Maximum Matching Algorithm (General Graphs)</h3>
+        <div class="code"><span class="kw">procedure</span> <span class="fn">MaximumMatching</span>(G):
+  M ← ∅  <span class="cm">// Start with empty matching</span>
+  <span class="kw">while</span> ∃ augmenting path P <span class="kw">with respect to</span> M:
+    M ← M △ E(P)   <span class="cm">// Augment along P</span>
+  <span class="kw">return</span> M
+  <span class="cm">// Blossom algorithm (Edmonds 1965): O(V³) for general graphs</span>
+  <span class="cm">// Bipartite: O(E√V) via Hopcroft-Karp</span></div>
+
+        <table>
+          <tr><th>Graph Type</th><th>Algorithm</th><th>Time</th></tr>
+          <tr><td>Bipartite</td><td>Augmenting paths (BFS/DFS)</td><td>O(VE)</td></tr>
+          <tr><td>Bipartite</td><td>Hopcroft-Karp</td><td>O(E√V)</td></tr>
+          <tr><td>General</td><td>Edmonds' Blossom</td><td>O(V³)</td></tr>
+          <tr><td>Weighted bipartite</td><td>Hungarian algorithm</td><td>O(V³)</td></tr>
+        </table>
+
+        <div class="tip">State Berge's theorem precisely — it is the algorithmic foundation of all maximum matching algorithms. Show augmentation: M △ E(P) flips matched/unmatched along path P, gaining one edge. Distinguish maximum (most edges) from maximal (cannot extend) from perfect (all vertices covered).</div>
+      </div>
+    </div>
+
+    <!-- 5.2 -->
+    <div class="topic u5" id="perfect_matching">
+      <div class="t-hdr" onclick="openTopic(this)">
+        <span class="t-num">5.2</span>
+        <span class="t-title">Perfect Matching</span>
+        <span class="t-bdg">Complete Coverage</span>
+        <svg class="t-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+      <div class="t-body">
+        <div class="def u5">A <strong>perfect matching</strong> (also called a <em>1-factor</em>) in graph G is a matching M such that every vertex of G is an endpoint of exactly one edge in M; G must have an even number of vertices for a perfect matching to exist.</div>
+
+        <p>Perfect matchings represent complete, conflict-free pairings of all elements. Examples include assigning every student to exactly one advisor, scheduling a round-robin tournament, or tiling a chessboard with dominoes (domino tiling = perfect matching on a grid graph).</p>
+
+        <h3>Existence Conditions</h3>
+        <div class="formula">Necessary condition: |V| must be even.
+
+Hall's theorem (bipartite): G = (X∪Y, E) has a perfect matching
+  ⟺ |N(S)| ≥ |S| for every S ⊆ X  (and |X| = |Y|)
+
+Tutte's theorem (general): G has a perfect matching
+  ⟺ for every S ⊆ V: o(G − S) ≤ |S|
+  where o(H) = number of ODD-order components of H</div>
+
+        <h3>Examples and Non-examples</h3>
+        <div class="g2">
+          <div class="card"><div class="c-lbl">Has Perfect Matching</div><div class="c-val">Kₙ (n even), Kₙ,ₙ, C₂ₖ</div><div class="c-desc">Complete graphs on even vertices, balanced complete bipartite, even cycles all have perfect matchings.</div></div>
+          <div class="card"><div class="c-lbl">No Perfect Matching</div><div class="c-val">K₃, K₁,₃, any odd |V|</div><div class="c-desc">K₃ has 3 vertices (odd); K₁,₃ (star): remove center S={hub}, o(G−S) = 3 > 1 = |S| → Tutte violated.</div></div>
+        </div>
+
+        <h3>Domino Tiling as Perfect Matching</h3>
+        <p>A classic problem: can an m×n grid be tiled by dominoes? Model as bipartite graph (white and black squares as bipartition, edges connect adjacent squares). A tiling exists iff a perfect matching exists iff Hall's condition holds. A 2×n grid always has a perfect matching (Catalan structure); a mutilated chessboard (two corners removed) does not (both removed corners have the same color, destroying the balance |X| = |Y|).</p>
+
+        <div class="formula">Regular bipartite graph result:
+  Every k-regular bipartite graph (k ≥ 1) has a perfect matching.
+  
+  Proof: By Hall's theorem — for any S ⊆ X:
+    k|S| = edges from S ≤ k|N(S)|
+    → |N(S)| ≥ |S|  ✓</div>
+
+        <div class="tip">Perfect matching = 1-factor. Know both characterizations: Hall's (bipartite) and Tutte's (general). The Tutte condition o(G−S) ≤ |S| is the standard way to prove a graph has no perfect matching — find S that violates it. Every regular bipartite graph has a perfect matching — prove via Hall's theorem as above.</div>
+      </div>
+    </div>
+
+    <!-- 5.3 -->
+    <div class="topic u5" id="tutte_theorem">
+      <div class="t-hdr" onclick="openTopic(this)">
+        <span class="t-num">5.3</span>
+        <span class="t-title">Tutte's 1-Factor Theorem</span>
+        <span class="t-bdg">Key Theorem</span>
+        <svg class="t-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+      <div class="t-body">
+        <div class="def u5"><strong>Tutte's Theorem</strong> (1947) states that a graph G has a perfect matching (1-factor) if and only if for every subset S ⊆ V, the number of odd components of G − S is at most |S|: <em>o(G − S) ≤ |S|</em>.</div>
+
+        <p>Tutte's theorem is the general-graph analogue of Hall's theorem for bipartite graphs. It provides a complete characterization of graphs with perfect matchings. The theorem is fundamental to factor theory in graph theory.</p>
+
+        <h3>Formal Statement</h3>
+        <div class="formula">Tutte's 1-Factor Theorem:
+  G has a perfect matching (1-factor)
+  ⟺  for every S ⊆ V(G):  o(G − S) ≤ |S|
+  
+  where o(G − S) = number of connected components of G−S with ODD vertex count
+  
+  Note: The Tutte-Berge formula gives the size of a maximum matching:
+  ν(G) = (1/2) · min_{S⊆V} { |V| − o(G−S) + |S| }
+        = (1/2)(n − max_{S⊆V}{o(G−S) − |S|})</div>
+
+        <h3>Proof Sketch</h3>
+        <p><strong>(⟹) Necessity:</strong> Suppose G has a perfect matching M. For any S ⊆ V, every odd component of G − S must have at least one vertex matched to some vertex in S. Since matching is perfect, each vertex of S is matched to at most one vertex outside S. Hence o(G − S) ≤ |S|.</p>
+
+        <p><strong>(⟸) Sufficiency:</strong> Proved by Tutte using an induction argument showing that any maximal graph satisfying the condition has a perfect matching. The proof is constructive but complex; the key step shows that if the condition holds, then M can be built from matchings within and between components.</p>
+
+        <h3>Examples</h3>
+        <table>
+          <tr><th>Graph</th><th>S</th><th>o(G−S)</th><th>Condition</th><th>Perfect Matching?</th></tr>
+          <tr><td>C₄ (4-cycle)</td><td>∅</td><td>0</td><td>0 ≤ 0 ✓</td><td>Yes: {e₁, e₃}</td></tr>
+          <tr><td>K₁,₃ (star, 4 vertices)</td><td>S = {center}</td><td>3</td><td>3 ≤ 1 ✗</td><td>No</td></tr>
+          <tr><td>K₃ (triangle)</td><td>∅</td><td>1 (odd |V|)</td><td>1 > 0 ✗</td><td>No (|V| odd)</td></tr>
+          <tr><td>K₄</td><td>∅</td><td>0</td><td>0 ≤ 0 ✓</td><td>Yes</td></tr>
+        </table>
+
+        <div class="tip">Tutte's theorem is a prime 10-mark theorem question. State it precisely, give the necessity proof (easy direction), sketch the sufficiency, and show a concrete example of both a graph with and without a perfect matching. The Tutte-Berge formula for ν(G) (maximum matching size) is a bonus that shows depth.</div>
+      </div>
+    </div>
+
+    <!-- 5.4 -->
+    <div class="topic u5" id="weighted_bipartite">
+      <div class="t-hdr" onclick="openTopic(this)">
+        <span class="t-num">5.4</span>
+        <span class="t-title">Weighted Bipartite Matching</span>
+        <span class="t-bdg">Optimization</span>
+        <svg class="t-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+      <div class="t-body">
+        <div class="def u5">The <strong>weighted bipartite matching problem</strong> (assignment problem) seeks a perfect matching in a complete bipartite graph K_{n,n} with edge weights that maximizes (or minimizes) the total weight; the <strong>Hungarian algorithm</strong> solves it in O(n³).</div>
+
+        <p>The assignment problem is one of the most important combinatorial optimization problems. Given n workers and n jobs with a cost matrix c[i][j] (cost of assigning worker i to job j), find an assignment minimizing total cost. This is precisely a minimum-weight perfect matching in K_{n,n}.</p>
+
+        <h3>Hungarian Algorithm</h3>
+        <div class="code"><span class="kw">procedure</span> <span class="fn">Hungarian</span>(C):  <span class="cm">// C = n×n cost matrix (minimization)</span>
+  <span class="cm">// Step 1: Row reduction — subtract row minimum</span>
+  <span class="kw">for</span> i ← <span class="num">1</span> <span class="kw">to</span> n:  C[i][j] ← C[i][j] − <span class="fn">min</span>(C[i][*])
+  
+  <span class="cm">// Step 2: Column reduction — subtract column minimum</span>
+  <span class="kw">for</span> j ← <span class="num">1</span> <span class="kw">to</span> n:  C[i][j] ← C[i][j] − <span class="fn">min</span>(C[*][j])
+  
+  <span class="kw">while</span> <span class="kw">not</span> <span class="fn">perfect_matching_in_zeros</span>(C):
+    <span class="cm">// Step 3: Cover all zeros with minimum number of lines</span>
+    k ← <span class="fn">MinLineCover</span>(C)    <span class="cm">// k = min lines to cover all zeros</span>
+    <span class="kw">if</span> k = n: <span class="kw">break</span>          <span class="cm">// Optimal matching found in zeros</span>
+    
+    <span class="cm">// Step 4: Find minimum uncovered value θ</span>
+    θ ← <span class="fn">min</span>{C[i][j] : (i,j) uncovered}
+    <span class="cm">// Subtract θ from uncovered, add θ to doubly-covered</span>
+    <span class="fn">UpdateMatrix</span>(C, θ)
+  
+  <span class="kw">return</span> <span class="fn">AssignmentFromZeros</span>(C)</code></div>
+
+        <table>
+          <tr><th>Step</th><th>Operation</th><th>Why It Works</th></tr>
+          <tr><td>Row reduction</td><td>Subtract row min from each row</td><td>Assignment cost unchanged (same row subtracted for all)</td></tr>
+          <tr><td>Column reduction</td><td>Subtract col min from each column</td><td>Same argument by column</td></tr>
+          <tr><td>Min line cover</td><td>Cover all zeros with fewest lines</td><td>König's theorem: min cover = max matching in zero-graph</td></tr>
+          <tr><td>θ update</td><td>Reduce uncovered, increase doubly covered</td><td>Creates new zeros without destroying existing assignment</td></tr>
+        </table>
+
+        <div class="formula">Time complexity: O(n³)
+Space complexity: O(n²)
+
+Relation to LP: Assignment problem is the LP relaxation of 
+  integer program, and LP optimum is always integral 
+  (total unimodularity of bipartite incidence matrix).
+
+By König's theorem: in bipartite graph,
+  max matching = min vertex cover</div>
+
+        <p><strong>Real example:</strong> Google's ad auction system assigns advertisers to ad slots using weighted bipartite matching to maximize revenue. Amazon's delivery routing assigns drivers to routes using assignment-type formulations. The Hungarian algorithm runs millions of times per second in such systems.</p>
+
+        <div class="tip">Know all 4 steps of the Hungarian algorithm and be able to execute it on a 3×3 or 4×4 matrix. State the time complexity O(n³). Connect to König's theorem (min vertex cover = max matching in bipartite graphs). The assignment problem is totally unimodular, so LP relaxation gives integer solutions.</div>
+      </div>
+    </div>
+
+    <!-- 5.5 -->
+    <div class="topic u5" id="halls_theorem">
+      <div class="t-hdr" onclick="openTopic(this)">
+        <span class="t-num">5.5</span>
+        <span class="t-title">Hall's Theorem</span>
+        <span class="t-bdg">Key Theorem</span>
+        <svg class="t-chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+      <div class="t-body">
+        <div class="def u5"><strong>Hall's Marriage Theorem</strong> (1935) states that a bipartite graph G = (X ∪ Y, E) has a matching that saturates every vertex in X if and only if for every S ⊆ X, the neighborhood N(S) satisfies |N(S)| ≥ |S| (the <em>Hall condition</em>).</div>
+
+        <p>Hall's theorem is named after Philip Hall's 1935 paper on group theory. The marriage interpretation: n women (X) each know some men (Y); a set of marriages can be arranged matching each woman to a man she knows if and only if every subset S of women collectively knows at least |S| men. It is one of the most important theorems in combinatorics.</p>
+
+        <h3>Formal Statement and Proof</h3>
+        <div class="formula">Hall's Theorem:
+  G = (X ∪ Y, E) bipartite.
+  ∃ X-saturating matching  ⟺  ∀ S ⊆ X: |N(S)| ≥ |S|
+
+  N(S) = { y ∈ Y : ∃ x ∈ S with {x,y} ∈ E }  (neighborhood of S)
+
+Proof (Necessity ⟹): 
+  If X-saturating matching M exists, then for any S ⊆ X,
+  each vertex of S is matched to a distinct vertex in N(S),
+  so |N(S)| ≥ |S|.
+
+Proof (Sufficiency ⟸):
+  By induction on |X|. Case |X|=1: trivial (N(S) ≠ ∅).
+  Inductive step: two cases based on whether Hall condition
+  holds tightly (|N(S)| = |S|) or loosely (|N(S)| > |S|).
+  In both cases, extend a matching on X−{x} to include x.</div>
+
+        <h3>Corollaries</h3>
+        <div class="formula">Corollary 1 (Perfect matching in bipartite):
+  If |X| = |Y| and ∀ S ⊆ X: |N(S)| ≥ |S|, then G has a perfect matching.
+
+Corollary 2 (Regular bipartite):
+  Every k-regular bipartite graph (k ≥ 1) has a perfect matching.
+  Proof: For any S ⊆ X, count edges: k|S| ≤ k|N(S)| → |N(S)| ≥ |S|.
+
+Corollary 3 (System of distinct representatives):
+  A family of sets {A₁,...,Aₙ} has a system of distinct representatives
+  (SDR — choose one element from each set, all distinct)
+  ⟺  Hall condition: |A_{i1} ∪ ... ∪ A_{ik}| ≥ k for every k indices.</div>
+
+        <table>
+          <tr><th>Theorem</th><th>Graph Class</th><th>Condition</th><th>Guarantee</th></tr>
+          <tr><td>Hall's theorem</td><td>Bipartite G=(X∪Y,E)</td><td>∀S⊆X: |N(S)| ≥ |S|</td><td>X-saturating matching</td></tr>
+          <tr><td>Tutte's theorem</td><td>General G</td><td>∀S⊆V: o(G−S) ≤ |S|</td><td>Perfect matching</td></tr>
+          <tr><td>König's theorem</td><td>Bipartite G</td><td>—</td><td>max matching = min vertex cover</td></tr>
+        </table>
+
+        <h3>Hall's Theorem and Network Flow</h3>
+        <p>Hall's theorem is equivalent to the max-flow min-cut theorem for unit-capacity bipartite networks. The max-flow from s to t (through X and Y) equals the max X-saturating matching. The Hall condition failing is equivalent to a cut of capacity less than |X|.</p>
+
+        <div class="flow">
+          <span class="fs">Hall condition holds</span>
+          <span class="fa">⟺</span>
+          <span class="fs">Max flow = |X| in bipartite network</span>
+          <span class="fa">⟺</span>
+          <span class="fs">X-saturating matching exists</span>
+        </div>
+
+        <p><strong>Real-world application:</strong> University course allocation: students (X) have preferences over courses (Y); Hall's theorem guarantees every student gets a course if each group of k students collectively wants at least k different courses. Online dating platforms use this for compatibility matching.</p>
+
+        <div class="tip">Hall's theorem is a guaranteed 10-mark question. State the theorem precisely, prove both directions, and give the regular bipartite corollary with its short proof. Compare Hall's (bipartite, X-saturating) with Tutte's (general, perfect). State the SDR interpretation — it demonstrates the generality of Hall's condition beyond graphs.</div>
+      </div>
+    </div>
+  </div><!-- end content-wrap -->
+</main><!-- end main -->
+
+<script>
+const TOTAL = 36;
+const opened = new Set();
+
+function openTopic(hdr) {
+  const card = hdr.parentElement;
+  const wasOpen = card.classList.contains('open');
+  card.classList.toggle('open', !wasOpen);
+  if (!wasOpen) {
+    opened.add(card.id);
+    updateProgress();
+  }
+}
+
+function goto(id) {
+  const card = document.getElementById(id);
+  if (!card) return;
+  card.classList.add('open');
+  opened.add(id);
+  updateProgress();
+  setTimeout(() => {
+    card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }, 80);
+  // Close sidebar on mobile
+  if (window.innerWidth <= 860) {
+    document.getElementById('sidebar').classList.remove('open');
+  }
+}
+
+function updateProgress() {
+  const count = opened.size;
+  document.getElementById('prog-text').textContent = count + ' / ' + TOTAL + ' topics read';
+  document.getElementById('prog-bar-fill').style.width = ((count / TOTAL) * 100) + '%';
+}
+
+function toggleUnit(hdr) {
+  const links = hdr.nextElementSibling;
+  links.style.display = links.style.display === 'none' ? 'block' : 'none';
+}
+
+function toggleSidebar() {
+  document.getElementById('sidebar').classList.toggle('open');
+}
+
+// Scroll spy — highlight active sidebar link
+const allCards = Array.from(document.querySelectorAll('.topic'));
+const allLinks = Array.from(document.querySelectorAll('.sb-links a'));
+
+function onScroll() {
+  let current = '';
+  for (const card of allCards) {
+    const rect = card.getBoundingClientRect();
+    if (rect.top <= 180) current = card.id;
+  }
+  allLinks.forEach(a => {
+    a.classList.remove('active');
+    const fn = a.getAttribute('onclick') || '';
+    const match = fn.match(/goto\('([^']+)'\)/);
+    if (match && match[1] === current) a.classList.add('active');
+  });
+}
+window.addEventListener('scroll', onScroll, { passive: true });
+
+// Auto-open first topic of each unit on load
+document.addEventListener('DOMContentLoaded', () => {
+  ['graph_basics', 'exploring_travelling', 'connected_graphs', 'vertex_coloring', 'matching'].forEach(id => {
+    const card = document.getElementById(id);
+    if (card) {
+      card.classList.add('open');
+      opened.add(id);
+    }
+  });
+  updateProgress();
+});
+</script>
+</body>
+</html>

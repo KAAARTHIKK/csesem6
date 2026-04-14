@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Study Guides — Subject Index</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=JetBrains+Mono:wght@300;400;500&family=Lora:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #05050a;
+  --bg2: #0c0c14;
+  --bg3: #12121e;
+  --bg4: #1a1a2a;
+  --border: rgba(255,255,255,0.07);
+  --text: #d4d4e8;
+  --muted: #6e6e8a;
+  --white: #f0f0ff;
+  --u1: #e879f9;
+  --u2: #f97316;
+  --u3: #627eea;
+  --u4: #22d3a5;
+  --u5: #f59e0b;
+  --u1-dim: rgba(232,121,249,0.08);
+  --u2-dim: rgba(249,115,22,0.08);
+  --u3-dim: rgba(98,126,234,0.08);
+  --u4-dim: rgba(34,211,165,0.08);
+  --u5-dim: rgba(245,158,11,0.08);
+  --radius: 10px;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Lora', Georgia, serif;
+  font-size: 15px;
+  line-height: 1.75;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+}
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--bg4); border-radius: 99px; }
+::-webkit-scrollbar-thumb:hover { background: var(--muted); }
+
+#container {
+  max-width: 1100px;
+  width: 100%;
+}
+
+#hero {
+  text-align: center;
+  margin-bottom: 48px;
+}
+#hero .hero-code {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11px; font-weight: 500;
+  color: var(--u4); letter-spacing: 0.12em;
+  margin-bottom: 12px;
+}
+#hero h1 {
+  font-family: 'Syne', sans-serif;
+  font-size: clamp(28px, 4vw, 42px);
+  font-weight: 800; color: var(--white); line-height: 1.15;
+  margin-bottom: 14px;
+}
+#hero p {
+  color: var(--muted); font-size: 14px;
+  font-family: 'Lora', serif; font-style: italic;
+}
+
+.subjects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 16px;
+  margin-bottom: 32px;
+}
+
+.subject-card {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 24px;
+  transition: all 0.3s ease;
+  cursor: pointer;
+  text-decoration: none;
+  display: block;
+}
+.subject-card:hover {
+  border-color: var(--u3);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(98,126,234,0.15);
+}
+
+.card-code {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 10px; font-weight: 500;
+  color: var(--u4); background: var(--u4-dim);
+  border: 1px solid rgba(34,211,165,0.2);
+  padding: 3px 8px; border-radius: 4px;
+  letter-spacing: 0.08em; display: inline-block;
+  margin-bottom: 12px;
+}
+
+.card-title {
+  font-family: 'Syne', sans-serif;
+  font-size: 18px; font-weight: 700;
+  color: var(--white);
+  margin-bottom: 8px;
+  line-height: 1.3;
+}
+
+.card-desc {
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.card-badge {
+  display: inline-block;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px; font-weight: 500;
+  padding: 3px 8px; border-radius: 4px;
+  margin-top: 12px;
+}
+.badge-u1 { color: var(--u1); background: var(--u1-dim); }
+.badge-u2 { color: var(--u2); background: var(--u2-dim); }
+.badge-u3 { color: var(--u3); background: var(--u3-dim); }
+.badge-u5 { color: var(--u5); background: var(--u5-dim); }
+
+@media (max-width: 768px) {
+  .subjects-grid {
+    grid-template-columns: 1fr;
+  }
+  body {
+    padding: 24px 16px;
+  }
+}
+</style>
+</head>
+<body>
+
+<div id="container">
+  <div id="hero">
+    <div class="hero-code">STUDY GUIDE</div>
+    <h1>CSE SEM 6 GUIDE</h1>
+    <p>Navigate to your subject guides below</p>
+  </div>
+
+  <div class="subjects-grid">
+    
+    <a href="23Z012_bigdata_studyguide.html" class="subject-card">
+      <div class="card-code">23Z012</div>
+      <div class="card-title">Big Data & Advanced Database Systems</div>
+      <div class="card-desc">Complete syllabus guide covering Big Data overview, NoSQL databases, Hadoop ecosystem, and data integration.</div>
+      <span class="card-badge badge-u1">5 Units</span>
+    </a>
+
+    <a href="23Z013_blockchain_index.html" class="subject-card">
+      <div class="card-code">23Z013</div>
+      <div class="card-title">Blockchain Technology</div>
+      <div class="card-desc">Comprehensive blockchain guides covering fundamentals, cryptography, consensus mechanisms, and smart contracts. Choose between complete guide or focused study guide.</div>
+      <span class="card-badge badge-u2">2 Guides</span>
+    </a>
+
+    <a href="23Z601_ML_Study_Guide.html" class="subject-card">
+      <div class="card-code">23Z601</div>
+      <div class="card-title">Machine Learning</div>
+      <div class="card-desc">Study guide covering ML algorithms, supervised and unsupervised learning, neural networks, and applications.</div>
+      <span class="card-badge badge-u3">ML</span>
+    </a>
+
+    <a href="23Z602_graph_theory_study_guide.html" class="subject-card">
+      <div class="card-code">23Z602</div>
+      <div class="card-title">Graph Theory</div>
+      <div class="card-desc">Complete guide to graph theory concepts, algorithms, traversals, and mathematical foundations.</div>
+      <span class="card-badge badge-u5">Mathematics</span>
+    </a>
+
+    <a href="23Z603_Embedded_Systems_Study_Guide.html" class="subject-card">
+      <div class="card-code">23Z603</div>
+      <div class="card-title">Embedded Systems</div>
+      <div class="card-desc">Study guide for embedded systems design, microcontrollers, real-time operating systems, and hardware interfaces.</div>
+      <span class="card-badge badge-u1">Hardware</span>
+    </a>
+
+  </div>
+</div>
+
+</body>
+</html>

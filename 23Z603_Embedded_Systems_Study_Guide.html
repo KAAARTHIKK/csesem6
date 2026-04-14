@@ -1,0 +1,2006 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>23Z603 Embedded Systems — Complete Study Guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=JetBrains+Mono:wght@300;400;500&family=Lora:ital,wght@0,400;1,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #05050a;
+  --bg2: #0d0d14;
+  --bg3: #13131e;
+  --border: rgba(255,255,255,0.07);
+  --text: #c8c8d8;
+  --text-dim: #7070a0;
+  --white: #f0f0ff;
+  --u1: #e879f9;
+  --u2: #f97316;
+  --u3: #627eea;
+  --u4: #22d3a5;
+  --u5: #f59e0b;
+  --u1-dim: rgba(232,121,249,0.10);
+  --u2-dim: rgba(249,115,22,0.10);
+  --u3-dim: rgba(98,126,234,0.10);
+  --u4-dim: rgba(34,211,165,0.10);
+  --u5-dim: rgba(245,158,11,0.10);
+  --sidebar-w: 258px;
+  --radius: 10px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'Lora',serif;font-size:15px;line-height:1.75;min-height:100vh}
+
+/* ── SIDEBAR ── */
+#sidebar{
+  position:fixed;top:0;left:0;width:var(--sidebar-w);height:100vh;
+  background:var(--bg2);border-right:1px solid var(--border);
+  display:flex;flex-direction:column;z-index:100;overflow:hidden;
+}
+#sb-logo{padding:20px 18px 14px;border-bottom:1px solid var(--border);flex-shrink:0}
+#sb-logo .code{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--u1);letter-spacing:.12em;text-transform:uppercase;font-weight:500}
+#sb-logo h2{font-family:'Syne',sans-serif;font-size:13px;font-weight:700;color:var(--white);line-height:1.3;margin-top:4px}
+#sb-logo p{font-size:10px;color:var(--text-dim);margin-top:2px;font-family:'JetBrains Mono',monospace}
+#sb-nav{flex:1;overflow-y:auto;padding:10px 0 8px}
+#sb-nav::-webkit-scrollbar{width:3px}
+#sb-nav::-webkit-scrollbar-track{background:transparent}
+#sb-nav::-webkit-scrollbar-thumb{background:rgba(255,255,255,0.1);border-radius:2px}
+.sb-unit{margin-bottom:4px}
+.sb-unit-hdr{
+  display:flex;align-items:center;gap:8px;padding:8px 16px;
+  font-family:'Syne',sans-serif;font-size:11px;font-weight:700;
+  letter-spacing:.08em;text-transform:uppercase;color:var(--text-dim);
+  cursor:pointer;user-select:none;transition:color .2s;
+}
+.sb-unit-hdr:hover{color:var(--white)}
+.sb-unit-hdr .dot{width:6px;height:6px;border-radius:50%;flex-shrink:0}
+.sb-unit-hdr .chev{margin-left:auto;transition:transform .3s;font-size:9px}
+.sb-unit-hdr.open .chev{transform:rotate(90deg)}
+.sb-links{display:none;padding:0 0 4px 0}
+.sb-links.open{display:block}
+.sb-link{
+  display:block;padding:5px 16px 5px 30px;
+  font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:400;
+  color:var(--text-dim);text-decoration:none;transition:all .15s;
+  border-left:2px solid transparent;
+}
+.sb-link:hover{color:var(--white);background:rgba(255,255,255,0.03)}
+.sb-link.active{color:var(--white);border-left-color:currentColor}
+.sb-link.u1.active{color:var(--u1)}
+.sb-link.u2.active{color:var(--u2)}
+.sb-link.u3.active{color:var(--u3)}
+.sb-link.u4.active{color:var(--u4)}
+.sb-link.u5.active{color:var(--u5)}
+#sb-progress{padding:14px 16px;border-top:1px solid var(--border);flex-shrink:0}
+#sb-progress .lbl{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--text-dim);display:flex;justify-content:space-between}
+#prog-bar-wrap{margin-top:6px;height:4px;background:rgba(255,255,255,0.07);border-radius:2px;overflow:hidden}
+#prog-bar{height:100%;width:0%;background:linear-gradient(90deg,var(--u1),var(--u3));border-radius:2px;transition:width .4s ease}
+
+/* ── MAIN ── */
+main{margin-left:var(--sidebar-w);min-height:100vh}
+.content{max-width:920px;margin:0 auto;padding:0 36px 80px}
+
+/* ── HERO ── */
+#hero{
+  padding:64px 36px 48px;max-width:920px;margin:0 auto;
+}
+#hero .pre{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--u1);letter-spacing:.15em;text-transform:uppercase;font-weight:500}
+#hero h1{font-family:'Syne',sans-serif;font-size:clamp(28px,4vw,46px);font-weight:800;color:var(--white);line-height:1.1;margin-top:10px}
+#hero h1 span{background:linear-gradient(135deg,var(--u1),var(--u3));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+#hero p{max-width:600px;margin-top:14px;font-size:15px;color:var(--text-dim);font-style:italic}
+.unit-pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.pill{
+  font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:500;
+  padding:4px 12px;border-radius:20px;border:1px solid;letter-spacing:.05em;
+  text-transform:uppercase;
+}
+.pill.u1{color:var(--u1);border-color:var(--u1);background:var(--u1-dim)}
+.pill.u2{color:var(--u2);border-color:var(--u2);background:var(--u2-dim)}
+.pill.u3{color:var(--u3);border-color:var(--u3);background:var(--u3-dim)}
+.pill.u4{color:var(--u4);border-color:var(--u4);background:var(--u4-dim)}
+.pill.u5{color:var(--u5);border-color:var(--u5);background:var(--u5-dim)}
+
+/* ── SECTION BANNER ── */
+.sec-ban{display:flex;align-items:center;gap:16px;padding:40px 0 18px;margin-bottom:4px}
+.sec-num{font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:700;letter-spacing:.12em;padding:4px 12px;border-radius:4px;text-transform:uppercase;flex-shrink:0}
+.sec-num.u1{background:var(--u1-dim);color:var(--u1);border:1px solid rgba(232,121,249,0.25)}
+.sec-num.u2{background:var(--u2-dim);color:var(--u2);border:1px solid rgba(249,115,22,0.25)}
+.sec-num.u3{background:var(--u3-dim);color:var(--u3);border:1px solid rgba(98,126,234,0.25)}
+.sec-num.u4{background:var(--u4-dim);color:var(--u4);border:1px solid rgba(34,211,165,0.25)}
+.sec-num.u5{background:var(--u5-dim);color:var(--u5);border:1px solid rgba(245,158,11,0.25)}
+.sec-title{font-family:'Syne',sans-serif;font-size:18px;font-weight:700;color:var(--white);flex-shrink:0}
+.sec-line{flex:1;height:1px;background:var(--border)}
+
+/* ── TOPIC CARD ── */
+.topic{
+  background:var(--bg2);border:1px solid var(--border);
+  border-radius:var(--radius);margin-bottom:10px;
+  transition:border-color .2s,box-shadow .2s;overflow:hidden;
+}
+.topic.u1:hover,.topic.u1.open{border-color:rgba(232,121,249,0.35);box-shadow:0 0 18px rgba(232,121,249,0.07)}
+.topic.u2:hover,.topic.u2.open{border-color:rgba(249,115,22,0.35);box-shadow:0 0 18px rgba(249,115,22,0.07)}
+.topic.u3:hover,.topic.u3.open{border-color:rgba(98,126,234,0.35);box-shadow:0 0 18px rgba(98,126,234,0.07)}
+.topic.u4:hover,.topic.u4.open{border-color:rgba(34,211,165,0.35);box-shadow:0 0 18px rgba(34,211,165,0.07)}
+.topic.u5:hover,.topic.u5.open{border-color:rgba(245,158,11,0.35);box-shadow:0 0 18px rgba(245,158,11,0.07)}
+.t-hdr{
+  display:flex;align-items:center;gap:12px;padding:14px 18px;
+  cursor:pointer;user-select:none;transition:background .15s;
+}
+.t-hdr:hover{background:rgba(255,255,255,0.02)}
+.t-num{font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:500;color:var(--text-dim);flex-shrink:0;min-width:32px}
+.t-title{font-family:'Syne',sans-serif;font-size:14px;font-weight:600;color:var(--white);flex:1}
+.t-bdg{font-family:'JetBrains Mono',monospace;font-size:9px;font-weight:500;padding:2px 8px;border-radius:3px;letter-spacing:.06em;text-transform:uppercase;flex-shrink:0}
+.u1 .t-bdg{background:var(--u1-dim);color:var(--u1)}
+.u2 .t-bdg{background:var(--u2-dim);color:var(--u2)}
+.u3 .t-bdg{background:var(--u3-dim);color:var(--u3)}
+.u4 .t-bdg{background:var(--u4-dim);color:var(--u4)}
+.u5 .t-bdg{background:var(--u5-dim);color:var(--u5)}
+.t-chev{flex-shrink:0;transition:transform .3s;color:var(--text-dim)}
+.topic.open .t-chev{transform:rotate(180deg)}
+.t-body{display:none;padding:0 22px 22px 22px;border-top:1px solid var(--border)}
+.topic.open .t-body{display:block}
+
+/* ── CONTENT ELEMENTS ── */
+.def{
+  border-left:3px solid;padding:12px 16px;border-radius:0 6px 6px 0;
+  margin:18px 0;font-style:italic;font-size:14.5px;line-height:1.65;
+}
+.def.u1{border-color:var(--u1);background:var(--u1-dim)}
+.def.u2{border-color:var(--u2);background:var(--u2-dim)}
+.def.u3{border-color:var(--u3);background:var(--u3-dim)}
+.def.u4{border-color:var(--u4);background:var(--u4-dim)}
+.def.u5{border-color:var(--u5);background:var(--u5-dim)}
+
+.t-body p{margin:12px 0;font-size:14.5px}
+.t-body h3{font-family:'Syne',sans-serif;font-size:15px;font-weight:700;color:var(--white);margin:22px 0 8px;letter-spacing:.02em}
+.t-body h4{font-family:'Syne',sans-serif;font-size:11px;font-weight:700;color:var(--text-dim);margin:16px 0 6px;text-transform:uppercase;letter-spacing:.1em}
+
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:13px}
+th{background:var(--bg3);font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--text-dim);padding:9px 12px;text-align:left;border:1px solid var(--border)}
+td{padding:9px 12px;border:1px solid var(--border);color:var(--text);vertical-align:top}
+tr:hover td{background:rgba(255,255,255,0.02)}
+
+.code{
+  background:#0a0a12;border:1px solid var(--border);border-radius:7px;
+  padding:16px 18px;margin:16px 0;font-family:'JetBrains Mono',monospace;
+  font-size:12.5px;line-height:1.7;overflow-x:auto;
+  white-space:pre;
+}
+.kw{color:#c084fc}.fn{color:#60a5fa}.str{color:#86efac}.num{color:#fb923c}.cm{color:#525265;font-style:italic}.ty{color:#fde68a}
+
+.formula{
+  background:#08081a;border:1px solid rgba(34,211,165,0.2);
+  border-radius:7px;padding:14px 18px;margin:16px 0;
+  font-family:'JetBrains Mono',monospace;font-size:13px;
+  color:#22d3a5;line-height:2;
+}
+
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin:14px 0}
+.card{background:var(--bg3);border:1px solid var(--border);border-radius:8px;padding:13px 14px}
+.c-lbl{font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:500;color:var(--text-dim);letter-spacing:.07em;text-transform:uppercase;margin-bottom:4px}
+.c-val{font-family:'Syne',sans-serif;font-size:13.5px;font-weight:700;color:var(--white);margin-bottom:4px}
+.c-desc{font-size:12.5px;color:var(--text);line-height:1.55}
+
+.flow{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:16px 0}
+.fs{background:var(--bg3);border:1px solid var(--border);border-radius:6px;padding:7px 13px;font-family:'JetBrains Mono',monospace;font-size:11.5px;color:var(--white);white-space:nowrap}
+.fa{color:var(--text-dim);font-size:14px;flex-shrink:0}
+
+.tip{background:rgba(245,158,11,0.08);border:1px solid rgba(245,158,11,0.25);border-radius:7px;padding:13px 16px;margin:18px 0;font-size:13.5px}
+.tip::before{content:"★ EXAM TIP: ";font-weight:700;color:var(--u5);font-family:'Syne',sans-serif}
+.warn{background:rgba(239,68,68,0.07);border:1px solid rgba(239,68,68,0.2);border-radius:7px;padding:13px 16px;margin:14px 0;font-size:13.5px}
+.warn::before{content:"⚠ ";font-weight:700;color:#f87171}
+.hbox{background:var(--u3-dim);border:1px solid rgba(98,126,234,0.25);border-radius:7px;padding:13px 16px;margin:14px 0;font-size:13.5px}
+.mono{font-family:'JetBrains Mono',monospace;font-size:12px;background:rgba(255,255,255,0.08);padding:1px 6px;border-radius:3px}
+
+/* ── MOBILE ── */
+#mob-tog{
+  display:none;position:fixed;bottom:22px;right:22px;
+  background:var(--u3);color:#fff;border:none;border-radius:50%;
+  width:48px;height:48px;font-size:20px;cursor:pointer;
+  z-index:200;box-shadow:0 4px 20px rgba(98,126,234,0.5);
+}
+@media(max-width:860px){
+  main{margin-left:0}
+  #sidebar{transform:translateX(-100%);transition:transform .3s}
+  #sidebar.open{transform:translateX(0)}
+  #mob-tog{display:flex;align-items:center;justify-content:center}
+  .g2,.g3{grid-template-columns:1fr}
+  .content{padding:0 18px 60px}
+  #hero{padding:32px 18px 28px}
+}
+</style>
+</head>
+<body>
+
+<!-- BACK BUTTON -->
+<a href="index.html" style="position: fixed; top: 20px; right: 20px; z-index: 300; background: var(--bg3); border: 1px solid var(--border); padding: 8px 16px; border-radius: 8px; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--text); text-decoration: none; transition: all 0.2s; display: flex; align-items: center; gap: 6px;" onmouseover="this.style.borderColor='var(--u3)'; this.style.color='var(--white)';" onmouseout="this.style.borderColor='var(--border)'; this.style.color='var(--text)';">
+  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+  Back to Index
+</a>
+
+<!-- SIDEBAR -->
+<nav id="sidebar">
+  <div id="sb-logo">
+    <div class="code">23Z603</div>
+    <h2>Embedded Systems</h2>
+    <p>Complete Syllabus Guide</p>
+  </div>
+  <div id="sb-nav">
+
+    <div class="sb-unit">
+      <div class="sb-unit-hdr open" onclick="toggleSbUnit(this)">
+        <span class="dot" style="background:var(--u1)"></span>
+        Unit 1: Introduction
+        <span class="chev">▶</span>
+      </div>
+      <div class="sb-links open">
+        <a class="sb-link u1" href="#fundamental_components" onclick="goto('fundamental_components')">1.1 Fundamental Components</a>
+        <a class="sb-link u1" href="#architecture" onclick="goto('architecture')">1.2 Architecture</a>
+        <a class="sb-link u1" href="#design_life_cycle" onclick="goto('design_life_cycle')">1.3 Design Life Cycle</a>
+        <a class="sb-link u1" href="#development_environment" onclick="goto('development_environment')">1.4 Development Environment</a>
+      </div>
+    </div>
+
+    <div class="sb-unit">
+      <div class="sb-unit-hdr open" onclick="toggleSbUnit(this)">
+        <span class="dot" style="background:var(--u2)"></span>
+        Unit 2: Memory &amp; Interrupts
+        <span class="chev">▶</span>
+      </div>
+      <div class="sb-links open">
+        <a class="sb-link u2" href="#types_of_memory" onclick="goto('types_of_memory')">2.1 Types of Memory</a>
+        <a class="sb-link u2" href="#memory_access" onclick="goto('memory_access')">2.2 Memory Access Procedure</a>
+        <a class="sb-link u2" href="#memory_management" onclick="goto('memory_management')">2.3 Memory Management</a>
+        <a class="sb-link u2" href="#memory_testing" onclick="goto('memory_testing')">2.4 Memory Testing</a>
+        <a class="sb-link u2" href="#memory_problems" onclick="goto('memory_problems')">2.5 Common Memory Problems</a>
+        <a class="sb-link u2" href="#interrupts" onclick="goto('interrupts')">2.6 Interrupts</a>
+        <a class="sb-link u2" href="#isr" onclick="goto('isr')">2.7 Interrupt Service Routines</a>
+      </div>
+    </div>
+
+    <div class="sb-unit">
+      <div class="sb-unit-hdr open" onclick="toggleSbUnit(this)">
+        <span class="dot" style="background:var(--u3)"></span>
+        Unit 3: Comm Interfaces
+        <span class="chev">▶</span>
+      </div>
+      <div class="sb-links open">
+        <a class="sb-link u3" href="#interfacing_buses" onclick="goto('interfacing_buses')">3.1 Interfacing Buses</a>
+        <a class="sb-link u3" href="#rs232_uart" onclick="goto('rs232_uart')">3.2 RS232/UART</a>
+        <a class="sb-link u3" href="#uart_programming" onclick="goto('uart_programming')">3.3 UART Programming</a>
+        <a class="sb-link u3" href="#rs422_rs485" onclick="goto('rs422_rs485')">3.4 RS422/RS485</a>
+        <a class="sb-link u3" href="#i2c_interface" onclick="goto('i2c_interface')">3.5 I2C Interface</a>
+        <a class="sb-link u3" href="#spi_interface" onclick="goto('spi_interface')">3.6 SPI Interface</a>
+        <a class="sb-link u3" href="#i2c_spi_programming" onclick="goto('i2c_spi_programming')">3.7 I2C/SPI Programming</a>
+        <a class="sb-link u3" href="#usb" onclick="goto('usb')">3.8 USB</a>
+      </div>
+    </div>
+
+    <div class="sb-unit">
+      <div class="sb-unit-hdr open" onclick="toggleSbUnit(this)">
+        <span class="dot" style="background:var(--u4)"></span>
+        Unit 4: RTOS
+        <span class="chev">▶</span>
+      </div>
+      <div class="sb-links open">
+        <a class="sb-link u4" href="#realtime_concepts" onclick="goto('realtime_concepts')">4.1 Real-Time Concepts</a>
+        <a class="sb-link u4" href="#task_management" onclick="goto('task_management')">4.2 Task Management</a>
+        <a class="sb-link u4" href="#task_scheduling" onclick="goto('task_scheduling')">4.3 Task Scheduling</a>
+        <a class="sb-link u4" href="#scheduling_algorithms" onclick="goto('scheduling_algorithms')">4.4 Classification of Algorithms</a>
+        <a class="sb-link u4" href="#clock_driven" onclick="goto('clock_driven')">4.5 Clock Driven Scheduling</a>
+        <a class="sb-link u4" href="#event_driven" onclick="goto('event_driven')">4.6 Event Driven Scheduling</a>
+        <a class="sb-link u4" href="#resource_sharing" onclick="goto('resource_sharing')">4.7 Resource Sharing</a>
+        <a class="sb-link u4" href="#priority_inheritance" onclick="goto('priority_inheritance')">4.8 Priority Inheritance</a>
+        <a class="sb-link u4" href="#priority_ceiling" onclick="goto('priority_ceiling')">4.9 Priority Ceiling Protocol</a>
+        <a class="sb-link u4" href="#commercial_rtos" onclick="goto('commercial_rtos')">4.10 Commercial RTOS</a>
+      </div>
+    </div>
+
+    <div class="sb-unit">
+      <div class="sb-unit-hdr open" onclick="toggleSbUnit(this)">
+        <span class="dot" style="background:var(--u5)"></span>
+        Unit 5: Host &amp; Target Testing
+        <span class="chev">▶</span>
+      </div>
+      <div class="sb-links open">
+        <a class="sb-link u5" href="#validation" onclick="goto('validation')">5.1 Validation</a>
+        <a class="sb-link u5" href="#host_target_testing" onclick="goto('host_target_testing')">5.2 Host &amp; Target Testing</a>
+        <a class="sb-link u5" href="#debugging_tools" onclick="goto('debugging_tools')">5.3 Debugging Tools</a>
+        <a class="sb-link u5" href="#vending_machine" onclick="goto('vending_machine')">5.4 Automatic Vending Machine</a>
+        <a class="sb-link u5" href="#protocol_converter" onclick="goto('protocol_converter')">5.5 Protocol Converter</a>
+        <a class="sb-link u5" href="#navigation_system" onclick="goto('navigation_system')">5.6 Navigation System</a>
+      </div>
+    </div>
+
+  </div>
+  <div id="sb-progress">
+    <div class="lbl"><span>Progress</span><span id="prog-txt">0 / 29 topics read</span></div>
+    <div id="prog-bar-wrap"><div id="prog-bar"></div></div>
+  </div>
+</nav>
+
+<!-- MOBILE TOGGLE -->
+<button id="mob-tog" onclick="document.getElementById('sidebar').classList.toggle('open')">☰</button>
+
+<!-- MAIN -->
+<main>
+<div id="hero">
+  <div class="pre">23Z603 · Embedded Systems</div>
+  <h1>Complete Study<br><span>Guide & Reference</span></h1>
+  <p>All five units covered in depth — definitions, diagrams, code examples, formulas, and exam tips for every syllabus topic.</p>
+  <div class="unit-pills">
+    <span class="pill u1">Unit 1: Introduction</span>
+    <span class="pill u2">Unit 2: Memory &amp; Interrupts</span>
+    <span class="pill u3">Unit 3: Comm Interfaces</span>
+    <span class="pill u4">Unit 4: RTOS</span>
+    <span class="pill u5">Unit 5: Host &amp; Target Testing</span>
+  </div>
+</div>
+
+<div class="content">
+<!-- ═══════════════════════════════════════════════ UNIT 1 ═══ -->
+<div class="sec-ban">
+  <span class="sec-num u1">Unit 1</span>
+  <span class="sec-title">Introduction to Embedded Systems</span>
+  <div class="sec-line"></div>
+</div>
+
+<!-- 1.1 -->
+<div class="topic u1" id="fundamental_components">
+  <div class="t-hdr" onclick="openTopic(this)">
+    <span class="t-num">1.1</span>
+    <span class="t-title">Fundamental Components of Embedded Systems</span>
+    <span class="t-bdg">Core</span>
+    <svg class="t-chev" width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M4 6l4 4 4-4"/></svg>
+  </div>
+  <div class="t-body">
+    <div class="def u1">An embedded system is a dedicated computer integrated within a larger device to perform specific control or processing functions, combining hardware and software tailored to a precise application domain.</div>
+
+    <p>Unlike general-purpose computers, embedded systems are purpose-built. Every hardware component is selected to meet strict constraints: power budget, form factor, cost, and real-time deadlines. The processor, memory, and I/O subsystems are tightly coupled to a single application or family of applications.</p>
+
+    <p>The central processing unit (CPU or microcontroller) forms the computational core, executing the program loop and managing all peripherals. The choice of processor — 8-bit, 16-bit, or 32-bit — is driven by the complexity of computation and the power envelope available. For example, a washing machine controller uses an 8-bit PIC microcontroller, whereas an automotive ECU may use a 32-bit ARM Cortex-M4.</p>
+
+    <p>Memory is split into program memory (typically ROM/Flash, non-volatile) and data memory (RAM, volatile). Real-world examples include the ATmega328 used in Arduino: 32 KB Flash, 2 KB SRAM, and 1 KB EEPROM. Input/Output interfaces connect the system to physical sensors, actuators, and communication buses, completing the feedback loop between software logic and the physical world.</p>
+
+    <h3>System Component Breakdown</h3>
+    <div class="g3">
+      <div class="card">
+        <div class="c-lbl">Processor</div>
+        <div class="c-val">CPU / MCU / DSP</div>
+        <div class="c-desc">Executes instructions, manages I/O, runs the control loop. May include FPU, DMA, cache.</div>
+      </div>
+      <div class="card">
+        <div class="c-lbl">Memory</div>
+        <div class="c-val">ROM, RAM, Flash</div>
+        <div class="c-desc">ROM/Flash: program storage. RAM: run-time data. EEPROM: persistent config data.</div>
+      </div>
+      <div class="card">
+        <div class="c-lbl">I/O Interfaces</div>
+        <div class="c-val">GPIO, ADC, Timers</div>
+        <div class="c-desc">GPIO: digital control. ADC: analog sensing. Timers: PWM, scheduling. UART/SPI/I2C: serial comms.</div>
+      </div>
+      <div class="card">
+        <div class="c-lbl">Power Supply</div>
+        <div class="c-val">Regulator / Battery</div>
+        <div class="c-desc">LDO or switching regulators supply stable voltage rails (3.3V, 5V, 1.8V). Sleep modes extend battery life.</div>
+      </div>
+      <div class="card">
+        <div class="c-lbl">Sensors/Actuators</div>
+        <div class="c-val">Physical Interface</div>
+        <div class="c-desc">Sensors (temp, pressure, IMU) feed data in. Actuators (motors, relays, displays) produce physical output.</div>
+      </div>
+      <div class="card">
+        <div class="c-lbl">Firmware/OS</div>
+        <div class="c-val">Bare-metal or RTOS</div>
+        <div class="c-desc">Control logic implemented as bare-metal ISR loops or RTOS tasks. BSP maps hardware to software abstractions.</div>
+      </div>
+    </div>
+
+    <h3>Key Characteristics</h3>
+    <table>
+      <tr><th>Characteristic</th><th>Embedded System</th><th>General-Purpose Computer</th></tr>
+      <tr><td>Purpose</td><td>Single/limited function</td><td>Multi-purpose, flexible</td></tr>
+      <tr><td>Real-time constraints</td><td>Hard/soft deadlines</td><td>Best-effort</td></tr>
+      <tr><td>Resource availability</td><td>Severely limited</td><td>Abundant</td></tr>
+      <tr><td>User interface</td><td>Minimal or none</td><td>Rich GUI/CLI</td></tr>
+      <tr><td>Power consumption</td><td>Milliwatts to watts</td><td>Tens to hundreds of watts</td></tr>
+      <tr><td>Cost</td><td>Optimized, low BOM</td><td>Higher cost acceptable</td></tr>
+    </table>
+
+    <div class="tip">Examiners expect you to list at least 5–6 components with their roles. Distinguish between processor types (MCU integrates peripherals; MPU does not). Mention the Harvard vs. Von Neumann distinction — most MCUs use Harvard architecture with separate data/program buses. Common mistake: confusing ROM with RAM.</div>
+  </div>
+</div>
+
+<!-- 1.2 -->
+<div class="topic u1" id="architecture">
+  <div class="t-hdr" onclick="openTopic(this)">
+    <span class="t-num">1.2</span>
+    <span class="t-title">Architecture of Embedded Systems</span>
+    <span class="t-bdg">Core</span>
+    <svg class="t-chev" width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M4 6l4 4 4-4"/></svg>
+  </div>
+  <div class="t-body">
+    <div class="def u1">Embedded system architecture defines the structural organization of processor, memory, and I/O elements and how they communicate over internal buses — most commonly realized as either a Von Neumann or Harvard model.</div>
+
+    <p>The Von Neumann architecture uses a single shared memory space and bus for both instructions and data. This simplifies the hardware but creates the "Von Neumann bottleneck" — the processor cannot fetch an instruction and read/write data simultaneously. Early microcontrollers and many 8-bit processors follow this model.</p>
+
+    <p>The Harvard architecture uses physically separate memory buses for program (instruction) and data storage. This allows simultaneous fetch of the next instruction while accessing data, doubling effective throughput. AVR (ATmega), PIC, and ARM Cortex-M processors use a modified Harvard architecture — separate caches internally but a unified external bus.</p>
+
+    <p>At the system level, embedded architectures are often described as single-chip (MCU with all peripherals on-chip), multi-chip (MCU plus external peripherals on a PCB), or SoC (System-on-Chip, integrating CPU, GPU, DSP, and peripherals in one die, as seen in Raspberry Pi's BCM2835).</p>
+
+    <h3>Harvard vs Von Neumann</h3>
+    <div class="g2">
+      <div class="card">
+        <div class="c-lbl">Von Neumann</div>
+        <div class="c-val">Shared Bus</div>
+        <div class="c-desc">Single address space and bus for code + data. Simpler, cheaper, but slower due to bus contention. Used in: 8051, ARM Cortex-A (user-space).</div>
+      </div>
+      <div class="card">
+        <div class="c-lbl">Harvard</div>
+        <div class="c-val">Separate Buses</div>
+        <div class="c-desc">Independent program and data buses. Concurrent fetch possible. Used in: AVR, PIC, ARM Cortex-M (internal cache).</div>
+      </div>
+    </div>
+
+    <h3>System Bus Architecture</h3>
+    <div class="flow">
+      <div class="fs">CPU Core</div><div class="fa">→</div>
+      <div class="fs">Internal Bus (AHB/APB)</div><div class="fa">→</div>
+      <div class="fs">Bus Matrix</div><div class="fa">→</div>
+      <div class="fs">Peripherals / Memory</div>
+    </div>
+
+    <p>ARM's AMBA bus standard uses AHB (Advanced High-performance Bus) for high-speed peripherals (DMA, memory) and APB (Advanced Peripheral Bus) for slower peripherals (UART, GPIO), connected via a bridge. This multi-layer bus matrix allows multiple masters (CPU, DMA) to operate in parallel.</p>
+
+    <table>
+      <tr><th>Architecture</th><th>Instruction Bus</th><th>Data Bus</th><th>Example</th></tr>
+      <tr><td>Von Neumann</td><td>Shared</td><td>Shared</td><td>8051, ARM Cortex-A</td></tr>
+      <tr><td>Harvard</td><td>Dedicated</td><td>Dedicated</td><td>AVR ATmega, PIC16</td></tr>
+      <tr><td>Modified Harvard</td><td>Separate cache</td><td>Separate cache</td><td>ARM Cortex-M3/M4</td></tr>
+    </table>
+
+    <div class="tip">Draw a simple block diagram showing CPU ↔ Bus ↔ Memory/Peripherals. Clearly name Von Neumann vs. Harvard and state the key difference (shared vs separate buses). Mention Modified Harvard for ARM Cortex-M. Examiners award marks for the AMBA bus (AHB/APB) mention in system-level architecture questions.</div>
+  </div>
+</div>
+
+<!-- 1.3 -->
+<div class="topic u1" id="design_life_cycle">
+  <div class="t-hdr" onclick="openTopic(this)">
+    <span class="t-num">1.3</span>
+    <span class="t-title">Embedded Design Life Cycle</span>
+    <span class="t-bdg">Process</span>
+    <svg class="t-chev" width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M4 6l4 4 4-4"/></svg>
+  </div>
+  <div class="t-body">
+    <div class="def u1">The Embedded Design Life Cycle is a structured, iterative process spanning requirements capture, system architecture, hardware/software co-design, integration, testing, and deployment that governs the development of a reliable embedded product from concept to production.</div>
+
+    <p>Unlike conventional software projects, embedded design involves simultaneous hardware and software development — a practice called hardware/software co-design. The hardware platform must be available (or simulated) before firmware can be fully tested, so both streams run in parallel with frequent synchronization points.</p>
+
+    <p>The life cycle begins with <strong>Requirements Analysis</strong>: capturing functional requirements (what the system must do), non-functional requirements (timing, power, form factor, cost), and safety/regulatory constraints (IEC 61508 for safety-critical, ISO 26262 for automotive). These are captured in a System Requirements Specification (SRS).</p>
+
+    <p>The <strong>Design Phase</strong> partitions the system into hardware and software components. Architects decide which functions are best implemented in hardware (ASICs, FPGAs) vs. software (firmware). <strong>Implementation</strong> proceeds in parallel: hardware PCB layout while firmware is developed on simulators or evaluation boards. <strong>Verification & Validation</strong> catches defects through unit testing, integration testing, HIL (Hardware-In-the-Loop) simulation, and field testing before mass production.</p>
+
+    <h3>Life Cycle Phases</h3>
+    <div class="flow">
+      <div class="fs">Requirements</div><div class="fa">→</div>
+      <div class="fs">System Design</div><div class="fa">→</div>
+      <div class="fs">HW/SW Co-Design</div><div class="fa">→</div>
+      <div class="fs">Implementation</div><div class="fa">→</div>
+      <div class="fs">Integration</div><div class="fa">→</div>
+      <div class="fs">V&amp;V / Testing</div><div class="fa">→</div>
+      <div class="fs">Deployment</div>
+    </div>
+
+    <table>
+      <tr><th>Phase</th><th>Key Deliverable</th><th>Primary Activity</th></tr>
+      <tr><td>Requirements</td><td>SRS Document</td><td>Capture functional + non-functional needs</td></tr>
+      <tr><td>System Architecture</td><td>Architecture diagram</td><td>Partition HW/SW, select processor</td></tr>
+      <tr><td>HW Design</td><td>Schematics, PCB layout</td><td>Component selection, PCB routing</td></tr>
+      <tr><td>SW Design</td><td>Software architecture doc</td><td>RTOS selection, module design</td></tr>
+      <tr><td>Implementation</td><td>Firmware binary, PCB prototype</td><td>Coding, bring-up, driver development</td></tr>
+      <tr><td>Integration &amp; Test</td><td>Test reports</td><td>HIL, unit test, system test</td></tr>
+      <tr><td>Deployment</td><td>Production firmware</td><td>OTA updates, field support</td></tr>
+    </table>
+
+    <h3>HW/SW Partitioning Decision</h3>
+    <div class="g2">
+      <div class="card">
+        <div class="c-lbl">Hardware Implementation</div>
+        <div class="c-val">FPGA / ASIC / Dedicated HW</div>
+        <div class="c-desc">Use when: deterministic timing critical (microsecond), parallel processing needed, encryption/CRC acceleration required.</div>
+      </div>
+      <div class="card">
+        <div class="c-lbl">Software Implementation</div>
+        <div class="c-val">Firmware / RTOS</div>
+        <div class="c-desc">Use when: flexibility needed, algorithm may change, NRE cost of custom HW prohibitive, timing constraints are soft.</div>
+      </div>
+    </div>
+
+    <div class="tip">Always describe the life cycle as iterative, not waterfall — mention that testing feedback loops back to design. Key terms examiners look for: Hardware/Software Co-design, Partitioning, SRS, HIL testing. Contrast with software SDLC to show understanding of the embedded-specific constraints (hardware availability, real-time deadlines).</div>
+  </div>
+</div>
+
+<!-- 1.4 -->
+<div class="topic u1" id="development_environment">
+  <div class="t-hdr" onclick="openTopic(this)">
+    <span class="t-num">1.4</span>
+    <span class="t-title">Development Environment</span>
+    <span class="t-bdg">Tools</span>
+    <svg class="t-chev" width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M4 6l4 4 4-4"/></svg>
+  </div>
+  <div class="t-body">
+    <div class="def u1">The embedded development environment is the complete toolchain — comprising cross-compilers, assemblers, linkers, debuggers, simulators, and IDEs — used on a host machine to build, program, and debug firmware running on a physically separate target hardware platform.</div>
+
+    <p>The fundamental distinction in embedded development is the <strong>host–target model</strong>. The <em>host</em> is the developer's workstation (x86 PC running Windows/Linux/macOS). The <em>target</em> is the embedded hardware (ARM Cortex-M board, PIC microcontroller). Code is compiled on the host using a <strong>cross-compiler</strong> (e.g., arm-none-eabi-gcc) that generates machine code for the target's ISA, not the host's.</p>
+
+    <p>The compiled binary is transferred to the target via a <strong>programmer/debugger interface</strong> such as JTAG (IEEE 1149.1), SWD (Serial Wire Debug for ARM), or ISP (In-System Programming for AVR/PIC). A hardware debug probe (J-Link, ST-Link, CMSIS-DAP) bridges the host USB port to the target's JTAG/SWD pins, enabling breakpoint debugging, register inspection, and memory read/write at runtime.</p>
+
+    <p>Integrated Development Environments such as Keil MDK, IAR Embedded Workbench, STM32CubeIDE, and MPLAB X wrap the compiler, linker, flash programmer, and debugger into a single GUI, streamlining the edit-compile-flash-debug cycle. Open-source toolchains (GCC + OpenOCD + VS Code with Cortex-Debug) have become equally capable alternatives.</p>
+
+    <h3>Toolchain Pipeline</h3>
+    <div class="flow">
+      <div class="fs">Source (.c)</div><div class="fa">→</div>
+      <div class="fs">Cross-Compiler (GCC)</div><div class="fa">→</div>
+      <div class="fs">Object (.o)</div><div class="fa">→</div>
+      <div class="fs">Linker (ld)</div><div class="fa">→</div>
+      <div class="fs">ELF Binary</div><div class="fa">→</div>
+      <div class="fs">Flash Tool</div><div class="fa">→</div>
+      <div class="fs">Target MCU</div>
+    </div>
+
+    <h3>Key Tool Categories</h3>
+    <table>
+      <tr><th>Tool Type</th><th>Example</th><th>Function</th></tr>
+      <tr><td>Cross-Compiler</td><td>arm-none-eabi-gcc</td><td>Compiles C/C++ to target ISA binary</td></tr>
+      <tr><td>Assembler</td><td>arm-none-eabi-as</td><td>Converts assembly (.s) to object code</td></tr>
+      <tr><td>Linker</td><td>arm-none-eabi-ld</td><td>Combines objects, assigns addresses per linker script</td></tr>
+      <tr><td>Debugger</td><td>GDB + OpenOCD</td><td>Breakpoints, watchpoints, register/memory inspection</td></tr>
+      <tr><td>Simulator</td><td>QEMU, Proteus</td><td>Runs firmware without physical hardware</td></tr>
+      <tr><td>IDE</td><td>STM32CubeIDE, Keil MDK</td><td>Integrates all tools with project management</td></tr>
+      <tr><td>RTOS Config</td><td>STM32CubeMX, FreeRTOS Config</td><td>Graphical peripheral and RTOS configuration</td></tr>
+    </table>
+
+    <div class="code"><span class="cm"># Example: Cross-compile and flash for STM32</span>
+arm-none-eabi-gcc -mcpu=cortex-m4 -mfpu=fpv4-sp-d16 \
+  -O2 -c main.c -o main.o
+arm-none-eabi-ld -T stm32f4.ld main.o -o firmware.elf
+arm-none-eabi-objcopy -O binary firmware.elf firmware.bin
+<span class="cm"># Flash via ST-Link using OpenOCD</span>
+openocd -f interface/stlink.cfg -f target/stm32f4x.cfg \
+  -c <span class="str">"program firmware.bin 0x08000000 verify reset exit"</span></div>
+
+    <div class="tip">Define "cross-compilation" explicitly — code compiled on host for target's ISA. Name JTAG/SWD as debug interfaces. A 10-mark answer should cover: cross-compiler, linker, linker script, JTAG/SWD programmer, debugger (GDB+OpenOCD), IDE, and simulator. Mentioning the linker script (maps code to Flash, data to RAM) scores extra marks.</div>
+  </div>
+</div>
+<!-- ═══════════════════════════════════════════════ UNIT 2 ═══ -->
+<div class="sec-ban">
+  <span class="sec-num u2">Unit 2</span>
+  <span class="sec-title">Memory and Interrupts</span>
+  <div class="sec-line"></div>
+</div>
+
+<!-- 2.1 -->
+<div class="topic u2" id="types_of_memory">
+  <div class="t-hdr" onclick="openTopic(this)">
+    <span class="t-num">2.1</span>
+    <span class="t-title">Types of Memory</span>
+    <span class="t-bdg">Core</span>
+    <svg class="t-chev" width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M4 6l4 4 4-4"/></svg>
+  </div>
+  <div class="t-body">
+    <div class="def u2">Embedded system memory is classified by volatility (retains data without power), access method (random vs sequential), and writability (read-only, write-once, or read-write), with different types fulfilling roles in program storage, execution, and data persistence.</div>
+
+    <p>Memory in embedded systems is a carefully managed resource. Program code is stored in non-volatile memory (NVM) so it persists when power is removed. At runtime, variables, stack, and heap reside in volatile SRAM because it offers the fastest random read/write access. Persistent configuration data uses EEPROM or Flash because these survive power cycles without the high cost or density limits of battery-backed SRAM.</p>
+
+    <p><strong>ROM (Read-Only Memory)</strong> variants include mask ROM (factory-programmed, lowest cost at volume), PROM (one-time programmable), EPROM (UV-erasable), and EEPROM (electrically erasable byte-by-byte). <strong>Flash Memory</strong> is the dominant NVM today — it is electrically erasable in sectors (not bytes), offers high density, and supports in-circuit reprogramming. NOR Flash allows random byte-addressable reads (suitable for XIP — execute-in-place), while NAND Flash offers higher density but page/block access only.</p>
+
+    <p><strong>SRAM</strong> (Static RAM) uses flip-flops; it is fast, low-power active, but expensive per bit and volatile. <strong>DRAM</strong> (Dynamic RAM) uses capacitors and requires periodic refresh; denser and cheaper but slower — used in MPU-based systems needing megabytes of RAM (e.g., Raspberry Pi). Embedded MCUs almost universally use on-chip SRAM.</p>
+
+    <table>
+      <tr><th>Type</th><th>Volatile?</th><th>Writable?</th><th>Speed</th><th>Typical Use</th><th>Example</th></tr>
+      <tr><td>Mask ROM</td><td>No</td><td>No</td><td>Fast</td><td>Fixed firmware (high volume)</td><td>Set-top box bootloader</td></tr>
+      <tr><td>Flash (NOR)</td><td>No</td><td>Byte-read, sector-erase</td><td>Fast read</td><td>Program storage, XIP</td><td>STM32 Flash</td></tr>
+      <tr><td>Flash (NAND)</td><td>No</td><td>Page/block</td><td>Fast write</td><td>File systems, data storage</td><td>SD card, eMMC</td></tr>
+      <tr><td>EEPROM</td><td>No</td><td>Byte-level</td><td>Slow write</td><td>Config, calibration data</td><td>AT24C256</td></tr>
+      <tr><td>SRAM</td><td>Yes</td><td>Full R/W</td><td>Fastest</td><td>Stack, heap, variables</td><td>On-chip MCU SRAM</td></tr>
+      <tr><td>DRAM/SDRAM</td><td>Yes</td><td>Full R/W</td><td>Fast, needs refresh</td><td>Large RAM in MPU systems</td><td>DDR4 on RPi</td></tr>
+    </table>
+
+    <div class="tip">Know each memory type's volatility, access granularity, and typical use. A frequent exam question asks you to select appropriate memory for a given scenario — always justify with volatility + speed + cost. Distinguish NOR (XIP possible, byte-addressable read) from NAND (block access, used for file systems). EEPROM vs Flash: EEPROM erases byte-by-byte (expensive), Flash erases in sectors (cheaper per bit).</div>
+  </div>
+</div>
+
+<!-- 2.2 -->
+<div class="topic u2" id="memory_access">
+  <div class="t-hdr" onclick="openTopic(this)">
+    <span class="t-num">2.2</span>
+    <span class="t-title">Memory Access Procedure</span>
+    <span class="t-bdg">Core</span>
+    <svg class="t-chev" width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M4 6l4 4 4-4"/></svg>
+  </div>
+  <div class="t-body">
+    <div class="def u2">Memory access procedure is the sequence of bus transactions — address setup, chip-select assertion, data transfer, and bus release — that the CPU and memory controller execute to read from or write to a specific memory location.</div>
+
+    <p>Every memory access requires the CPU to place the target address on the address bus, assert the appropriate control signals (chip select, read/write enable, output enable), wait for the memory to respond (access time), and then latch the data from or onto the data bus. The number of clock cycles required is specified as <em>wait states</em> — additional cycles inserted to satisfy a slow memory's access time requirement.</p>
+
+    <p>For a <strong>read cycle</strong>: CPU drives address → CS asserted (low) → OE (Output Enable) asserted → memory drives data after t<sub>acc</sub> ns → CPU latches data on rising clock edge → CS/OE de-asserted. For a <strong>write cycle</strong>: CPU drives address and data → CS asserted → WE (Write Enable) pulsed → memory latches data → WE/CS de-asserted.</p>
+
+    <p>Modern microcontrollers use a <strong>Memory Controller Unit (MCU/FMC)</strong> or <strong>External Bus Interface (EBI)</strong> to automate timing. The STM32's FMC (Flexible Memory Controller) allows software-configurable timing parameters (ADDSET, DATAST, BUSTURN) matching the SRAM/NOR Flash datasheet requirements without extra glue logic.</p>
+
+    <h3>Read Cycle Timing</h3>
+    <div class="flow">
+      <div class="fs">CPU places Address</div><div class="fa">→</div>
+      <div class="fs">Assert CS (low)</div><div class="fa">→</div>
+      <div class="fs">Assert OE (low)</div><div class="fa">→</div>
+      <div class="fs">Wait t_acc</div><div class="fa">→</div>
+      <div class="fs">Latch Data</div><div class="fa">→</div>
+      <div class="fs">Deassert OE, CS</div>
+    </div>
+
+    <div class="formula">
+t_cycle  = t_setup + t_acc + t_hold
+Wait States = ceil((t_acc - t_bus_period) / t_bus_period)
+
+Where:
+  t_acc    = Memory access time (from datasheet)
+  t_setup  = Address setup time before CS
+  t_hold   = Data hold time after CS deassertion
+  t_bus_period = 1 / f_bus (CPU bus clock period)</div>
+
+    <table>
+      <tr><th>Signal</th><th>Role in Read</th><th>Role in Write</th></tr>
+      <tr><td>Address Bus</td><td>Selects memory location</td><td>Selects memory location</td></tr>
+      <tr><td>CS (Chip Select)</td><td>Enables specific memory chip</td><td>Enables specific memory chip</td></tr>
+      <tr><td>OE (Output Enable)</td><td>Memory drives data bus</td><td>Not asserted</td></tr>
+      <tr><td>WE (Write Enable)</td><td>Not asserted</td><td>CPU writes data to memory</td></tr>
+      <tr><td>Data Bus</td><td>Memory → CPU</td><td>CPU → Memory</td></tr>
+    </table>
+
+    <div class="tip">Be able to sketch a timing diagram showing the sequence of Address → CS → OE → Data with labeled timing parameters. Know the wait state formula. A common exam question: "Calculate wait states for a 70 ns SRAM with a 50 MHz bus." Answer: t_bus = 20 ns, wait states = ceil((70–20)/20) = ceil(2.5) = 3.</div>
+  </div>
+</div>
+
+<!-- 2.3 -->
+<div class="topic u2" id="memory_management">
+  <div class="t-hdr" onclick="openTopic(this)">
+    <span class="t-num">2.3</span>
+    <span class="t-title">Memory Management Techniques</span>
+    <span class="t-bdg">Core</span>
+    <svg class="t-chev" width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M4 6l4 4 4-4"/></svg>
+  </div>
+  <div class="t-body">
+    <div class="def u2">Memory management in embedded systems encompasses the strategies — static allocation, stack management, heap management, memory protection, and virtual memory (where available) — used to allocate, protect, and efficiently utilize the limited memory resources of the target platform.</div>
+
+    <p>Unlike desktop systems with gigabytes of RAM and virtual memory, embedded systems manage kilobytes. <strong>Static allocation</strong> is the safest strategy: all variables and buffers are declared at compile time with fixed sizes, making memory usage fully deterministic and auditable at link time. The linker script maps code, data, BSS (zero-initialized), and stack into defined memory regions, and the total footprint is known before deployment.</p>
+
+    <p><strong>Stack management</strong> is critical. Each task (in an RTOS) or the main loop has a stack allocated from SRAM. Stack overflow — caused by deep recursion or large local arrays — silently corrupts adjacent memory. Techniques include stack canaries (sentinel values written to the bottom of the stack, checked periodically), MPU (Memory Protection Unit) guard pages that trigger a fault on stack overflow, and static worst-case stack analysis tools (e.g., StackAnalyzer).</p>
+
+    <p><strong>Heap management</strong> using dynamic allocation (malloc/free) is generally discouraged in safety-critical embedded systems due to heap fragmentation — a condition where sufficient total free memory exists but no single contiguous block large enough for the requested allocation is available. Where dynamic allocation is necessary, fixed-size memory pools (allocate-once, return-to-pool paradigm) avoid fragmentation entirely.</p>
+
+    <p>The <strong>MPU (Memory Protection Unit)</strong>, available on Cortex-M3/M4/M7, defines memory regions with access permissions (read, write, execute, no-access) and privilege levels, preventing tasks from corrupting each other's data or executing from RAM (mitigating code injection attacks).</p>
+
+    <h3>Memory Map (Typical ARM Cortex-M)</h3>
+    <div class="formula">0x0800 0000 - 0x080F FFFF  →  Flash (Code region, 1 MB)
+0x2000 0000 - 0x2001 FFFF  →  SRAM (128 KB)
+  ├─ .text  (read-only code)  → Flash
+  ├─ .rodata (constants)      → Flash
+  ├─ .data  (initialized vars) → SRAM (copied from Flash at boot)
+  ├─ .bss   (zero-init vars)  → SRAM (zeroed at boot)
+  ├─ Heap   (grows upward ↑)  → SRAM
+  └─ Stack  (grows downward ↓)→ SRAM top</div>
+
+    <table>
+      <tr><th>Technique</th><th>Advantage</th><th>Disadvantage</th></tr>
+      <tr><td>Static allocation</td><td>Deterministic, no fragmentation</td><td>May waste memory (worst-case sizing)</td></tr>
+      <tr><td>Dynamic (malloc)</td><td>Flexible, efficient average-case</td><td>Fragmentation, non-deterministic timing</td></tr>
+      <tr><td>Memory Pool</td><td>Fast, no fragmentation</td><td>Fixed block size only</td></tr>
+      <tr><td>MPU Protection</td><td>Catches overflow, isolates tasks</td><td>Configuration overhead, limited regions</td></tr>
+    </table>
+
+    <div class="tip">Always contrast static vs dynamic allocation with their trade-offs. Define heap fragmentation precisely. Mention memory pools as the embedded-safe alternative to malloc. MPU guard pages are a key exam keyword. Know the linker script sections: .text, .data, .bss, heap, stack.</div>
+  </div>
+</div>
+
+<!-- 2.4 -->
+<div class="topic u2" id="memory_testing">
+  <div class="t-hdr" onclick="openTopic(this)">
+    <span class="t-num">2.4</span>
+    <span class="t-title">Memory Testing</span>
+    <span class="t-bdg">Testing</span>
+    <svg class="t-chev" width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M4 6l4 4 4-4"/></svg>
+  </div>
+  <div class="t-body">
+    <div class="def u2">Memory testing is the process of verifying the correct operation of memory devices by writing known data patterns and reading them back to detect faults such as stuck-at bits, address decoder failures, coupling faults, and data retention errors.</div>
+
+    <p>Memory faults in embedded systems can cause catastrophic failures — particularly in safety-critical applications (medical devices, automotive ECUs). POST (Power-On Self-Test) routines run memory tests during startup before transferring control to the main application. For RAM this means destructive tests (overwriting existing content); for ROM/Flash it typically means a checksum or CRC verification against a stored expected value.</p>
+
+    <p>The <strong>Walking 1s Test</strong> writes a pattern where a single '1' bit walks across all bit positions (00000001, 00000010, 00000100 …) for each memory location, detecting stuck-at-0 and stuck-at-1 faults on individual data lines. The <strong>Checkerboard Test</strong> writes alternating 0x55 / 0xAA patterns across all locations, detecting coupling faults between adjacent cells.</p>
+
+    <p>The <strong>March test</strong> family (March C, March C–, MATS+) is the gold standard for SRAM testing. These tests write and read patterns in defined address orders (ascending, descending), catching address decoder faults, transition coupling faults, and inversion faults with O(n) complexity, making them fast enough for startup testing.</p>
+
+    <h3>Common Test Algorithms</h3>
+    <table>
+      <tr><th>Test Algorithm</th><th>Detects</th><th>Pattern Used</th><th>Complexity</th></tr>
+      <tr><td>Walking 1s / 0s</td><td>Stuck-at faults on data lines</td><td>0x01, 0x02, 0x04 … 0x80</td><td>O(n·W)</td></tr>
+      <tr><td>Checkerboard</td><td>Coupling between adjacent cells</td><td>0x55 / 0xAA alternating</td><td>O(n)</td></tr>
+      <tr><td>Address Test</td><td>Address decoder shorts/opens</td><td>Address value at each location</td><td>O(n)</td></tr>
+      <tr><td>March C</td><td>SAF, TF, CF, AF, RDF</td><td>Sequential R/W in ascending+descending order</td><td>O(10n)</td></tr>
+      <tr><td>CRC Check</td><td>ROM/Flash corruption</td><td>CRC32 of code region vs stored value</td><td>O(n)</td></tr>
+    </table>
+
+    <div class="formula">March C Algorithm:
+  ↑{w0};          // Write 0 to all (ascending)
+  ↑{r0,w1};       // Read 0, write 1 (ascending)
+  ↑{r1,w0};       // Read 1, write 0 (ascending)
+  ↓{r0,w1};       // Read 0, write 1 (descending)
+  ↓{r1,w0};       // Read 1, write 0 (descending)
+  ↓{r0}           // Read 0 (descending)
+  Detects: SAF (Stuck-At Fault), TF (Transition Fault), 
+           CF (Coupling Fault), AF (Address Fault)</div>
+
+    <div class="tip">Know at least three test algorithms with what they detect. The March test family is the highest-value topic here — describe the R/W sequence and state detected fault types. CRC for ROM is a classic exam answer. Mention that RAM tests are destructive (must run before .data and .bss initialization in startup code, or save/restore content).</div>
+  </div>
+</div>
+
+<!-- 2.5 -->
+<div class="topic u2" id="memory_problems">
+  <div class="t-hdr" onclick="openTopic(this)">
+    <span class="t-num">2.5</span>
+    <span class="t-title">Common Memory Problems</span>
+    <span class="t-bdg">Debug</span>
+    <svg class="t-chev" width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M4 6l4 4 4-4"/></svg>
+  </div>
+  <div class="t-body">
+    <div class="def u2">Common memory problems in embedded systems include stack overflow, heap fragmentation, memory leaks, buffer overflows, dangling pointers, and uninitialized memory access — all of which cause unpredictable behavior that is notoriously difficult to reproduce and diagnose.</div>
+
+    <p>A <strong>stack overflow</strong> occurs when the call stack exceeds its allocated size, typically due to deep recursion, large local arrays, or insufficient stack allocation in RTOS tasks. The overflow silently corrupts adjacent memory (often the heap or another task's stack), leading to seemingly random crashes. Detection: stack canary pattern (e.g., 0xDEADBEEF) at the stack limit, checked by the RTOS tick hook.</p>
+
+    <p><strong>Heap fragmentation</strong> occurs when repeated malloc/free cycles of varying sizes leave the heap as a patchwork of small free blocks. A subsequent large allocation fails even though total free memory exceeds the request. Solution: use fixed-size memory pools, or allocate all dynamic memory at startup (never free). <strong>Memory leaks</strong> occur when allocated memory is never freed — particularly dangerous in long-running systems.</p>
+
+    <p>A <strong>buffer overflow</strong> writes past the end of an array, corrupting adjacent variables or return addresses. This is both a reliability issue and a security vulnerability. <strong>Dangling pointers</strong> reference memory that has been freed or gone out of scope, reading garbage values or causing faults. <strong>Uninitialized memory</strong> use reads the random power-on state of SRAM — prevented by ensuring .bss is zeroed and .data is copied from Flash in the startup code (crt0).</p>
+
+    <table>
+      <tr><th>Problem</th><th>Root Cause</th><th>Symptoms</th><th>Detection / Fix</th></tr>
+      <tr><td>Stack Overflow</td><td>Deep recursion, large locals</td><td>Random crash, memory corruption</td><td>Stack canary, MPU guard, static analysis</td></tr>
+      <tr><td>Heap Fragmentation</td><td>Mixed malloc/free sizes</td><td>Allocation failure despite free memory</td><td>Memory pools, allocate-once strategy</td></tr>
+      <tr><td>Memory Leak</td><td>malloc without free</td><td>Gradual heap exhaustion</td><td>Valgrind, static analysis, pool allocation</td></tr>
+      <tr><td>Buffer Overflow</td><td>Missing bounds checks</td><td>Data corruption, crash</td><td>Bounds checking, safe string functions</td></tr>
+      <tr><td>Dangling Pointer</td><td>Use after free/scope</td><td>Read garbage, fault</td><td>Set ptr=NULL after free, RAII</td></tr>
+      <tr><td>Uninitialized Memory</td><td>No crt0 initialization</td><td>Spurious values at startup</td><td>Ensure startup code zeros .bss, copies .data</td></tr>
+    </table>
+
+    <div class="warn">Memory corruption bugs in embedded systems are especially dangerous because symptoms often appear far from the actual fault location, making them extremely difficult to debug without hardware tools (JTAG watchpoints, MPU fault handlers).</div>
+
+    <div class="tip">List each problem, its root cause, and its fix. Stack overflow and heap fragmentation are the most frequently asked. For exam answers: mention the canary technique for stack overflow detection, pools for fragmentation prevention, and setting pointers to NULL after free for dangling pointer safety.</div>
+  </div>
+</div>
+
+<!-- 2.6 -->
+<div class="topic u2" id="interrupts">
+  <div class="t-hdr" onclick="openTopic(this)">
+    <span class="t-num">2.6</span>
+    <span class="t-title">Interrupts</span>
+    <span class="t-bdg">Core</span>
+    <svg class="t-chev" width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M4 6l4 4 4-4"/></svg>
+  </div>
+  <div class="t-body">
+    <div class="def u2">An interrupt is a hardware or software signal that asynchronously suspends the CPU's current execution, saves the processor state, transfers control to a designated Interrupt Service Routine (ISR), and then restores execution after the ISR completes — enabling responsive handling of external events without polling.</div>
+
+    <p>Interrupts are the backbone of responsive embedded systems. Without interrupts, the CPU would waste cycles continuously polling peripherals (checking "has the UART received a byte?"). With interrupts, the CPU runs its main task and is notified asynchronously the instant a peripheral needs attention — improving CPU utilization and reducing latency for critical events.</p>
+
+    <p>When an interrupt occurs, the CPU completes its current instruction, then automatically saves the processor state (PC, PSR, general-purpose registers — the <em>exception frame</em>) to the stack. ARM Cortex-M cores push 8 registers automatically in hardware. The CPU then sets the PC to the interrupt vector (address of the ISR) from the <strong>Interrupt Vector Table (IVT)</strong>, which is typically mapped to the start of Flash (0x08000000 on STM32).</p>
+
+    <p>The <strong>NVIC (Nested Vectored Interrupt Controller)</strong> on ARM Cortex-M manages up to 240 external interrupts with 256 priority levels (implementation-defined), supports preemption (a higher-priority ISR can interrupt a lower-priority one), and allows tail-chaining (immediately execute a pending ISR without full stack pop/push cycle) and late arrival (if a higher-priority interrupt arrives while saving the exception frame, the higher one runs first).</p>
+
+    <h3>Types of Interrupts</h3>
+    <div class="g2">
+      <div class="card">
+        <div class="c-lbl">Hardware Interrupts</div>
+        <div class="c-val">External / Peripheral</div>
+        <div class="c-desc">Generated by GPIO edge, UART RX, Timer overflow, ADC complete, DMA transfer complete. Handled by NVIC on ARM.</div>
+      </div>
+      <div class="card">
+        <div class="c-lbl">Software Interrupts</div>
+        <div class="c-val">SWI / SVC</div>
+        <div class="c-desc">Deliberately triggered by software (SVC instruction on ARM). Used by RTOS for privilege escalation (user task calls kernel service).</div>
+      </div>
+      <div class="card">
+        <div class="c-lbl">Exceptions (Faults)</div>
+        <div class="c-val">CPU Fault Handlers</div>
+        <div class="c-desc">HardFault (illegal memory), UsageFault (undefined instruction), BusFault (bus error), MemManage (MPU violation).</div>
+      </div>
+      <div class="card">
+        <div class="c-lbl">Non-Maskable Interrupt</div>
+        <div class="c-val">NMI</div>
+        <div class="c-desc">Cannot be disabled. Used for watchdog timeout, power failure detection. Highest priority after reset.</div>
+      </div>
+    </div>
+
+    <h3>Interrupt Lifecycle</h3>
+    <div class="flow">
+      <div class="fs">Peripheral Event</div><div class="fa">→</div>
+      <div class="fs">IRQ Line asserted</div><div class="fa">→</div>
+      <div class="fs">NVIC checks priority</div><div class="fa">→</div>
+      <div class="fs">CPU saves context</div><div class="fa">→</div>
+      <div class="fs">ISR executes</div><div class="fa">→</div>
+      <div class="fs">Clear IRQ flag</div><div class="fa">→</div>
+      <div class="fs">Restore context</div><div class="fa">→</div>
+      <div class="fs">Resume main</div>
+    </div>
+
+    <div class="formula">Interrupt Latency = t_detect + t_save_context + t_fetch_vector
+On ARM Cortex-M: worst-case latency ≈ 12 cycles (no FPU)
+                 with FPU lazy stacking: add ~16 cycles if FP regs used
+
+Interrupt Response Time = Interrupt Latency + ISR execution time</div>
+
+    <div class="tip">Define interrupt, polling, and their trade-offs. Describe the ARM Cortex-M NVIC's nested priority mechanism. The interrupt lifecycle (event → NVIC → context save → ISR → clear flag → return) is a standard 10-mark diagram. Mention tail-chaining as an ARM optimization. Always state: ISR must clear the interrupt flag before returning, or the interrupt will re-trigger immediately.</div>
+  </div>
+</div>
+
+<!-- 2.7 -->
+<div class="topic u2" id="isr">
+  <div class="t-hdr" onclick="openTopic(this)">
+    <span class="t-num">2.7</span>
+    <span class="t-title">Interrupt Service Routines</span>
+    <span class="t-bdg">Core</span>
+    <svg class="t-chev" width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M4 6l4 4 4-4"/></svg>
+  </div>
+  <div class="t-body">
+    <div class="def u2">An Interrupt Service Routine (ISR) is a specialized function invoked by the CPU in response to an interrupt, designed to be short and non-blocking — performing only time-critical operations and deferring any lengthy processing to the main loop or RTOS task via a shared data structure.</div>
+
+    <p>ISR design is one of the most critical skills in embedded programming. A well-designed ISR does the minimum necessary: read the incoming data, acknowledge the interrupt (clear the flag), signal the main task (set a flag or post to a queue), and return immediately. An ISR that blocks, calls printf, or takes milliseconds to complete will cripple system responsiveness and can cause missed interrupts.</p>
+
+    <p>The "ISR sets flag, main loop handles" pattern is the cornerstone of embedded event processing. For RTOS-based systems, ISRs use interrupt-safe API calls (e.g., <span class="mono">xQueueSendFromISR</span> in FreeRTOS) to post data to a task queue, then trigger a context switch via <span class="mono">portYIELD_FROM_ISR</span> if a higher-priority task is now ready.</p>
+
+    <p>Interrupt nesting — where a higher-priority ISR preempts a running lower-priority ISR — is supported by the NVIC. However, nested interrupts require careful stack sizing (each nesting level adds an exception frame to the stack). Recursive ISR calls are never permitted. Shared resources accessed from both ISR and main code must be protected using critical sections (disable/enable interrupts) or atomic operations.</p>
+
+    <h3>ISR Design Rules</h3>
+    <div class="g2">
+      <div class="card">
+        <div class="c-lbl">DO</div>
+        <div class="c-val">Best Practices</div>
+        <div class="c-desc">Keep short (&lt;50 μs guideline). Read/store data. Clear interrupt flag. Post to queue/set flag. Declare shared vars volatile.</div>
+      </div>
+      <div class="card">
+        <div class="c-lbl">DON'T</div>
+        <div class="c-val">Common Mistakes</div>
+        <div class="c-desc">Never call blocking functions, printf, malloc, or RTOS APIs that block. Never use long loops. Never forget to clear the IRQ flag.</div>
+      </div>
+    </div>
+
+    <div class="code"><span class="cm">/* STM32 UART ISR — Deferred Processing Pattern */</span>
+<span class="kw">volatile</span> <span class="ty">uint8_t</span> rx_buf[<span class="num">64</span>];
+<span class="kw">volatile</span> <span class="ty">uint8_t</span> rx_head = <span class="num">0</span>;
+<span class="kw">volatile</span> <span class="ty">bool</span>    rx_ready = <span class="num">false</span>;
+
+<span class="kw">void</span> <span class="fn">USART2_IRQHandler</span>(<span class="kw">void</span>) {
+    <span class="kw">if</span> (USART2-&gt;SR &amp; USART_SR_RXNE) {          <span class="cm">// Check RX flag</span>
+        rx_buf[rx_head++] = USART2-&gt;DR;         <span class="cm">// Read data (clears flag)</span>
+        <span class="kw">if</span> (rx_buf[rx_head - <span class="num">1</span>] == <span class="str">'\n'</span>) {
+            rx_ready = <span class="kw">true</span>;                   <span class="cm">// Signal main loop</span>
+            rx_head  = <span class="num">0</span>;
+        }
+    }
+}
+
+<span class="cm">/* Main loop checks flag — no blocking in ISR */</span>
+<span class="kw">while</span> (<span class="num">1</span>) {
+    <span class="kw">if</span> (rx_ready) {
+        rx_ready = <span class="kw">false</span>;
+        <span class="fn">process_command</span>(rx_buf);  <span class="cm">// Heavy work done here</span>
+    }
+}</div>
+
+    <table>
+      <tr><th>Pattern</th><th>Mechanism</th><th>Use Case</th></tr>
+      <tr><td>Flag + main loop</td><td>volatile bool set in ISR</td><td>Simple, single-threaded systems</td></tr>
+      <tr><td>Ring buffer</td><td>ISR writes, main reads</td><td>UART streams, data logging</td></tr>
+      <tr><td>RTOS Queue</td><td>xQueueSendFromISR</td><td>Multi-task systems (FreeRTOS)</td></tr>
+      <tr><td>Semaphore/Event</td><td>Give semaphore from ISR</td><td>Wake a specific task on event</td></tr>
+    </table>
+
+    <div class="tip">The ISR design rules are examined frequently. State: short, non-blocking, clear flag, use volatile for shared variables. Explain deferred processing pattern. For code questions: show volatile qualifier on shared variables and the flag-checking pattern in the main loop. Mention critical sections for read-modify-write operations on multi-byte shared variables.</div>
+  </div>
+</div>
+<!-- ═══════════════════════════════════════════════ UNIT 3 ═══ -->
+<div class="sec-ban">
+  <span class="sec-num u3">Unit 3</span>
+  <span class="sec-title">Communication Interfaces and Protocols</span>
+  <div class="sec-line"></div>
+</div>
+
+<!-- 3.1 -->
+<div class="topic u3" id="interfacing_buses">
+  <div class="t-hdr" onclick="openTopic(this)">
+    <span class="t-num">3.1</span>
+    <span class="t-title">Interfacing Buses</span>
+    <span class="t-bdg">Fundamentals</span>
+    <svg class="t-chev" width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M4 6l4 4 4-4"/></svg>
+  </div>
+  <div class="t-body">
+    <div class="def u3">An interfacing bus is a shared communication pathway comprising address, data, and control lines that connects multiple components in an embedded system, defined by electrical standards (voltage levels, drive strength) and protocol specifications (timing, arbitration, addressing).</div>
+
+    <p>Buses are categorized as <strong>parallel</strong> (multiple bits simultaneously over dedicated lines — fast but pin-hungry; e.g., ISA, PCI) or <strong>serial</strong> (one bit at a time over fewer lines — slower bit-rate per clock but dominant in modern embedded design due to low pin count). All modern embedded communication uses serial buses (UART, SPI, I2C, CAN, USB).</p>
+
+    <p>Within a system, buses are further classified by their physical extent and speed. <strong>On-chip buses</strong> (AHB, APB — part of ARM's AMBA standard) interconnect CPU cores, DMA controllers, memory, and peripherals at hundreds of MHz. <strong>Board-level buses</strong> (SPI, I2C, UART) connect ICs on the PCB at lower speeds. <strong>Field buses</strong> (CAN, RS-485, LIN) span meters to tens of meters across machines or vehicles.</p>
+
+    <h3>Bus Classification</h3>
+    <table>
+      <tr><th>Bus</th><th>Type</th><th>Max Speed</th><th>Max Nodes</th><th>Topology</th><th>Use Case</th></tr>
+      <tr><td>I2C</td><td>Serial, sync</td><td>3.4 Mbps</td><td>127</td><td>Multi-master/slave</td><td>Sensors, EEPROMs</td></tr>
+      <tr><td>SPI</td><td>Serial, sync</td><td>50+ Mbps</td><td>Unlimited (CS lines)</td><td>Master + slaves</td><td>Flash, LCD, ADC</td></tr>
+      <tr><td>UART</td><td>Serial, async</td><td>~115 Kbps typical</td><td>2 (point-to-point)</td><td>Point-to-point</td><td>Debug, GPS, BT</td></tr>
+      <tr><td>RS-485</td><td>Serial, async</td><td>10 Mbps</td><td>32–256</td><td>Multi-drop</td><td>Industrial Modbus</td></tr>
+      <tr><td>CAN</td><td>Serial, async</td><td>1 Mbps</td><td>113</td><td>Bus (CSMA/CD)</td><td>Automotive ECUs</td></tr>
+      <tr><td>USB</td><td>Serial, sync</td><td>480 Mbps (HS)</td><td>127</td><td>Star (host-centric)</td><td>Mass storage, HID</td></tr>
+    </table>
+
+    <div class="tip">Know the key parameters of each bus: speed, wire count, topology, and primary use case. A common exam question asks you to "select an appropriate interface for a given scenario" — justify based on speed, distance, number of nodes, and whether synchronization is provided. Distinguish synchronous (shared clock line) from asynchronous (agreed baud rate).</div>
+  </div>
+</div>
+
+<!-- 3.2 -->
+<div class="topic u3" id="rs232_uart">
+  <div class="t-hdr" onclick="openTopic(this)">
+    <span class="t-num">3.2</span>
+    <span class="t-title">Serial Interfaces — RS232/UART</span>
+    <span class="t-bdg">Serial</span>
+    <svg class="t-chev" width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M4 6l4 4 4-4"/></svg>
+  </div>
+  <div class="t-body">
+    <div class="def u3">UART (Universal Asynchronous Receiver/Transmitter) is a full-duplex serial communication protocol where data is transmitted asynchronously using a start bit, configurable data bits, optional parity, and stop bits at a mutually agreed baud rate — with RS-232 defining the electrical standard for its signals over DB-9 connectors.</div>
+
+    <p>UART is the simplest and most ubiquitous serial interface in embedded systems. It requires only two signal lines (TX and RX) for full-duplex communication. There is no shared clock; instead, both ends must be configured to the same baud rate. The receiver synchronizes to each byte using the falling edge of the start bit, then samples the data bits at the center of each bit period.</p>
+
+    <p>A UART <strong>frame</strong> consists of: one start bit (always logic 0), 5–9 data bits (LSB first), an optional parity bit (odd or even), and 1 or 2 stop bits (always logic 1). The line is idle at logic 1 (mark state). A <strong>break condition</strong> is when TX is held low for more than one frame duration — used as an out-of-band signal.</p>
+
+    <p><strong>RS-232</strong> defines the electrical characteristics: ±3V to ±15V signaling (negative voltage = logic 1/mark), DB-9 connector, and additional handshaking signals (RTS, CTS, DTR, DSR). Modern MCU UARTs use TTL levels (0V/3.3V) — an RS-232 level shifter IC (MAX232) is required to interface with RS-232 equipment.</p>
+
+    <h3>UART Frame Structure</h3>
+    <div class="formula">Idle | START | D0 | D1 | D2 | D3 | D4 | D5 | D6 | D7 | PAR | STOP | Idle
+  1       0     D   D   D   D   D   D   D   D   0/1   1
+
+Baud Rate:  bits per second (bps)
+Bit Period: T_bit = 1 / BaudRate
+Frame Size: 1 + data_bits + parity_bits + stop_bits bits
+
+Example: 115200 8N1 → T_bit = 8.68 μs, Frame = 10 bits
+         Data rate = 115200 / 10 = 11,520 bytes/sec</div>
+
+    <table>
+      <tr><th>Parameter</th><th>UART (TTL)</th><th>RS-232</th></tr>
+      <tr><td>Voltage Logic 0</td><td>0V</td><td>+3V to +15V</td></tr>
+      <tr><td>Voltage Logic 1</td><td>3.3V or 5V</td><td>−3V to −15V</td></tr>
+      <tr><td>Max distance</td><td>~1 m (PCB)</td><td>~15 m at 9600 bps</td></tr>
+      <tr><td>Max baud rate</td><td>Mbps (MCU-to-MCU)</td><td>~115200 bps typical</td></tr>
+      <tr><td>Nodes</td><td>2 (point-to-point)</td><td>2 (point-to-point)</td></tr>
+      <tr><td>Connector</td><td>Pin headers</td><td>DB-9 (9-pin D-sub)</td></tr>
+    </table>
+
+    <div class="tip">State the UART frame format explicitly: Start + Data + Parity + Stop. Calculate baud rate and byte throughput. Distinguish TTL UART from RS-232 electrical levels — this distinction is a classic 2-mark question. Know "8N1" notation: 8 data bits, No parity, 1 stop bit. Mention MAX232 as the level shifter between TTL UART and RS-232.</div>
+  </div>
+</div>
+
+<!-- 3.3 -->
+<div class="topic u3" id="uart_programming">
+  <div class="t-hdr" onclick="openTopic(this)">
+    <span class="t-num">3.3</span>
+    <span class="t-title">UART Programming</span>
+    <span class="t-bdg">Programming</span>
+    <svg class="t-chev" width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M4 6l4 4 4-4"/></svg>
+  </div>
+  <div class="t-body">
+    <div class="def u3">UART programming involves configuring the baud rate generator, frame format, and interrupt/DMA mode via control registers, then implementing transmit and receive routines — using polling, interrupt-driven, or DMA-based transfer mechanisms depending on performance and latency requirements.</div>
+
+    <p>UART initialization requires setting the baud rate divisor (BRR register), frame format (word length, parity, stop bits), and enabling TX/RX. The baud rate divisor is calculated from the peripheral clock (PCLK) and desired baud rate. Configuring the GPIO pins as alternate function (AF) and enabling the UART clock in the RCC are mandatory steps often missed by beginners.</p>
+
+    <p><strong>Polling mode</strong> checks the TXE (Transmit Empty) or RXNE (Receive Not Empty) flag in a busy-wait loop — simple but wasteful of CPU time. <strong>Interrupt mode</strong> configures the UART to assert an IRQ when TXE or RXNE is set, freeing the CPU for other work between characters. <strong>DMA mode</strong> transfers an entire buffer to/from the UART with zero CPU involvement — the DMA engine autonomously feeds the UART shift register from memory.</p>
+
+    <h3>STM32 UART Initialization (Bare-Metal C)</h3>
+    <div class="code"><span class="cm">/* STM32F4 UART2 @ 115200 8N1, PCLK=42MHz */</span>
+<span class="kw">void</span> <span class="fn">UART2_Init</span>(<span class="kw">void</span>) {
+    RCC-&gt;APB1ENR |= RCC_APB1ENR_USART2EN;  <span class="cm">// Enable UART2 clock</span>
+    RCC-&gt;AHB1ENR |= RCC_AHB1ENR_GPIOAEN;  <span class="cm">// Enable GPIOA clock</span>
+
+    <span class="cm">/* PA2=TX, PA3=RX, Alternate Function 7 */</span>
+    GPIOA-&gt;MODER  |= (<span class="num">2</span>&lt;&lt;<span class="num">4</span>) | (<span class="num">2</span>&lt;&lt;<span class="num">6</span>);   <span class="cm">// AF mode</span>
+    GPIOA-&gt;AFR[<span class="num">0</span>] |= (<span class="num">7</span>&lt;&lt;<span class="num">8</span>) | (<span class="num">7</span>&lt;&lt;<span class="num">12</span>); <span class="cm">// AF7=USART2</span>
+
+    <span class="cm">/* BRR = PCLK / BaudRate = 42000000 / 115200 = 364.58 */</span>
+    USART2-&gt;BRR = <span class="num">0x016D</span>;  <span class="cm">// Mantissa=364, Fraction=9 (0.58*16)</span>
+    USART2-&gt;CR1 = USART_CR1_TE | USART_CR1_RE | USART_CR1_UE;
+}
+
+<span class="kw">void</span> <span class="fn">UART2_SendChar</span>(<span class="ty">char</span> c) {
+    <span class="kw">while</span> (!(USART2-&gt;SR &amp; USART_SR_TXE)); <span class="cm">// Wait TX empty</span>
+    USART2-&gt;DR = c;
+}
+
+<span class="ty">char</span> <span class="fn">UART2_RecvChar</span>(<span class="kw">void</span>) {
+    <span class="kw">while</span> (!(USART2-&gt;SR &amp; USART_SR_RXNE)); <span class="cm">// Wait RX data</span>
+    <span class="kw">return</span> USART2-&gt;DR;
+}</div>
+
+    <div class="formula">BRR (Baud Rate Register) = PCLK / BaudRate
+Mantissa  = (uint16_t)(BRR)
+Fraction  = round((BRR - Mantissa) × 16)
+BRR_reg   = (Mantissa &lt;&lt; 4) | Fraction
+
+Example: PCLK=42 MHz, BaudRate=115200
+  BRR = 42000000/115200 = 364.58
+  Mantissa = 364 = 0x16C, Fraction = 0.58×16 ≈ 9 = 0x9
+  BRR_reg = 0x16C9</div>
+
+    <div class="tip">Be able to write or trace UART init code with the BRR calculation. Know the three transfer modes (polling, interrupt, DMA) and their trade-offs. For the BRR formula, show the full calculation with values — examiners give marks for showing working. Mention that GPIO must be set to Alternate Function mode before UART works.</div>
+  </div>
+</div>
+
+<!-- 3.4 -->
+<div class="topic u3" id="rs422_rs485">
+  <div class="t-hdr" onclick="openTopic(this)">
+    <span class="t-num">3.4</span>
+    <span class="t-title">RS422/RS485</span>
+    <span class="t-bdg">Industrial</span>
+    <svg class="t-chev" width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M4 6l4 4 4-4"/></svg>
+  </div>
+  <div class="t-body">
+    <div class="def u3">RS-422 and RS-485 are EIA electrical standards for serial communication using differential signaling — transmitting data as the voltage difference between two wires — providing high noise immunity, long-distance capability, and multi-drop networking not possible with single-ended RS-232.</div>
+
+    <p><strong>Differential signaling</strong> transmits the signal on a wire pair (A and B). The receiver responds to the <em>difference</em> V(A)−V(B), not the absolute voltage. Common-mode noise induced on both wires (e.g., from electromagnetic interference in industrial environments) cancels out at the receiver. This allows reliable communication at distances up to 1200 m and speeds up to 10 Mbps.</p>
+
+    <p><strong>RS-422</strong> is point-to-point (one driver, up to 10 receivers) and full-duplex (separate TX and RX pairs). It is used in industrial control and aviation where noise immunity matters more than multi-drop capability. <strong>RS-485</strong> extends RS-422 to a true multi-drop bus: up to 32 unit loads (256 with high-impedance receivers) share a single twisted pair. RS-485 is half-duplex by default — drivers must be tri-stated when not transmitting (using a direction enable pin DE on the transceiver IC, e.g., MAX485).</p>
+
+    <p>RS-485 underpins many industrial protocols: Modbus RTU (factory automation), DMX-512 (stage lighting control), BACnet (building automation). The physical layer is RS-485; the protocol (framing, addressing, error checking) is defined by the higher layer.</p>
+
+    <table>
+      <tr><th>Feature</th><th>RS-232</th><th>RS-422</th><th>RS-485</th></tr>
+      <tr><td>Signaling</td><td>Single-ended</td><td>Differential</td><td>Differential</td></tr>
+      <tr><td>Max distance</td><td>15 m</td><td>1200 m</td><td>1200 m</td></tr>
+      <tr><td>Max speed</td><td>115200 bps</td><td>10 Mbps</td><td>10 Mbps</td></tr>
+      <tr><td>Nodes</td><td>1 driver, 1 receiver</td><td>1 driver, 10 receivers</td><td>32 drivers, 32 receivers</td></tr>
+      <tr><td>Duplex</td><td>Full (separate TX/RX)</td><td>Full (2 pairs)</td><td>Half (1 pair typical)</td></tr>
+      <tr><td>Noise immunity</td><td>Low</td><td>High (CMRR)</td><td>High (CMRR)</td></tr>
+    </table>
+
+    <div class="formula">Differential Voltage: V_diff = V(A) - V(B)
+Logic 1 (Mark):  V(A) - V(B) > +200 mV
+Logic 0 (Space): V(A) - V(B) < -200 mV
+Undefined zone:  -200 mV to +200 mV
+
+Line termination: R_term = Z_0 of cable (typically 120 Ω)
+Placed at both ends of the RS-485 bus to prevent reflections.</div>
+
+    <div class="tip">The key contrast is RS-232 (single-ended, 15 m, point-to-point) vs RS-485 (differential, 1200 m, multi-drop). Always state "differential signaling" and "common-mode noise rejection" as the reason for superior performance. Mention the direction-enable pin for RS-485 half-duplex control. Termination resistor (120 Ω) at bus ends is a frequently asked detail.</div>
+  </div>
+</div>
+
+<!-- 3.5 -->
+<div class="topic u3" id="i2c_interface">
+  <div class="t-hdr" onclick="openTopic(this)">
+    <span class="t-num">3.5</span>
+    <span class="t-title">I2C Interface</span>
+    <span class="t-bdg">Serial Bus</span>
+    <svg class="t-chev" width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M4 6l4 4 4-4"/></svg>
+  </div>
+  <div class="t-body">
+    <div class="def u3">I2C (Inter-Integrated Circuit) is a synchronous, multi-master, multi-slave, half-duplex serial bus using only two wires — SCL (clock) and SDA (data) — with open-drain signaling and 7-bit device addressing, enabling up to 127 devices on a single bus without chip-select lines.</div>
+
+    <p>I2C uses open-drain signaling: devices pull SDA and SCL low (active), but cannot drive them high; instead, pull-up resistors (typically 4.7 kΩ) passively pull the lines high. This means any device can hold a line low ("wire-AND"), enabling bus contention detection and clock stretching (a slave holds SCL low to pause the master while it prepares data).</p>
+
+    <p>A transaction begins with a <strong>START condition</strong> (SDA falls while SCL is high — unique, cannot occur during data). The master sends a 7-bit address plus R/W bit. The addressed slave acknowledges with ACK (pulls SDA low during the 9th clock pulse). Data bytes follow, each acknowledged. The transaction ends with a <strong>STOP condition</strong> (SDA rises while SCL is high). A <strong>Repeated START</strong> changes direction or addresses a new slave without releasing the bus.</p>
+
+    <p>I2C speeds: Standard mode 100 kbps, Fast mode 400 kbps, Fast-mode Plus 1 Mbps, High-speed mode 3.4 Mbps. The bus supports multi-master with arbitration — if two masters transmit simultaneously, the one driving SDA high while the other drives it low loses arbitration (its SDA reads different from what it wrote) and backs off.</p>
+
+    <h3>I2C Transaction Flow</h3>
+    <div class="flow">
+      <div class="fs">START</div><div class="fa">→</div>
+      <div class="fs">Addr[7:1] + R/W̄</div><div class="fa">→</div>
+      <div class="fs">ACK</div><div class="fa">→</div>
+      <div class="fs">Data Byte</div><div class="fa">→</div>
+      <div class="fs">ACK/NACK</div><div class="fa">→</div>
+      <div class="fs">…more bytes…</div><div class="fa">→</div>
+      <div class="fs">STOP</div>
+    </div>
+
+    <table>
+      <tr><th>Feature</th><th>I2C</th><th>SPI</th></tr>
+      <tr><td>Wires</td><td>2 (SCL, SDA)</td><td>4 (SCLK, MOSI, MISO, CS)</td></tr>
+      <tr><td>Addressing</td><td>7-bit in-band</td><td>CS line per slave</td></tr>
+      <tr><td>Speed</td><td>Up to 3.4 Mbps</td><td>Up to 50+ Mbps</td></tr>
+      <tr><td>Duplex</td><td>Half-duplex</td><td>Full-duplex</td></tr>
+      <tr><td>Multi-master</td><td>Yes (arbitration)</td><td>No</td></tr>
+      <tr><td>ACK mechanism</td><td>Yes (per byte)</td><td>No</td></tr>
+    </table>
+
+    <div class="tip">Draw or describe the START/STOP conditions precisely — SDA falls during high SCL (START), SDA rises during high SCL (STOP). Know the 9th clock bit as the ACK bit. Contrast I2C vs SPI: I2C uses 2 wires + addressing, SPI uses 4 wires + CS but is faster and full-duplex. Mention clock stretching and multi-master arbitration for higher marks.</div>
+  </div>
+</div>
+
+<!-- 3.6 -->
+<div class="topic u3" id="spi_interface">
+  <div class="t-hdr" onclick="openTopic(this)">
+    <span class="t-num">3.6</span>
+    <span class="t-title">SPI Interface</span>
+    <span class="t-bdg">Serial Bus</span>
+    <svg class="t-chev" width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M4 6l4 4 4-4"/></svg>
+  </div>
+  <div class="t-body">
+    <div class="def u3">SPI (Serial Peripheral Interface) is a synchronous, full-duplex, master-slave serial protocol using four signals — SCLK (clock), MOSI (Master Out Slave In), MISO (Master In Slave Out), and SS/CS (Slave Select) — enabling high-speed communication with peripherals such as Flash memory, ADCs, DACs, and displays.</div>
+
+    <p>SPI is a shift-register protocol: the master and slave each have an internal shift register; on each SCLK edge, one bit is shifted out of the master's register onto MOSI while one bit is shifted in from MISO. After 8 clocks, a complete byte has been exchanged simultaneously in both directions — making SPI inherently full-duplex. There is no address byte; instead, the master asserts the target device's CS (active-low) before the transaction.</p>
+
+    <p>SPI has four <strong>clock modes</strong> defined by CPOL (Clock Polarity) and CPHA (Clock Phase): CPOL=0 means clock idle low, CPOL=1 means idle high. CPHA=0 means data sampled on the leading edge, CPHA=1 on the trailing edge. Mode 0 (CPOL=0, CPHA=0) is the most common. The slave's datasheet specifies the required mode — master must match.</p>
+
+    <p>SPI supports daisy-chaining: MISO of one device feeds MOSI of the next, with a single CS enabling all in sequence for shift-register-based devices. More commonly, each slave has an independent CS line. SPI is used for NOR Flash (W25Q128), TFT LCDs (ILI9341), thermocouple ICs (MAX31855), and SD cards (SPI mode).</p>
+
+    <h3>SPI Clock Modes</h3>
+    <table>
+      <tr><th>Mode</th><th>CPOL</th><th>CPHA</th><th>Clock Idle</th><th>Sample Edge</th><th>Typical Devices</th></tr>
+      <tr><td>Mode 0</td><td>0</td><td>0</td><td>Low</td><td>Rising</td><td>Most SPI Flash, ADCs</td></tr>
+      <tr><td>Mode 1</td><td>0</td><td>1</td><td>Low</td><td>Falling</td><td>Some ADCs, sensors</td></tr>
+      <tr><td>Mode 2</td><td>1</td><td>0</td><td>High</td><td>Falling</td><td>Some sensors</td></tr>
+      <tr><td>Mode 3</td><td>1</td><td>1</td><td>High</td><td>Rising</td><td>Some SPI sensors</td></tr>
+    </table>
+
+    <h3>SPI Transaction</h3>
+    <div class="flow">
+      <div class="fs">CS low</div><div class="fa">→</div>
+      <div class="fs">Drive MOSI bit 7</div><div class="fa">→</div>
+      <div class="fs">SCLK edge → shift</div><div class="fa">→</div>
+      <div class="fs">8 clocks (1 byte)</div><div class="fa">→</div>
+      <div class="fs">Byte exchanged</div><div class="fa">→</div>
+      <div class="fs">CS high</div>
+    </div>
+
+    <div class="tip">Know all four SPI signals (SCLK, MOSI, MISO, CS) and their directions. Explain CPOL/CPHA with Mode 0 as the baseline. State that SPI is full-duplex (simultaneous TX+RX via shift registers). Contrast with I2C: SPI is faster, full-duplex, but requires one CS line per slave vs I2C's 2-wire addressing. Mention that CS is active-low.</div>
+  </div>
+</div>
+
+<!-- 3.7 -->
+<div class="topic u3" id="i2c_spi_programming">
+  <div class="t-hdr" onclick="openTopic(this)">
+    <span class="t-num">3.7</span>
+    <span class="t-title">I2C/SPI Programming</span>
+    <span class="t-bdg">Programming</span>
+    <svg class="t-chev" width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M4 6l4 4 4-4"/></svg>
+  </div>
+  <div class="t-body">
+    <div class="def u3">I2C and SPI programming involves configuring peripheral control registers for clock speed, data format, and mode; implementing transaction sequences (start/stop conditions for I2C, CS management for SPI); and handling transfer completion via polling, interrupts, or DMA.</div>
+
+    <p>For I2C, the key steps are: enable peripheral clock, configure GPIO pins as open-drain AF, set clock speed (CCR register = f_PCLK / (2 × f_I2C)), set rise time (TRISE register), enable the peripheral. A write transaction requires: generate START, send address+W, send data bytes, generate STOP. Status register flags (SB, ADDR, TXE, BTF) must be polled or interrupt-enabled at each step.</p>
+
+    <p>For SPI, the master configures: baud rate prescaler (CR1 BR bits), clock mode (CPOL/CPHA), data frame format (8 or 16-bit), MSB/LSB first, and NSS management (software or hardware). A transaction simply consists of asserting CS, writing to the SPI data register (DR), waiting for RXNE, and reading DR for the received byte.</p>
+
+    <div class="code"><span class="cm">/* STM32 SPI1 Init and byte transfer */</span>
+<span class="kw">void</span> <span class="fn">SPI1_Init</span>(<span class="kw">void</span>) {
+    RCC-&gt;APB2ENR |= RCC_APB2ENR_SPI1EN;
+    <span class="cm">/* Mode 0, 8-bit, MSB first, f_PCLK/8, Master, SW NSS */</span>
+    SPI1-&gt;CR1 = SPI_CR1_MSTR | SPI_CR1_BR_1 |
+                SPI_CR1_SSM  | SPI_CR1_SSI  | SPI_CR1_SPE;
+}
+
+<span class="ty">uint8_t</span> <span class="fn">SPI1_Transfer</span>(<span class="ty">uint8_t</span> data) {
+    <span class="kw">while</span> (!(SPI1-&gt;SR &amp; SPI_SR_TXE));   <span class="cm">// Wait TX buffer empty</span>
+    SPI1-&gt;DR = data;                      <span class="cm">// Send byte</span>
+    <span class="kw">while</span> (!(SPI1-&gt;SR &amp; SPI_SR_RXNE));  <span class="cm">// Wait RX data ready</span>
+    <span class="kw">return</span> SPI1-&gt;DR;                     <span class="cm">// Return received byte</span>
+}
+
+<span class="cm">/* Read byte from SPI Flash (W25Q128) at address */</span>
+<span class="ty">uint8_t</span> <span class="fn">Flash_ReadByte</span>(<span class="ty">uint32_t</span> addr) {
+    CS_LOW();
+    <span class="fn">SPI1_Transfer</span>(<span class="num">0x03</span>);               <span class="cm">// Read command</span>
+    <span class="fn">SPI1_Transfer</span>((addr &gt;&gt; <span class="num">16</span>) &amp; <span class="num">0xFF</span>); <span class="cm">// Address byte 2</span>
+    <span class="fn">SPI1_Transfer</span>((addr &gt;&gt; <span class="num">8</span>)  &amp; <span class="num">0xFF</span>); <span class="cm">// Address byte 1</span>
+    <span class="fn">SPI1_Transfer</span>(addr &amp; <span class="num">0xFF</span>);          <span class="cm">// Address byte 0</span>
+    <span class="ty">uint8_t</span> data = <span class="fn">SPI1_Transfer</span>(<span class="num">0xFF</span>); <span class="cm">// Dummy, read byte</span>
+    CS_HIGH();
+    <span class="kw">return</span> data;
+}</div>
+
+    <div class="code"><span class="cm">/* I2C1 write to MPU-6050 IMU register */</span>
+<span class="kw">void</span> <span class="fn">I2C_Write</span>(<span class="ty">uint8_t</span> dev_addr, <span class="ty">uint8_t</span> reg, <span class="ty">uint8_t</span> val) {
+    I2C1-&gt;CR1 |= I2C_CR1_START;                      <span class="cm">// START</span>
+    <span class="kw">while</span> (!(I2C1-&gt;SR1 &amp; I2C_SR1_SB));              <span class="cm">// Wait SB</span>
+    I2C1-&gt;DR = (dev_addr &lt;&lt; <span class="num">1</span>) | <span class="num">0</span>;               <span class="cm">// Addr + W</span>
+    <span class="kw">while</span> (!(I2C1-&gt;SR1 &amp; I2C_SR1_ADDR)); (void)I2C1-&gt;SR2;
+    I2C1-&gt;DR = reg;                                   <span class="cm">// Register</span>
+    <span class="kw">while</span> (!(I2C1-&gt;SR1 &amp; I2C_SR1_TXE));
+    I2C1-&gt;DR = val;                                   <span class="cm">// Value</span>
+    <span class="kw">while</span> (!(I2C1-&gt;SR1 &amp; I2C_SR1_BTF));
+    I2C1-&gt;CR1 |= I2C_CR1_STOP;                       <span class="cm">// STOP</span>
+}</div>
+
+    <div class="tip">For programming questions, show both the init and the actual transfer function. Note that for I2C, reading SR2 after ADDR clears the ADDR flag (hardware behavior). For SPI, the TXE flag checks the buffer, not the shift register — for true end-of-transfer, also check BSY=0. DMA-based transfers can be mentioned for bonus marks.</div>
+  </div>
+</div>
+
+<!-- 3.8 -->
+<div class="topic u3" id="usb">
+  <div class="t-hdr" onclick="openTopic(this)">
+    <span class="t-num">3.8</span>
+    <span class="t-title">USB</span>
+    <span class="t-bdg">Protocol</span>
+    <svg class="t-chev" width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M4 6l4 4 4-4"/></svg>
+  </div>
+  <div class="t-body">
+    <div class="def u3">USB (Universal Serial Bus) is a differential, host-controlled serial bus standard supporting multiple device classes (HID, CDC, mass storage, audio) and transfer types (control, bulk, interrupt, isochronous) across speeds from 1.5 Mbps (Low Speed) to 480 Mbps (High Speed USB 2.0) over a tiered star topology.</div>
+
+    <p>USB uses a strict <strong>host-centric</strong> model: all transactions are initiated by the host. Devices are passive responders. The host periodically polls devices (for interrupt endpoints) or initiates bulk transfers. This eliminates bus arbitration complexity but means two USB devices cannot communicate directly without an On-The-Go (OTG) adapter.</p>
+
+    <p>USB data is transmitted using <strong>NRZI encoding</strong> (Non-Return to Zero Inverted: a '0' bit causes a signal transition, a '1' bit means no transition) with bit stuffing (a '0' is forced after 6 consecutive '1's to maintain transitions for synchronization). Differential signaling on D+ and D− provides noise immunity. A 1.5 kΩ pull-up on D+ (Full Speed) or D− (Low Speed) signals device presence to the host.</p>
+
+    <p>The <strong>descriptor hierarchy</strong> defines device identity: Device Descriptor → Configuration Descriptor → Interface Descriptor → Endpoint Descriptors. USB CDC-ACM (Communications Device Class, Abstract Control Model) implements a virtual COM port — the most common class for embedded devices as it appears as a standard serial port to the host OS without custom drivers.</p>
+
+    <h3>USB Speed Standards</h3>
+    <table>
+      <tr><th>Standard</th><th>Speed</th><th>Max Cable</th><th>Encoding</th><th>Use Case</th></tr>
+      <tr><td>Low Speed (USB 1.0)</td><td>1.5 Mbps</td><td>3 m</td><td>NRZI</td><td>Mouse, keyboard</td></tr>
+      <tr><td>Full Speed (USB 1.1)</td><td>12 Mbps</td><td>5 m</td><td>NRZI</td><td>Audio, HID, CDC</td></tr>
+      <tr><td>High Speed (USB 2.0)</td><td>480 Mbps</td><td>5 m</td><td>NRZI</td><td>Mass storage, cameras</td></tr>
+      <tr><td>SuperSpeed (USB 3.0)</td><td>5 Gbps</td><td>3 m</td><td>8b/10b</td><td>External SSD, NVMe</td></tr>
+    </table>
+
+    <h3>USB Transfer Types</h3>
+    <div class="g2">
+      <div class="card"><div class="c-lbl">Control</div><div class="c-val">Setup / Data / Status</div><div class="c-desc">Used for device enumeration and configuration. Always reliable, guaranteed delivery.</div></div>
+      <div class="card"><div class="c-lbl">Bulk</div><div class="c-val">Large Data Blocks</div><div class="c-desc">Best-effort, no timing guarantee. Used for mass storage (USB drives). Retried on error.</div></div>
+      <div class="card"><div class="c-lbl">Interrupt</div><div class="c-val">Periodic Small Data</div><div class="c-desc">Polled at a guaranteed interval. Used for HID (keyboard, mouse). Bounded latency.</div></div>
+      <div class="card"><div class="c-lbl">Isochronous</div><div class="c-val">Streaming, Time-Critical</div><div class="c-desc">Guaranteed bandwidth, no retries. Used for USB audio, webcams. Tolerates occasional loss.</div></div>
+    </table>
+
+    <div class="tip">Know the four transfer types and their uses — this is a classic comparison table question. State USB is host-centric (host initiates all transactions). Describe device enumeration at a high level (device connects, host requests descriptors, assigns address, loads driver). Mention CDC-ACM as the common virtual COM port class for embedded USB serial. NRZI encoding and bit stuffing are high-value keywords.</div>
+  </div>
+</div>
+<!-- ═══════════════════════════════════════════════ UNIT 4 ═══ -->
+<div class="sec-ban">
+  <span class="sec-num u4">Unit 4</span>
+  <span class="sec-title">Real Time Operating Systems</span>
+  <div class="sec-line"></div>
+</div>
+
+<!-- 4.1 -->
+<div class="topic u4" id="realtime_concepts">
+  <div class="t-hdr" onclick="openTopic(this)">
+    <span class="t-num">4.1</span>
+    <span class="t-title">Real-Time Concepts</span>
+    <span class="t-bdg">Core</span>
+    <svg class="t-chev" width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M4 6l4 4 4-4"/></svg>
+  </div>
+  <div class="t-body">
+    <div class="def u4">A real-time system is one in which the correctness of computation depends not only on the logical result but also on the time at which the result is produced — missing a deadline constitutes a system failure in hard real-time systems or a degraded service in soft real-time systems.</div>
+
+    <p>Real-time systems must respond to events within bounded, predictable time frames. The critical distinction is between <strong>hard real-time</strong> and <strong>soft real-time</strong>. In a hard real-time system (aircraft flight control, airbag deployment, pacemaker), a missed deadline is catastrophic — it constitutes a system failure regardless of the correctness of the computed result. In a soft real-time system (video streaming, UI responsiveness), occasional deadline misses degrade quality of service but do not cause system failure.</p>
+
+    <p>Key temporal concepts include: <strong>Task period (T)</strong> — the time between successive activations of a periodic task. <strong>Execution time (C)</strong> — the CPU time consumed in one activation (worst-case execution time, WCET, is the relevant bound). <strong>Deadline (D)</strong> — the absolute time by which a task must complete (for a periodic task, the deadline equals the period: D = T in the implicit deadline model). <strong>Release time (r)</strong> — when the task becomes ready to execute.</p>
+
+    <p>The <strong>CPU utilization bound</strong> is the key schedulability metric. For a task set to be schedulable by Rate Monotonic scheduling, the total CPU utilization must not exceed the bound U ≤ n(2^(1/n) − 1), which converges to ln(2) ≈ 0.693 for large n. Deadline Monotonic and EDF can achieve 100% utilization under specific conditions.</p>
+
+    <h3>Real-Time Taxonomy</h3>
+    <div class="g3">
+      <div class="card"><div class="c-lbl">Hard Real-Time</div><div class="c-val">Deadline Miss = Failure</div><div class="c-desc">Pacemaker, ABS, flight control, airbag. WCET must be proven. Safety-critical (IEC 61508, DO-178C).</div></div>
+      <div class="card"><div class="c-lbl">Soft Real-Time</div><div class="c-val">Deadline Miss = Degraded</div><div class="c-desc">Video decode, audio streaming, UI. Statistical QoS guarantees. Best-effort with bounded average latency.</div></div>
+      <div class="card"><div class="c-lbl">Firm Real-Time</div><div class="c-val">Late = Useless</div><div class="c-desc">Financial trading, digital control. Late results are discarded but system continues. Occasional misses tolerated.</div></div>
+    </div>
+
+    <div class="formula">Utilization of task τ_i:  U_i = C_i / T_i
+Total Utilization:        U = Σ(C_i / T_i) for all i
+
+Liu & Layland RM bound:   U ≤ n(2^(1/n) - 1)
+  n=1: U ≤ 1.00
+  n=2: U ≤ 0.828
+  n=3: U ≤ 0.780
+  n→∞: U ≤ ln(2) ≈ 0.693
+
+Sufficient but not necessary — tasks can still be schedulable above bound.</div>
+
+    <div class="tip">Define hard vs soft real-time with examples. State that correctness includes timing. Know the utilization formula U_i = C_i/T_i and the RM bound (ln 2 ≈ 0.693). Examiners often give 3 tasks with their C and T and ask: calculate utilization, check RM bound, determine schedulability. Practice these calculations.</div>
+  </div>
+</div>
+
+<!-- 4.2 -->
+<div class="topic u4" id="task_management">
+  <div class="t-hdr" onclick="openTopic(this)">
+    <span class="t-num">4.2</span>
+    <span class="t-title">Task Management</span>
+    <span class="t-bdg">RTOS</span>
+    <svg class="t-chev" width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M4 6l4 4 4-4"/></svg>
+  </div>
+  <div class="t-body">
+    <div class="def u4">Task management is the RTOS mechanism that creates, manages, and terminates tasks (the schedulable units of execution), maintains their state (ready, running, blocked, suspended), controls their priority, and allocates per-task resources (stack, TCB) throughout the task lifecycle.</div>
+
+    <p>In an RTOS, a <strong>task</strong> (or thread) is an independent unit of execution with its own stack, priority, and state. The RTOS maintains a <strong>Task Control Block (TCB)</strong> for each task, recording: task ID, current state, priority, stack pointer, stack base/size, and optionally timing statistics. The scheduler selects which ready task to run based on priority and scheduling policy.</p>
+
+    <p>A task transitions through defined states. In the <strong>Ready</strong> state it is eligible to run but another task holds the CPU. In <strong>Running</strong> state it currently executes (only one task runs per CPU core). A task becomes <strong>Blocked</strong> (also called Waiting or Pending) when it calls a blocking API (waiting for a semaphore, delay, or I/O). A <strong>Suspended</strong> state exists in some RTOSes where a task is explicitly paused and will not be scheduled until resumed.</p>
+
+    <p>FreeRTOS task API: <span class="mono">xTaskCreate()</span> allocates a TCB and stack from the heap, <span class="mono">vTaskDelete()</span> removes the task, <span class="mono">vTaskDelay()</span> blocks for a period, <span class="mono">vTaskSuspend()</span>/<span class="mono">vTaskResume()</span> for explicit suspension. Task priority ranges 0 (lowest) to <span class="mono">configMAX_PRIORITIES−1</span>.</p>
+
+    <h3>Task State Machine</h3>
+    <div class="flow">
+      <div class="fs">Created</div><div class="fa">→</div>
+      <div class="fs">Ready</div><div class="fa">→</div>
+      <div class="fs">Running</div><div class="fa">→</div>
+      <div class="fs">Blocked</div><div class="fa">→</div>
+      <div class="fs">Ready</div><div class="fa">→</div>
+      <div class="fs">Running…</div>
+    </div>
+
+    <div class="code"><span class="cm">/* FreeRTOS: Create two tasks */</span>
+<span class="kw">void</span> <span class="fn">Task_LED</span>(<span class="kw">void</span> *params) {
+    <span class="kw">for</span> (;;) {
+        <span class="fn">GPIO_Toggle</span>(LED_PIN);
+        <span class="fn">vTaskDelay</span>(<span class="fn">pdMS_TO_TICKS</span>(<span class="num">500</span>)); <span class="cm">// Block 500 ms</span>
+    }
+}
+<span class="kw">void</span> <span class="fn">Task_UART</span>(<span class="kw">void</span> *params) {
+    <span class="kw">for</span> (;;) {
+        <span class="fn">UART_SendStr</span>(<span class="str">"tick\r\n"</span>);
+        <span class="fn">vTaskDelay</span>(<span class="fn">pdMS_TO_TICKS</span>(<span class="num">1000</span>));
+    }
+}
+<span class="kw">int</span> <span class="fn">main</span>(<span class="kw">void</span>) {
+    <span class="fn">xTaskCreate</span>(Task_LED,  <span class="str">"LED"</span>,  <span class="num">128</span>, <span class="kw">NULL</span>, <span class="num">2</span>, <span class="kw">NULL</span>);
+    <span class="fn">xTaskCreate</span>(Task_UART, <span class="str">"UART"</span>, <span class="num">256</span>, <span class="kw">NULL</span>, <span class="num">1</span>, <span class="kw">NULL</span>);
+    <span class="fn">vTaskStartScheduler</span>();  <span class="cm">// Starts RTOS — never returns</span>
+}</div>
+
+    <div class="tip">Draw the task state diagram (Created → Ready → Running → Blocked → Ready). Describe the TCB contents (SP, priority, state, stack base). Know FreeRTOS task creation API parameters: function pointer, name, stack size (words), param, priority, handle. Priority inversion in the context of task management sets up Unit 4.8–4.9 topics.</div>
+  </div>
+</div>
+
+<!-- 4.3 -->
+<div class="topic u4" id="task_scheduling">
+  <div class="t-hdr" onclick="openTopic(this)">
+    <span class="t-num">4.3</span>
+    <span class="t-title">Task Scheduling</span>
+    <span class="t-bdg">RTOS</span>
+    <svg class="t-chev" width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M4 6l4 4 4-4"/></svg>
+  </div>
+  <div class="t-body">
+    <div class="def u4">Task scheduling is the RTOS kernel function that selects which ready task to execute next on the CPU, triggered by a timer interrupt (preemptive scheduling) or by a task explicitly yielding (cooperative scheduling), according to a defined scheduling policy.</div>
+
+    <p>The <strong>scheduler</strong> runs at every system tick interrupt and at every kernel API call that may change a task's state. It selects the highest-priority ready task (in priority-based preemptive scheduling). If multiple tasks share the same highest priority, they are time-sliced using round-robin. The transition from one task to another is a <strong>context switch</strong>: the outgoing task's CPU register state (PC, SP, R0–R12) is saved to its TCB/stack, and the incoming task's state is restored.</p>
+
+    <p><strong>Preemptive scheduling</strong> allows a newly-readied high-priority task to immediately preempt the currently running lower-priority task at the next tick (or immediately on some systems). This minimizes response latency for high-priority events. <strong>Cooperative scheduling</strong> requires the running task to explicitly yield (<span class="mono">taskYIELD()</span>), making scheduling deterministic but risky — a buggy task that never yields starves all others.</p>
+
+    <div class="formula">Context Switch Time (approximate):
+  = Time to push CPU registers to current task stack
+  + Update current TCB (save SP)
+  + Select next task (O(1) in FreeRTOS ready list)
+  + Restore next task TCB (load SP)
+  + Pop CPU registers from next task stack
+
+ARM Cortex-M: hardware saves 8 registers on interrupt entry;
+  RTOS saves remaining registers in software.
+  Typical context switch: ~100–200 ns at 72 MHz.</div>
+
+    <table>
+      <tr><th>Property</th><th>Preemptive</th><th>Cooperative</th></tr>
+      <tr><td>Switch trigger</td><td>Tick ISR or priority change</td><td>Explicit taskYIELD()</td></tr>
+      <tr><td>Responsiveness</td><td>High (bounded latency)</td><td>Depends on tasks yielding</td></tr>
+      <tr><td>Risk</td><td>Shared resource access issues</td><td>One task can hog CPU</td></tr>
+      <tr><td>Use case</td><td>Hard real-time, FreeRTOS</td><td>Simple, non-critical systems</td></tr>
+    </table>
+
+    <div class="tip">Define scheduling and context switch precisely. Distinguish preemptive vs cooperative with trade-offs. Describe the context switch sequence: save registers → update TCB → select next → restore registers. Mention FreeRTOS uses O(1) scheduler (port-configurable). Time-slicing round-robin for equal-priority tasks is often asked.</div>
+  </div>
+</div>
+
+<!-- 4.4 -->
+<div class="topic u4" id="scheduling_algorithms">
+  <div class="t-hdr" onclick="openTopic(this)">
+    <span class="t-num">4.4</span>
+    <span class="t-title">Classification of Scheduling Algorithms</span>
+    <span class="t-bdg">Algorithms</span>
+    <svg class="t-chev" width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M4 6l4 4 4-4"/></svg>
+  </div>
+  <div class="t-body">
+    <div class="def u4">Scheduling algorithms for real-time systems are classified by whether priority is static or dynamic, whether preemption is supported, and whether scheduling decisions are made offline (table-driven) or online (at run time) — with Rate Monotonic (RM) and Earliest Deadline First (EDF) being the foundational theoretical algorithms.</div>
+
+    <p>The primary classification is <strong>static priority</strong> (priority assigned at design time, never changes) vs <strong>dynamic priority</strong> (priority changes at run time based on task state). RM and DM are static-priority algorithms. EDF is dynamic-priority (a task's priority equals its urgency — how close it is to its deadline).</p>
+
+    <p>A further classification is <strong>preemptive</strong> (running task can be interrupted by a higher-priority ready task) vs <strong>non-preemptive</strong> (task runs to completion or voluntary yield). Non-preemptive is simpler to analyze but poorly suited for mixed-urgency task sets.</p>
+
+    <p><strong>Rate Monotonic (RM)</strong>: Assign priorities by period — shorter period = higher priority. Optimal among static-priority preemptive algorithms (Liu & Layland, 1973). Sufficient utilization bound: U ≤ n(2^(1/n)−1). <strong>Deadline Monotonic (DM)</strong>: Generalization of RM where deadlines may be shorter than periods — priority assigned by deadline (shorter deadline = higher priority). RM and DM are equivalent when D = T.</p>
+
+    <p><strong>Earliest Deadline First (EDF)</strong>: Dynamic algorithm — at each scheduling point, run the task with the nearest absolute deadline. Theoretically optimal: can schedule any feasible task set (utilization up to 100% on uniprocessor). However, EDF is complex to implement and during overload, it may miss multiple deadlines (unpredictable failure), while RM predictably protects high-priority tasks.</p>
+
+    <table>
+      <tr><th>Algorithm</th><th>Priority Type</th><th>Preemptive</th><th>Max Utilization</th><th>Optimality</th></tr>
+      <tr><td>Rate Monotonic (RM)</td><td>Static (period)</td><td>Yes</td><td>69.3% (n→∞)</td><td>Optimal static</td></tr>
+      <tr><td>Deadline Monotonic (DM)</td><td>Static (deadline)</td><td>Yes</td><td>≤RM when D=T</td><td>Optimal static D≤T</td></tr>
+      <tr><td>Earliest Deadline First (EDF)</td><td>Dynamic</td><td>Yes</td><td>100%</td><td>Optimal dynamic</td></tr>
+      <tr><td>Least Laxity First (LLF)</td><td>Dynamic (slack)</td><td>Yes</td><td>100%</td><td>Optimal, high overhead</td></tr>
+      <tr><td>Round Robin (RR)</td><td>None (time quantum)</td><td>Yes</td><td>Best-effort</td><td>Fairness, no deadline</td></tr>
+      <tr><td>FIFO</td><td>Arrival order</td><td>No</td><td>Best-effort</td><td>Simple, no priority</td></tr>
+    </table>
+
+    <div class="tip">Know RM, DM, and EDF with their utilization bounds and optimality claims. The utilization calculation question is extremely common: given tasks with C and T, compute U = ΣC_i/T_i, compare to RM bound n(2^(1/n)−1). RM is optimal among static-priority algorithms but EDF achieves 100% utilization. State that RM fails gracefully during overload (low-priority tasks miss) while EDF can fail unpredictably.</div>
+  </div>
+</div>
+
+<!-- 4.5 -->
+<div class="topic u4" id="clock_driven">
+  <div class="t-hdr" onclick="openTopic(this)">
+    <span class="t-num">4.5</span>
+    <span class="t-title">Clock Driven Scheduling</span>
+    <span class="t-bdg">Scheduling</span>
+    <svg class="t-chev" width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M4 6l4 4 4-4"/></svg>
+  </div>
+  <div class="t-body">
+    <div class="def u4">Clock-driven (time-triggered) scheduling is a static, offline approach where all scheduling decisions are made at design time — producing a cyclic executive schedule table that specifies exactly which task executes at each time slot — eliminating runtime scheduling overhead and enabling deterministic, provably correct timing behavior.</div>
+
+    <p>In a <strong>cyclic executive</strong>, the scheduler is a simple table lookup in a timer ISR. At each major cycle (the LCM of all task periods), the executive executes the pre-computed task sequence. The major cycle is divided into minor cycles (frames), each of a fixed length F. Within each frame, one or more task procedures are called sequentially.</p>
+
+    <p>The frame size F must satisfy: F ≥ max(C_i) for all i (frame must be long enough to fit the largest task), F ≤ min(T_i) for all i (frame must be short enough that each task appears at the right rate), and (2F − gcd(F, T_i)) ≤ D_i (to ensure deadlines are met). Selecting F involves satisfying all three constraints simultaneously.</p>
+
+    <p>The major advantage is absolute determinism: the schedule is fixed, there are no priority inversions, no mutual exclusion issues, and timing can be verified by inspection. The disadvantage is inflexibility: adding a new task requires recomputing and retesting the entire schedule, and sporadic tasks (aperiodic, event-driven) are difficult to accommodate without reserved slack time.</p>
+
+    <h3>Cyclic Executive Example</h3>
+    <div class="formula">Tasks: τ1(C=1, T=4), τ2(C=2, T=5), τ3(C=1, T=20)
+Major cycle H = LCM(4, 5, 20) = 20
+Frame size F = 4 (satisfies constraints)
+
+Frame 0 [0..4]:   τ1, τ2
+Frame 1 [4..8]:   τ1
+Frame 2 [8..12]:  τ1, τ2, τ3
+Frame 3 [12..16]: τ1
+Frame 4 [16..20]: τ1, τ2
+
+Schedule repeats every 20 time units.</div>
+
+    <div class="tip">Define cyclic executive and major/minor cycle. State the three frame size constraints clearly and show the formula. Given a task set, calculate the major cycle (LCM of periods) and propose a valid frame size. The key selling point of clock-driven scheduling: deterministic, analyzable, no runtime overhead. Key weakness: inflexibility for event-driven tasks.</div>
+  </div>
+</div>
+
+<!-- 4.6 -->
+<div class="topic u4" id="event_driven">
+  <div class="t-hdr" onclick="openTopic(this)">
+    <span class="t-num">4.6</span>
+    <span class="t-title">Event Driven Scheduling</span>
+    <span class="t-bdg">Scheduling</span>
+    <svg class="t-chev" width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M4 6l4 4 4-4"/></svg>
+  </div>
+  <div class="t-body">
+    <div class="def u4">Event-driven (priority-driven) scheduling makes scheduling decisions at run time in response to events — task activation, completion, or unblocking — running the highest-priority ready task at each decision point, providing responsive handling of asynchronous events at the cost of runtime scheduling overhead and analysis complexity.</div>
+
+    <p>In event-driven scheduling, the scheduler is invoked dynamically whenever an event occurs that may change which task should run. This includes: a new task becoming ready (timer expiry, ISR completing, semaphore given), the current task blocking, or the current task completing. This is the model used by virtually all RTOS kernels including FreeRTOS, Zephyr, VxWorks, and QNX.</p>
+
+    <p>Priority-based preemptive scheduling is the dominant form of event-driven scheduling in embedded RTOSes. The ready list (organized as a priority queue) allows O(1) selection of the highest-priority task. Upon each event, the scheduler checks: is the newly ready task higher priority than the current running task? If yes, preempt immediately. This gives excellent responsiveness for high-priority events.</p>
+
+    <p>Handling <strong>aperiodic tasks</strong> (sporadic, event-triggered) in an event-driven framework is natural — the task simply waits on a semaphore or event group, is unblocked by the ISR or another task, and is immediately scheduled if its priority permits. This is the key advantage over clock-driven scheduling, which must reserve slack slots for sporadic tasks.</p>
+
+    <table>
+      <tr><th>Feature</th><th>Clock-Driven</th><th>Event-Driven</th></tr>
+      <tr><td>Schedule computed</td><td>Offline (design time)</td><td>Online (runtime)</td></tr>
+      <tr><td>Determinism</td><td>Complete, provable</td><td>Analysis-based (RM/EDF)</td></tr>
+      <tr><td>Sporadic tasks</td><td>Hard to accommodate</td><td>Natural fit</td></tr>
+      <tr><td>Runtime overhead</td><td>Minimal (table lookup)</td><td>Scheduler runs on each event</td></tr>
+      <tr><td>Flexibility</td><td>Low</td><td>High</td></tr>
+      <tr><td>Used in</td><td>Avionics, safety-critical</td><td>FreeRTOS, most embedded RTOS</td></tr>
+    </table>
+
+    <div class="tip">Contrast clock-driven and event-driven scheduling in a table — this is a very common 10-mark question. For event-driven, explain that the scheduler runs on each event, selects highest-priority ready task, and preempts if necessary. The natural handling of aperiodic/sporadic tasks is the key advantage of event-driven over clock-driven scheduling.</div>
+  </div>
+</div>
+
+<!-- 4.7 -->
+<div class="topic u4" id="resource_sharing">
+  <div class="t-hdr" onclick="openTopic(this)">
+    <span class="t-num">4.7</span>
+    <span class="t-title">Resource Sharing</span>
+    <span class="t-bdg">Synchronization</span>
+    <svg class="t-chev" width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M4 6l4 4 4-4"/></svg>
+  </div>
+  <div class="t-body">
+    <div class="def u4">Resource sharing in RTOS refers to the controlled access of multiple concurrent tasks to shared resources — hardware peripherals, data structures, or memory — using synchronization primitives such as semaphores, mutexes, and monitors to ensure mutual exclusion and prevent race conditions and data corruption.</div>
+
+    <p>When two tasks share a resource (e.g., a UART peripheral, an SPI bus, a global data structure), only one may use it at a time. The critical section — the code that accesses the shared resource — must execute atomically with respect to other tasks that access the same resource. Failure to enforce mutual exclusion leads to race conditions: non-deterministic, timing-dependent bugs that are notoriously difficult to reproduce.</p>
+
+    <p>A <strong>binary semaphore</strong> (value 0 or 1) can be used for mutual exclusion: a task takes the semaphore before entering the critical section and gives it when done. If another task tries to take an already-zero semaphore, it blocks. A <strong>mutex</strong> (mutual exclusion semaphore) has ownership semantics — only the task that took the mutex can give it back — and supports priority inheritance to mitigate priority inversion.</p>
+
+    <p><strong>Priority inversion</strong> is the problematic scenario where a high-priority task is blocked waiting for a resource held by a low-priority task, which itself is preempted by medium-priority tasks. This can cause unbounded priority inversion — the high-priority task waits for an indefinite time. Solutions: Priority Inheritance Protocol (PIP) and Priority Ceiling Protocol (PCP), discussed in topics 4.8 and 4.9.</p>
+
+    <div class="formula">Priority Inversion Scenario:
+  T_H (high priority): needs resource R
+  T_M (medium priority): running, no resource needed
+  T_L (low priority): holds resource R
+
+  T_L holds R → T_H blocks → T_M runs (preempts T_L)
+  → T_H is effectively blocked by T_M, which has lower priority
+  → "Priority Inversion"</div>
+
+    <table>
+      <tr><th>Primitive</th><th>Usage</th><th>Ownership</th><th>Priority Inheritance</th></tr>
+      <tr><td>Disable Interrupts</td><td>Short critical sections</td><td>No</td><td>N/A</td></tr>
+      <tr><td>Binary Semaphore</td><td>Mutual exclusion</td><td>No (any task can give)</td><td>No</td></tr>
+      <tr><td>Mutex</td><td>Mutual exclusion</td><td>Yes (owner must give)</td><td>Yes (RTOS provides)</td></tr>
+      <tr><td>Counting Semaphore</td><td>Resource pool (N slots)</td><td>No</td><td>No</td></tr>
+      <tr><td>Spinlock</td><td>Multi-core, very short</td><td>No</td><td>No (busy-wait)</td></tr>
+    </table>
+
+    <div class="tip">Define mutual exclusion, race condition, and critical section. Describe priority inversion with the H/M/L task scenario — this leads directly into PIP and PCP. Distinguish mutex (with ownership and PI support) from binary semaphore (no ownership). Mention that disabling interrupts is the simplest critical section protection but only suitable for short durations as it blocks all interrupt processing.</div>
+  </div>
+</div>
+
+<!-- 4.8 -->
+<div class="topic u4" id="priority_inheritance">
+  <div class="t-hdr" onclick="openTopic(this)">
+    <span class="t-num">4.8</span>
+    <span class="t-title">Priority Inheritance Protocol</span>
+    <span class="t-bdg">Synchronization</span>
+    <svg class="t-chev" width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M4 6l4 4 4-4"/></svg>
+  </div>
+  <div class="t-body">
+    <div class="def u4">The Priority Inheritance Protocol (PIP) resolves priority inversion by temporarily raising the priority of a resource-holding task to the maximum priority of all tasks currently blocked waiting for that resource, allowing it to complete its critical section faster and release the resource.</div>
+
+    <p>Under PIP, when a high-priority task T_H blocks on a resource R held by low-priority task T_L, T_L's priority is immediately raised to T_H's priority. This allows T_L to preempt any medium-priority tasks (T_M) that would otherwise cause unbounded inversion. Once T_L releases R, it reverts to its original priority, and T_H is unblocked and runs.</p>
+
+    <p>PIP is supported natively by FreeRTOS mutexes: when a higher-priority task blocks on a mutex held by a lower-priority task, the holder's priority is raised. The key limitation of PIP is that it does not prevent <strong>deadlock</strong> (if T_A holds R1 waiting for R2, while T_B holds R2 waiting for R1, both block forever). PIP also allows <strong>chained blocking</strong> — a task may still be delayed through a chain of blocked tasks, but the delay is bounded to O(n) critical sections for n shared resources.</p>
+
+    <h3>PIP Execution Trace</h3>
+    <div class="formula">Without PIP:
+  t=0: T_L starts, locks R
+  t=1: T_H activates, needs R → blocks
+  t=2: T_M activates (no resource needed) → preempts T_L
+  t=5: T_M finishes
+  t=5: T_L resumes, finishes R, releases R
+  t=5: T_H runs ← blocked from t=1 to t=5 (T_M caused this)
+
+With PIP:
+  t=0: T_L starts, locks R
+  t=1: T_H activates, needs R → blocks; T_L inherits T_H priority
+  t=1: T_L now has T_H priority → T_M cannot preempt T_L
+  t=2: T_L finishes R, releases R, reverts to original priority
+  t=2: T_H runs immediately ← only blocked from t=1 to t=2</div>
+
+    <table>
+      <tr><th>Aspect</th><th>PIP Behavior</th></tr>
+      <tr><td>Trigger</td><td>High-priority task blocks on resource</td></tr>
+      <tr><td>Action</td><td>Holder priority raised to blocker's priority</td></tr>
+      <tr><td>Revert</td><td>Original priority restored on resource release</td></tr>
+      <tr><td>Prevents</td><td>Unbounded priority inversion</td></tr>
+      <tr><td>Does NOT prevent</td><td>Deadlock, chained blocking</td></tr>
+      <tr><td>RTOS support</td><td>FreeRTOS mutex, POSIX PTHREAD_PRIO_INHERIT</td></tr>
+    </table>
+
+    <div class="tip">Describe the scenario that PIP solves with the H/M/L example. Clearly state what PIP does (inherits priority), what triggers it, and when priority reverts. State limitations: does not prevent deadlock. FreeRTOS mutexes implement PIP automatically — binary semaphores do not. This is a frequently tested distinction.</div>
+  </div>
+</div>
+
+<!-- 4.9 -->
+<div class="topic u4" id="priority_ceiling">
+  <div class="t-hdr" onclick="openTopic(this)">
+    <span class="t-num">4.9</span>
+    <span class="t-title">Priority Ceiling Protocol</span>
+    <span class="t-bdg">Synchronization</span>
+    <svg class="t-chev" width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M4 6l4 4 4-4"/></svg>
+  </div>
+  <div class="t-body">
+    <div class="def u4">The Priority Ceiling Protocol (PCP) prevents both priority inversion and deadlock by assigning each resource a ceiling priority equal to the maximum priority of all tasks that may ever lock it, and allowing a task to lock a resource only if its priority is strictly greater than the current system ceiling — the highest ceiling of all currently locked resources.</div>
+
+    <p>PCP requires knowing all resource–task relationships at design time (a static analysis). Each resource R gets a <strong>ceiling priority</strong> C(R) = max{priority of all tasks that can lock R}. At runtime, the <strong>current system ceiling</strong> Ω = max{C(R) for all currently locked R}. A task T can lock a new resource R only if priority(T) > Ω. If not, T blocks — even if R is currently free. The task currently holding the resource that defines Ω inherits T's priority.</p>
+
+    <p>The key advantage of PCP over PIP: PCP prevents deadlock entirely and limits blocking to at most one critical section, regardless of the number of resources. This bounded blocking is the property required by real-time schedulability analysis (worst-case blocking time B_i can be computed for each task). The Mars Pathfinder mission (1997) famously suffered a priority inversion bug that caused system resets — it was fixed by enabling priority inheritance on its VxWorks mutex.</p>
+
+    <h3>PCP vs PIP Comparison</h3>
+    <table>
+      <tr><th>Property</th><th>Priority Inheritance (PIP)</th><th>Priority Ceiling (PCP)</th></tr>
+      <tr><td>When priority raised</td><td>On blocking (reactive)</td><td>Proactively before lock</td></tr>
+      <tr><td>Prevents deadlock</td><td>No</td><td>Yes</td></tr>
+      <tr><td>Prevents inversion</td><td>Yes (bounded)</td><td>Yes (bounded)</td></tr>
+      <tr><td>Max blocking time</td><td>O(n) critical sections</td><td>1 critical section</td></tr>
+      <tr><td>Design requirement</td><td>None</td><td>All resource ceilings known at design</td></tr>
+      <tr><td>Implementation complexity</td><td>Low</td><td>Higher</td></tr>
+    </table>
+
+    <div class="formula">PCP Rule: Task T can lock resource R if:
+  priority(T) > Ω  (current system ceiling)
+  where Ω = max{ C(R_k) : R_k is currently locked by any task }
+
+Ceiling of resource R: C(R) = max{ priority(T_i) : T_i may lock R }
+
+Maximum blocking time for task τ_i under PCP:
+  B_i = max{ C_k : C_k < priority(τ_i), for all critical sections C_k }
+  (blocked by at most one critical section of lower-priority task)</div>
+
+    <div class="tip">PCP vs PIP is a classic comparison question. The key differentiator: PCP prevents deadlock and limits blocking to 1 critical section (better analyzability); PIP is reactive and simpler but doesn't prevent deadlock. Always mention the Mars Pathfinder anecdote for real-world context. State the PCP locking condition precisely: priority(T) > current system ceiling Ω.</div>
+  </div>
+</div>
+
+<!-- 4.10 -->
+<div class="topic u4" id="commercial_rtos">
+  <div class="t-hdr" onclick="openTopic(this)">
+    <span class="t-num">4.10</span>
+    <span class="t-title">Commercial RTOS</span>
+    <span class="t-bdg">Systems</span>
+    <svg class="t-chev" width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M4 6l4 4 4-4"/></svg>
+  </div>
+  <div class="t-body">
+    <div class="def u4">A commercial RTOS is a real-time operating system offered with vendor support, certification artifacts, and a defined feature set — including a preemptive scheduler, synchronization primitives, inter-task communication, memory management, and device drivers — targeting specific market segments from deeply embedded MCUs to safety-critical systems.</div>
+
+    <p><strong>FreeRTOS</strong> is the dominant open-source RTOS for microcontrollers, ported to 40+ architectures. It provides tasks, semaphores, queues, mutexes, software timers, and event groups. AWS FreeRTOS extends it with cloud connectivity. Its small footprint (~5–10 KB Flash) makes it suitable for resource-constrained MCUs (STM32, ESP32, nRF52).</p>
+
+    <p><strong>VxWorks</strong> (Wind River) is the RTOS of choice for aerospace and defense: used in the Mars Pathfinder, Curiosity rover, and NASA missions. It provides DO-178C and DO-254 certification support, POSIX compliance, real-time networking, and hypervisor support for mixed-criticality systems. <strong>QNX Neutrino</strong> (BlackBerry) is a microkernel RTOS used in automotive (AUTOSAR-compliant) and medical devices, known for its fault-tolerant architecture.</p>
+
+    <p><strong>Zephyr RTOS</strong> is an open-source, Linux Foundation project targeting IoT and wearables, with built-in Bluetooth LE, Wi-Fi, and Matter protocol stacks. It uses a Kconfig/CMake build system and Device Tree hardware description. <strong>ThreadX</strong> (Microsoft Azure RTOS) offers a picokernel architecture with deterministic context switch times and is certified to IEC 62443 (industrial cybersecurity).</p>
+
+    <table>
+      <tr><th>RTOS</th><th>License</th><th>Footprint</th><th>Certification</th><th>Primary Market</th></tr>
+      <tr><td>FreeRTOS</td><td>MIT (open)</td><td>~5–10 KB</td><td>SafeRTOS (derivative)</td><td>MCU, IoT</td></tr>
+      <tr><td>VxWorks</td><td>Commercial</td><td>~100 KB+</td><td>DO-178C, IEC 61508</td><td>Aerospace, defense</td></tr>
+      <tr><td>QNX Neutrino</td><td>Commercial</td><td>~300 KB+</td><td>ISO 26262 (ASIL-D)</td><td>Automotive, medical</td></tr>
+      <tr><td>Zephyr</td><td>Apache 2.0</td><td>~8 KB+</td><td>IEC 61508 in progress</td><td>IoT, wearables</td></tr>
+      <tr><td>ThreadX</td><td>Free (Azure)</td><td>~2–15 KB</td><td>IEC 62443, DO-178C</td><td>Industrial, IoT</td></tr>
+      <tr><td>RTEMS</td><td>GPL (open)</td><td>~20 KB+</td><td>DO-178B</td><td>Space, avionics</td></tr>
+    </table>
+
+    <div class="tip">Know at least 4 commercial/open RTOSes with their key characteristics, markets, and certifications. FreeRTOS for MCUs, VxWorks for aerospace, QNX for automotive, Zephyr for IoT. Mention that certification artifacts (qualification kits) are a major cost driver of commercial RTOS selection. FreeRTOS is almost always mentioned in exam answers — describe its key primitives (tasks, queues, semaphores, mutexes).</div>
+  </div>
+</div>
+<!-- ═══════════════════════════════════════════════ UNIT 5 ═══ -->
+<div class="sec-ban">
+  <span class="sec-num u5">Unit 5</span>
+  <span class="sec-title">Host and Target Testing</span>
+  <div class="sec-line"></div>
+</div>
+
+<!-- 5.1 -->
+<div class="topic u5" id="validation">
+  <div class="t-hdr" onclick="openTopic(this)">
+    <span class="t-num">5.1</span>
+    <span class="t-title">Validation</span>
+    <span class="t-bdg">Testing</span>
+    <svg class="t-chev" width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M4 6l4 4 4-4"/></svg>
+  </div>
+  <div class="t-body">
+    <div class="def u5">Validation in embedded systems is the process of confirming that the system meets its intended purpose and user requirements — answering "Are we building the right system?" — as opposed to verification, which answers "Are we building the system right?" by checking conformance to specifications.</div>
+
+    <p>The Verification and Validation (V&V) process is central to embedded systems development, particularly in safety-critical domains. <strong>Verification</strong> checks that the implementation matches the specification (requirements traceability, code reviews, formal methods, testing against SRS). <strong>Validation</strong> confirms that the specification itself was correct — that the delivered system actually satisfies the end user's needs in the real operating environment.</p>
+
+    <p>The <strong>V-Model</strong> is the standard development model for safety-critical embedded systems (used in automotive ISO 26262, medical IEC 62304, aerospace DO-178C). The left side of the V represents decomposition and specification; the right side represents integration and verification. Each right-side activity traces back to its corresponding left-side specification: unit testing validates detailed design, integration testing validates system architecture, system testing validates requirements, acceptance testing validates user needs.</p>
+
+    <p>Testing levels in embedded systems: <strong>Unit Test</strong> tests individual functions/modules in isolation (often on host using mocks). <strong>Integration Test</strong> tests the interaction between modules. <strong>System Test</strong> tests the complete embedded system on hardware against SRS. <strong>Acceptance Test</strong> validates in the actual deployment environment (field test, customer acceptance).</p>
+
+    <h3>V-Model Structure</h3>
+    <div class="flow">
+      <div class="fs">Requirements</div><div class="fa">↘</div>
+      <div class="fs">System Design</div><div class="fa">↘</div>
+      <div class="fs">Detailed Design</div><div class="fa">→</div>
+      <div class="fs">Unit Test</div><div class="fa">↗</div>
+      <div class="fs">Integration Test</div><div class="fa">↗</div>
+      <div class="fs">System Test</div>
+    </div>
+
+    <table>
+      <tr><th>Concept</th><th>Question Answered</th><th>Example Activity</th></tr>
+      <tr><td>Verification</td><td>"Are we building it right?"</td><td>Code review, unit test, static analysis</td></tr>
+      <tr><td>Validation</td><td>"Are we building the right thing?"</td><td>System test vs requirements, customer acceptance</td></tr>
+    </table>
+
+    <div class="tip">Always distinguish Verification vs Validation clearly — this is a classic 2-mark question. Define each with its guiding question. Describe the V-Model with its left (design) and right (test) branches and the horizontal traceability links. Mention specific standards for context: ISO 26262 for automotive, IEC 62304 for medical devices, DO-178C for airborne software.</div>
+  </div>
+</div>
+
+<!-- 5.2 -->
+<div class="topic u5" id="host_target_testing">
+  <div class="t-hdr" onclick="openTopic(this)">
+    <span class="t-num">5.2</span>
+    <span class="t-title">Host and Target Testing</span>
+    <span class="t-bdg">Testing</span>
+    <svg class="t-chev" width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M4 6l4 4 4-4"/></svg>
+  </div>
+  <div class="t-body">
+    <div class="def u5">Host testing executes embedded software on the development workstation (x86) using simulators and stub functions to enable rapid iteration without hardware dependency, while target testing runs the actual compiled firmware on the physical embedded hardware to detect hardware-specific bugs, timing issues, and integration faults.</div>
+
+    <p><strong>Host-side testing</strong> allows development before hardware is available. The firmware is compiled as a native x86 binary with hardware abstraction layers (HAL) replaced by stub/mock functions that simulate peripheral behavior. Unit testing frameworks such as Unity and CppUTest run on the host. The advantages are speed (no flash/reflash cycle), ease of debugging (full IDE debugger), and ability to inject test vectors programmatically. The limitation is that host tests cannot catch timing-dependent bugs, hardware interrupt latency issues, or target-specific memory alignment faults.</p>
+
+    <p><strong>Target testing</strong> runs the actual firmware on the embedded target, either standalone or within a HIL (Hardware-In-the-Loop) test bench. A HIL system replaces the real physical environment with hardware simulators: a dedicated test computer drives the embedded target's inputs (analog signals, CAN messages, GPIO) and monitors its outputs in real time, enabling automated regression testing of firmware in a controlled, repeatable environment. HIL is mandatory in automotive ECU development (ISO 26262).</p>
+
+    <p><strong>Emulators</strong> (QEMU) simulate the hardware in software on the host, running the actual cross-compiled binary. They model the processor and often peripherals. Emulation is more accurate than simulation but slower than native host execution. <strong>Simulators</strong> model the system behavior abstractly without cycle-accurate hardware detail.</p>
+
+    <h3>Testing Approaches Comparison</h3>
+    <table>
+      <tr><th>Approach</th><th>Where Runs</th><th>Hardware Needed</th><th>Catches</th><th>Misses</th></tr>
+      <tr><td>Host (native)</td><td>x86 PC</td><td>No</td><td>Logic bugs, algorithm errors</td><td>Timing, HW faults, alignment</td></tr>
+      <tr><td>Emulator (QEMU)</td><td>x86 PC</td><td>No</td><td>Cross-compiled code, some HW behavior</td><td>Real peripheral timing, ESD</td></tr>
+      <tr><td>Target (standalone)</td><td>Actual MCU</td><td>Yes</td><td>All real HW issues</td><td>Automated at scale without HIL</td></tr>
+      <tr><td>HIL Testing</td><td>Target + test PC</td><td>Yes (test bench)</td><td>System behavior under real stimuli</td><td>Extremely rare corner HW faults</td></tr>
+    </table>
+
+    <div class="tip">Define and distinguish host testing, target testing, simulation, emulation, and HIL testing. A 10-mark question may ask you to describe a complete testing strategy — answer by covering unit test on host, emulator-based integration, target-based system test, and HIL for final validation. Mention that HIL is standard in automotive (ISO 26262) for cost-effective regression testing.</div>
+  </div>
+</div>
+
+<!-- 5.3 -->
+<div class="topic u5" id="debugging_tools">
+  <div class="t-hdr" onclick="openTopic(this)">
+    <span class="t-num">5.3</span>
+    <span class="t-title">Debugging Tools</span>
+    <span class="t-bdg">Tools</span>
+    <svg class="t-chev" width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M4 6l4 4 4-4"/></svg>
+  </div>
+  <div class="t-body">
+    <div class="def u5">Embedded debugging tools include hardware probes (JTAG/SWD debuggers) and software instruments (trace, logging, profiling) that enable a developer to inspect and control firmware execution on the target hardware — setting breakpoints, watching variables, tracing instruction flow, and measuring timing without significantly disturbing system behavior.</div>
+
+    <p>The most powerful debug interface is <strong>JTAG</strong> (IEEE 1149.1 — Joint Test Action Group). JTAG uses a 4/5-wire daisy-chained bus (TDI, TDO, TMS, TCK, TRST) with a Boundary Scan architecture that can access internal registers of any chip in the chain. <strong>SWD</strong> (Serial Wire Debug) is a 2-wire ARM-specific subset of JTAG (SWDIO + SWDCLK) that provides the same debug functionality with fewer pins — preferred on space-constrained ARM Cortex-M boards.</p>
+
+    <p>A <strong>hardware debug probe</strong> (J-Link, ST-Link V3, CMSIS-DAP compatible) plugs into the host USB and connects to the target via JTAG/SWD. It translates GDB Remote Serial Protocol commands from GDB on the host into JTAG/SWD transactions on the target. Features: breakpoints (hardware: up to 6 on Cortex-M4; software: unlimited, replace instruction with BKPT), watchpoints (trigger on data access to a memory address), and memory read/write.</p>
+
+    <p><strong>ETM (Embedded Trace Macrocell)</strong> and <strong>ITM (Instrumentation Trace Macrocell)</strong> on ARM Cortex-M allow non-intrusive trace: ETM records every instruction executed, enabling full program trace replay. ITM allows the firmware to write printf-style trace messages to a 1-wire SWO (Serial Wire Output) pin, readable by the debug probe at multi-Mbps rates without UART overhead.</p>
+
+    <h3>Debug Tool Categories</h3>
+    <div class="g2">
+      <div class="card"><div class="c-lbl">Hardware Probes</div><div class="c-val">JTAG / SWD</div><div class="c-desc">J-Link (Segger), ST-Link V3, CMSIS-DAP. Connect host GDB to target. Enable breakpoints, watchpoints, register/memory inspection.</div></div>
+      <div class="card"><div class="c-lbl">Logic Analyzers</div><div class="c-val">Protocol Decode</div><div class="c-desc">Saleae Logic, DSLogic. Capture digital signals (UART, SPI, I2C, CAN) and decode protocol transactions. Essential for bus debugging.</div></div>
+      <div class="card"><div class="c-lbl">Oscilloscopes</div><div class="c-val">Analog Waveforms</div><div class="c-desc">Measure signal timing, voltage levels, rise times. Verify RS-485 differential levels. Detect ringing and noise on bus lines.</div></div>
+      <div class="card"><div class="c-lbl">Trace Tools</div><div class="c-val">ETM / ITM / SWO</div><div class="c-desc">Non-intrusive instruction trace (ETM) and software printf trace (ITM/SWO). SystemView (SEGGER) for RTOS task trace visualization.</div></div>
+    </table>
+
+    <table>
+      <tr><th>Tool</th><th>Interface</th><th>Intrusive?</th><th>Best For</th></tr>
+      <tr><td>JTAG Debugger</td><td>4-5 wire JTAG</td><td>Yes (halts CPU)</td><td>Breakpoints, step-through, memory inspection</td></tr>
+      <tr><td>SWD Debugger</td><td>2-wire SWD</td><td>Yes (halts CPU)</td><td>ARM Cortex-M debug, same as JTAG</td></tr>
+      <tr><td>ITM/SWO Trace</td><td>1-wire SWO</td><td>Minimal</td><td>printf trace without UART, timing-safe logging</td></tr>
+      <tr><td>ETM Trace</td><td>4-bit trace port</td><td>No</td><td>Full instruction trace, hard real-time debug</td></tr>
+      <tr><td>Logic Analyzer</td><td>Test probes</td><td>No</td><td>Protocol decode (UART/SPI/I2C/CAN)</td></tr>
+    </table>
+
+    <div class="tip">Describe JTAG vs SWD (same function, different pin count). Know hardware vs software breakpoints (HW: limited by debug unit; SW: replace instruction with BKPT opcode, unlimited but cannot be used in Flash-XIP). Mention ITM/SWO as the preferred printf alternative in embedded (no UART required). SEGGER SystemView for RTOS task-level profiling is a strong example to cite.</div>
+  </div>
+</div>
+
+<!-- 5.4 -->
+<div class="topic u5" id="vending_machine">
+  <div class="t-hdr" onclick="openTopic(this)">
+    <span class="t-num">5.4</span>
+    <span class="t-title">Case Study: Automatic Vending Machine</span>
+    <span class="t-bdg">Case Study</span>
+    <svg class="t-chev" width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M4 6l4 4 4-4"/></svg>
+  </div>
+  <div class="t-body">
+    <div class="def u5">The Automatic Vending Machine (AVM) is a classic embedded system case study demonstrating state-machine-based control design: the machine accepts coins, validates payment, dispenses products, and provides change using a finite state machine with defined states, transitions, inputs (coin sensors, keypad), and outputs (dispense motor, display, change mechanism).</div>
+
+    <p>The AVM is an ideal example of a reactive embedded system: it has no continuous computation, only responses to external events (coin inserted, product selected, cancel pressed). The architecture is driven by a <strong>Finite State Machine (FSM)</strong> — a fundamental design pattern for any system whose behavior depends on its history (current state).</p>
+
+    <p>Hardware components: Coin acceptor (validates denomination and returns invalid coins), keypad (product selection), LCD display (shows balance and product info), product dispensing motors (one per slot), coin change mechanism (returns excess coins), and a microcontroller (PIC or STM32) orchestrating everything. Communication: SPI for LCD, GPIO for coin sensors and motors, UART for diagnostics.</p>
+
+    <p>The FSM states represent the machine's control flow: IDLE → ACCEPTING_COINS → PRODUCT_SELECTED → DISPENSING → RETURNING_CHANGE → IDLE. Events (coin detected, button press, motor done) drive state transitions. The control logic maps directly to a switch statement on the current state, making it straightforward to implement, test, and verify.</p>
+
+    <h3>AVM State Machine</h3>
+    <div class="formula">States:
+  IDLE          → Waiting for coin insertion
+  COIN_ACCEPT   → Coin inserted, accumulating credit
+  ITEM_SELECT   → Credit sufficient, product selection active
+  DISPENSING    → Motor running, dispensing selected item
+  CHANGE_RETURN → Returning excess credit as coins
+  OUT_OF_ORDER  → Fault detected (motor jam, low stock)
+
+Transitions (examples):
+  IDLE        + [coin_valid]       → COIN_ACCEPT   (credit += coin_value)
+  COIN_ACCEPT + [coin_valid]       → COIN_ACCEPT   (credit += coin_value)
+  COIN_ACCEPT + [credit >= price]  → ITEM_SELECT   (show product list)
+  ITEM_SELECT + [button_pressed]   → DISPENSING    (start motor)
+  DISPENSING  + [motor_done]       → CHANGE_RETURN (return change)
+  CHANGE_RETURN + [change_done]    → IDLE          (reset credit)</div>
+
+    <div class="code"><span class="cm">/* AVM FSM in C — State machine pattern */</span>
+<span class="kw">typedef enum</span> { IDLE, COIN_ACCEPT, ITEM_SELECT,
+               DISPENSING, CHANGE_RETURN } <span class="ty">State_t</span>;
+
+<span class="ty">State_t</span> state = IDLE;
+<span class="ty">uint16_t</span> credit = <span class="num">0</span>;
+
+<span class="kw">void</span> <span class="fn">AVM_Process</span>(<span class="ty">Event_t</span> evt) {
+    <span class="kw">switch</span> (state) {
+    <span class="kw">case</span> IDLE:
+        <span class="kw">if</span> (evt == COIN_VALID) { credit += coin_value; state = COIN_ACCEPT; }
+        <span class="kw">break</span>;
+    <span class="kw">case</span> COIN_ACCEPT:
+        <span class="kw">if</span> (evt == COIN_VALID)     credit += coin_value;
+        <span class="kw">if</span> (evt == BTN_PRESSED &amp;&amp; credit &gt;= price)
+            { state = DISPENSING; <span class="fn">Motor_Start</span>(); }
+        <span class="kw">if</span> (evt == CANCEL) { state = CHANGE_RETURN; <span class="fn">Return_Change</span>(credit); }
+        <span class="kw">break</span>;
+    <span class="kw">case</span> DISPENSING:
+        <span class="kw">if</span> (evt == MOTOR_DONE) {
+            credit -= price;
+            state = (credit &gt; <span class="num">0</span>) ? CHANGE_RETURN : IDLE;
+            <span class="kw">if</span> (credit &gt; <span class="num">0</span>) <span class="fn">Return_Change</span>(credit);
+        }
+        <span class="kw">break</span>;
+    }
+}</div>
+
+    <h3>AVM System Components</h3>
+    <div class="g3">
+      <div class="card"><div class="c-lbl">Input Subsystem</div><div class="c-val">Coin Acceptor + Keypad</div><div class="c-desc">Validates coin denomination via electromagnetic sensor. Keypad GPIO interrupt drives product selection.</div></div>
+      <div class="card"><div class="c-lbl">Control Logic</div><div class="c-val">MCU + FSM Firmware</div><div class="c-desc">STM32 / PIC running the FSM loop. Manages credit tracking, state transitions, and fault detection.</div></div>
+      <div class="card"><div class="c-lbl">Output Subsystem</div><div class="c-val">Motors + LCD + Changer</div><div class="c-desc">Stepper motor per slot for dispensing. SPI LCD shows balance. Coin changer mechanism for change return.</div></div>
+    </div>
+
+    <div class="tip">Draw the state diagram (states as circles, events as labeled arrows). List all states and key transitions. Include the FSM code or pseudocode. Mention that the FSM ensures no invalid transition (e.g., cannot dispense without sufficient credit). Testing: each transition is a test case — exhaustive testing is feasible because state space is finite and well-defined.</div>
+  </div>
+</div>
+
+<!-- 5.5 -->
+<div class="topic u5" id="protocol_converter">
+  <div class="t-hdr" onclick="openTopic(this)">
+    <span class="t-num">5.5</span>
+    <span class="t-title">Protocol Converter</span>
+    <span class="t-bdg">Case Study</span>
+    <svg class="t-chev" width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M4 6l4 4 4-4"/></svg>
+  </div>
+  <div class="t-body">
+    <div class="def u5">A protocol converter is an embedded device that receives data framed according to one communication protocol on one interface and retransmits the same data (possibly with reformatting) on a different interface using a different protocol — bridging incompatible systems without modifying either end system.</div>
+
+    <p>Protocol converters are essential in industrial and legacy system integration. A common example is an RS-232 to RS-485 converter: an industrial sensor with RS-232 output must communicate over a multi-drop RS-485 Modbus network. The converter receives UART bytes at RS-232 levels, stores them in a ring buffer, and re-transmits them with RS-485 differential levels after asserting the direction enable pin.</p>
+
+    <p>A more complex protocol converter translates between entirely different protocols, such as Modbus RTU (RS-485) to EtherNet/IP (industrial Ethernet). The converter must parse the full Modbus frame (address, function code, data, CRC), extract the data, and encapsulate it in an EtherNet/IP message format. This requires state machines on both protocol interfaces operating concurrently — an RTOS with separate tasks is appropriate.</p>
+
+    <p>The design of a protocol converter involves: identifying the data model (what information is being mapped), defining the frame parsers for both protocols (typically FSMs), managing flow control and buffering (when the output is slower than the input), handling error conditions (frame error on input, timeout on output), and ensuring thread-safe data transfer between the two protocol handlers.</p>
+
+    <h3>Protocol Converter Architecture</h3>
+    <div class="flow">
+      <div class="fs">Protocol A Input</div><div class="fa">→</div>
+      <div class="fs">Frame Parser (FSM)</div><div class="fa">→</div>
+      <div class="fs">Data Buffer / Queue</div><div class="fa">→</div>
+      <div class="fs">Frame Builder (FSM)</div><div class="fa">→</div>
+      <div class="fs">Protocol B Output</div>
+    </div>
+
+    <h3>Example: RS-232 to RS-485 Converter</h3>
+    <div class="code"><span class="cm">/* RS232-to-RS485 bridge: ISR-based buffering */</span>
+<span class="kw">volatile</span> <span class="ty">uint8_t</span> rx_buf[<span class="num">256</span>];
+<span class="kw">volatile</span> <span class="ty">uint8_t</span> head = <span class="num">0</span>, tail = <span class="num">0</span>;
+
+<span class="kw">void</span> <span class="fn">USART1_IRQHandler</span>(<span class="kw">void</span>) {        <span class="cm">// RS-232 RX ISR</span>
+    <span class="kw">if</span> (USART1-&gt;SR &amp; USART_SR_RXNE)
+        rx_buf[head++ &amp; <span class="num">0xFF</span>] = USART1-&gt;DR;
+}
+
+<span class="kw">void</span> <span class="fn">Convert_Task</span>(<span class="kw">void</span>) {             <span class="cm">// Main loop: forward to RS-485</span>
+    <span class="kw">while</span> (head != tail) {
+        RS485_DE_HIGH();               <span class="cm">// Enable transmit direction</span>
+        <span class="fn">USART2_SendByte</span>(rx_buf[tail++ &amp; <span class="num">0xFF</span>]);
+        <span class="fn">wait_TX_complete</span>();
+        RS485_DE_LOW();                <span class="cm">// Enable receive direction</span>
+    }
+}</div>
+
+    <table>
+      <tr><th>Conversion</th><th>Complexity</th><th>Key Challenge</th><th>Example Product</th></tr>
+      <tr><td>RS-232 ↔ RS-485</td><td>Low</td><td>Direction enable timing</td><td>MaxLinear SP336E</td></tr>
+      <tr><td>UART ↔ SPI</td><td>Medium</td><td>Frame boundary alignment</td><td>SC18IS602B (NXP)</td></tr>
+      <tr><td>Modbus ↔ EtherNet/IP</td><td>High</td><td>Data model mapping, concurrency</td><td>ProSoft MGate 5103</td></tr>
+      <tr><td>CAN ↔ Ethernet</td><td>High</td><td>Timing/latency, multi-frame</td><td>Vector CANbridge</td></tr>
+    </table>
+
+    <div class="tip">Define protocol converter and give a concrete example (RS-232 to RS-485 is the simplest and most commonly asked). Describe the architecture: two FSM parsers, a shared data buffer/queue, and the direction enable logic for RS-485. For a 10-mark answer, include the block diagram, a code snippet, and discuss flow control and error handling.</div>
+  </div>
+</div>
+
+<!-- 5.6 -->
+<div class="topic u5" id="navigation_system">
+  <div class="t-hdr" onclick="openTopic(this)">
+    <span class="t-num">5.6</span>
+    <span class="t-title">Development of a Navigation System</span>
+    <span class="t-bdg">Case Study</span>
+    <svg class="t-chev" width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M4 6l4 4 4-4"/></svg>
+  </div>
+  <div class="t-body">
+    <div class="def u5">An embedded navigation system integrates GPS (GNSS) receiver, IMU (accelerometer + gyroscope), map storage, and display hardware under a real-time control loop to compute and present position, heading, and route guidance — combining signal processing, sensor fusion, and HMI within strict power and size constraints.</div>
+
+    <p>Modern navigation systems use a combination of <strong>GPS</strong> (Global Positioning System, satellite-based, absolute position with ~2–5 m accuracy) and <strong>Dead Reckoning</strong> (using IMU data — accelerometer, gyroscope — to estimate position when GPS signal is unavailable, such as in tunnels or urban canyons). A <strong>Kalman Filter</strong> fuses GPS and IMU data to produce a smoothed, low-latency position estimate with lower noise than GPS alone.</p>
+
+    <p>The GPS receiver (u-blox NEO-M8N) outputs NMEA 0183 sentences over UART. The firmware parser extracts $GPRMC (recommended minimum navigation data: latitude, longitude, speed, heading, date/time) and $GPGGA (position fix, altitude, HDOP) sentences. The NMEA parser is itself a simple FSM, detecting sentence start '$', extracting fields, and validating the checksum (XOR of all bytes between '$' and '*').</p>
+
+    <p>The embedded navigation system's software architecture uses multiple RTOS tasks: a high-priority GPS data task (reads NMEA @ 10 Hz), an IMU sensor task (reads accelerometer/gyroscope @ 100 Hz), a sensor fusion task (Kalman filter update), a map rendering task (computes display content), and a low-priority HMI task (updates LCD/TFT display). Inter-task communication uses queues for position data and event flags for user input.</p>
+
+    <h3>Navigation System Architecture</h3>
+    <div class="g3">
+      <div class="card"><div class="c-lbl">Sensor Layer</div><div class="c-val">GPS + IMU</div><div class="c-desc">u-blox M8 GNSS (UART, NMEA). MPU-6050 IMU (I2C, 100 Hz). Barometric altimeter (I2C).</div></div>
+      <div class="card"><div class="c-lbl">Processing Layer</div><div class="c-val">MCU/MPU</div><div class="c-desc">STM32H7 or Raspberry Pi CM4. Kalman filter fusion. Map tile decompression and rendering.</div></div>
+      <div class="card"><div class="c-lbl">Output Layer</div><div class="c-val">Display + Voice</div><div class="c-desc">4" TFT display (SPI). Touchscreen (I2C). Audio DAC for turn-by-turn voice (I2S).</div></div>
+    </div>
+
+    <div class="formula">NMEA Checksum Verification:
+  Sentence: $GPRMC,092751.000,A,5321.6802,N,00630.3371,W,...*45
+  Checksum = XOR of all bytes between '$' and '*'
+  Expected: 0x45
+
+Kalman Filter (simplified 1D position):
+  Predict: x̂_k|k-1 = x̂_k-1 + v·Δt   (dead reckoning)
+           P_k|k-1  = P_k-1 + Q       (covariance prediction)
+  Update:  K = P_k|k-1 / (P_k|k-1 + R) (Kalman gain)
+           x̂_k = x̂_k|k-1 + K·(z_k - x̂_k|k-1)  (GPS correction)
+           P_k = (1-K)·P_k|k-1
+  Where: Q=process noise, R=GPS measurement noise, z_k=GPS fix</div>
+
+    <table>
+      <tr><th>Component</th><th>Interface</th><th>Data Rate</th><th>Purpose</th></tr>
+      <tr><td>GPS (u-blox NEO-M8)</td><td>UART (9600–115200 bps)</td><td>1–10 Hz</td><td>Absolute position fix</td></tr>
+      <tr><td>IMU (MPU-6050)</td><td>I2C (400 kHz)</td><td>100–1000 Hz</td><td>Dead reckoning, orientation</td></tr>
+      <tr><td>Map Flash (NAND)</td><td>SPI / SDIO</td><td>On-demand</td><td>Offline map tile storage</td></tr>
+      <tr><td>TFT Display (ILI9341)</td><td>SPI (30 MHz)</td><td>Frame rate</td><td>Map and guidance display</td></tr>
+    </table>
+
+    <div class="tip">Describe the system in layers: sensor (GPS+IMU), processing (MCU with Kalman filter), output (display). Know NMEA sentence format ($GPRMC, $GPGGA) and checksum calculation. The Kalman filter fusion of GPS+IMU is a high-value conceptual answer — describe predict (dead reckoning) and update (GPS correction) steps without necessarily writing the full math. RTOS task architecture with priorities and inter-task queues rounds out a complete 10-mark answer.</div>
+  </div>
+</div>
+
+</div><!-- end .content -->
+</main>
+
+<script>
+const TOTAL = 29;
+const opened = new Set();
+
+function openTopic(hdr) {
+  const card = hdr.closest('.topic');
+  const isOpen = card.classList.contains('open');
+  card.classList.toggle('open', !isOpen);
+  if (!isOpen) {
+    opened.add(card.id);
+    updateProgress();
+  }
+}
+
+function goto(id) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  if (!el.classList.contains('open')) {
+    el.classList.add('open');
+    opened.add(id);
+    updateProgress();
+  }
+  // Close sidebar on mobile
+  if (window.innerWidth <= 860) {
+    document.getElementById('sidebar').classList.remove('open');
+  }
+}
+
+function updateProgress() {
+  const count = opened.size;
+  document.getElementById('prog-txt').textContent = count + ' / ' + TOTAL + ' topics read';
+  document.getElementById('prog-bar').style.width = (count / TOTAL * 100) + '%';
+}
+
+function toggleSbUnit(hdr) {
+  hdr.classList.toggle('open');
+  const links = hdr.nextElementSibling;
+  links.classList.toggle('open');
+}
+
+// Scroll spy
+const allTopics = Array.from(document.querySelectorAll('.topic[id]'));
+const allLinks = Array.from(document.querySelectorAll('.sb-link'));
+
+window.addEventListener('scroll', () => {
+  let active = null;
+  for (const t of allTopics) {
+    const rect = t.getBoundingClientRect();
+    if (rect.top <= 120) active = t.id;
+  }
+  allLinks.forEach(l => {
+    const href = l.getAttribute('href').replace('#','');
+    l.classList.toggle('active', href === active);
+  });
+}, { passive: true });
+
+// Auto-open first topic of each unit on load
+document.addEventListener('DOMContentLoaded', () => {
+  ['fundamental_components','types_of_memory','interfacing_buses',
+   'realtime_concepts','validation'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) { el.classList.add('open'); opened.add(id); }
+  });
+  updateProgress();
+});
+</script>
+</body>
+</html>

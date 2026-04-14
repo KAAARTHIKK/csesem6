@@ -1,0 +1,2417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>23Z601 Machine Learning — Complete Study Guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=JetBrains+Mono:wght@300;400;500&family=Lora:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#05050a;--bg2:#0c0c14;--bg3:#13131f;--bg4:#1a1a28;
+  --txt:#d4d4e8;--txt2:#8888aa;--txt3:#555570;
+  --brd:#22223a;
+  --u1:#e879f9;--u1b:rgba(232,121,249,0.10);--u1d:rgba(232,121,249,0.18);
+  --u2:#f97316;--u2b:rgba(249,115,22,0.10);--u2d:rgba(249,115,22,0.18);
+  --u3:#627eea;--u3b:rgba(98,126,234,0.10);--u3d:rgba(98,126,234,0.18);
+  --u4:#22d3a5;--u4b:rgba(34,211,165,0.10);--u4d:rgba(34,211,165,0.18);
+  --u5:#f59e0b;--u5b:rgba(245,158,11,0.10);--u5d:rgba(245,158,11,0.18);
+  --sidebar:258px;
+  --kw:#c084fc;--fn:#60a5fa;--str:#4ade80;--num:#fb923c;--cm:#6b7280;--ty:#fde047;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--txt);font-family:'Lora',serif;font-size:15px;line-height:1.7;min-height:100vh}
+
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar{width:5px;height:5px}
+::-webkit-scrollbar-track{background:var(--bg2)}
+::-webkit-scrollbar-thumb{background:var(--bg4);border-radius:3px}
+::-webkit-scrollbar-thumb:hover{background:var(--txt3)}
+
+/* ── SIDEBAR ── */
+#sidebar{
+  position:fixed;top:0;left:0;width:var(--sidebar);height:100vh;
+  background:var(--bg2);border-right:1px solid var(--brd);
+  display:flex;flex-direction:column;z-index:100;overflow:hidden;
+  transition:transform .3s ease;
+}
+#sb-logo{padding:20px 18px 14px;border-bottom:1px solid var(--brd);flex-shrink:0}
+#sb-logo .code{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--u1);letter-spacing:.12em;text-transform:uppercase;font-weight:500}
+#sb-logo h2{font-family:'Syne',sans-serif;font-size:13.5px;font-weight:700;color:#fff;margin:4px 0 2px;line-height:1.3}
+#sb-logo p{font-size:10.5px;color:var(--txt2);font-family:'JetBrains Mono',monospace}
+#sb-nav{flex:1;overflow-y:auto;padding:10px 0 10px}
+.sb-unit{margin-bottom:2px}
+.sb-unit-hdr{
+  display:flex;align-items:center;gap:8px;padding:7px 18px;
+  font-family:'Syne',sans-serif;font-size:11px;font-weight:700;
+  text-transform:uppercase;letter-spacing:.1em;cursor:pointer;
+  color:var(--txt2);transition:color .2s;user-select:none;
+}
+.sb-unit-hdr .dot{width:7px;height:7px;border-radius:50%;flex-shrink:0}
+.sb-unit-hdr:hover{color:#fff}
+.sb-unit-hdr.u1 .dot{background:var(--u1)}
+.sb-unit-hdr.u2 .dot{background:var(--u2)}
+.sb-unit-hdr.u3 .dot{background:var(--u3)}
+.sb-unit-hdr.u4 .dot{background:var(--u4)}
+.sb-unit-hdr.u5 .dot{background:var(--u5)}
+.sb-links{overflow:hidden;max-height:0;transition:max-height .35s ease}
+.sb-links.open{max-height:600px}
+.sb-link{
+  display:block;padding:5px 18px 5px 33px;
+  font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--txt2);
+  text-decoration:none;transition:color .15s,background .15s;
+  border-left:2px solid transparent;margin-left:0;
+}
+.sb-link:hover{color:#fff;background:var(--bg3)}
+.sb-link.active{color:#fff}
+.sb-link.active.u1{border-left-color:var(--u1);color:var(--u1);background:var(--u1b)}
+.sb-link.active.u2{border-left-color:var(--u2);color:var(--u2);background:var(--u2b)}
+.sb-link.active.u3{border-left-color:var(--u3);color:var(--u3);background:var(--u3b)}
+.sb-link.active.u4{border-left-color:var(--u4);color:var(--u4);background:var(--u4b)}
+.sb-link.active.u5{border-left-color:var(--u5);color:var(--u5);background:var(--u5b)}
+#sb-progress{padding:14px 18px;border-top:1px solid var(--brd);flex-shrink:0}
+#sb-progress .lbl{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--txt2);margin-bottom:6px}
+#prog-bar-wrap{background:var(--bg4);border-radius:3px;height:4px;overflow:hidden}
+#prog-bar{height:4px;background:linear-gradient(90deg,var(--u1),var(--u3));border-radius:3px;width:0%;transition:width .5s ease}
+
+/* ── MAIN ── */
+main{margin-left:var(--sidebar);min-height:100vh}
+#content{max-width:920px;margin:0 auto;padding:0 32px 80px}
+
+/* ── HERO ── */
+#hero{
+  padding:56px 32px 40px;max-width:920px;margin:0 auto;
+  border-bottom:1px solid var(--brd);
+}
+.hero-tag{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--u1);letter-spacing:.15em;text-transform:uppercase;margin-bottom:12px}
+#hero h1{font-family:'Syne',sans-serif;font-size:clamp(28px,4vw,42px);font-weight:800;color:#fff;line-height:1.1;margin-bottom:10px}
+#hero h1 span{background:linear-gradient(135deg,var(--u1),var(--u3));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero-sub{font-size:14px;color:var(--txt2);max-width:560px;margin-bottom:22px}
+.hero-pills{display:flex;flex-wrap:wrap;gap:8px}
+.hpill{
+  padding:5px 14px;border-radius:20px;font-family:'Syne',sans-serif;
+  font-size:11.5px;font-weight:600;text-transform:uppercase;letter-spacing:.05em;border:1px solid;
+}
+.hpill.u1{background:var(--u1b);border-color:var(--u1);color:var(--u1)}
+.hpill.u2{background:var(--u2b);border-color:var(--u2);color:var(--u2)}
+.hpill.u3{background:var(--u3b);border-color:var(--u3);color:var(--u3)}
+.hpill.u4{background:var(--u4b);border-color:var(--u4);color:var(--u4)}
+.hpill.u5{background:var(--u5b);border-color:var(--u5);color:var(--u5)}
+
+/* ── SECTION BANNER ── */
+.sec-ban{display:flex;align-items:center;gap:14px;padding:40px 0 18px}
+.sec-num{
+  font-family:'Syne',sans-serif;font-size:11px;font-weight:700;
+  text-transform:uppercase;letter-spacing:.12em;padding:4px 12px;
+  border-radius:20px;white-space:nowrap;flex-shrink:0;
+}
+.sec-num.u1{background:var(--u1b);color:var(--u1);border:1px solid var(--u1)}
+.sec-num.u2{background:var(--u2b);color:var(--u2);border:1px solid var(--u2)}
+.sec-num.u3{background:var(--u3b);color:var(--u3);border:1px solid var(--u3)}
+.sec-num.u4{background:var(--u4b);color:var(--u4);border:1px solid var(--u4)}
+.sec-num.u5{background:var(--u5b);color:var(--u5);border:1px solid var(--u5)}
+.sec-title{font-family:'Syne',sans-serif;font-size:20px;font-weight:800;color:#fff;white-space:nowrap}
+.sec-line{flex:1;height:1px;background:var(--brd)}
+
+/* ── TOPIC CARD ── */
+.topic{
+  border:1px solid var(--brd);border-radius:10px;
+  margin-bottom:12px;background:var(--bg2);overflow:hidden;
+  transition:border-color .2s,box-shadow .2s;
+}
+.topic.u1:hover,.topic.u1.open{border-color:rgba(232,121,249,.35);box-shadow:0 0 0 1px rgba(232,121,249,.1)}
+.topic.u2:hover,.topic.u2.open{border-color:rgba(249,115,22,.35);box-shadow:0 0 0 1px rgba(249,115,22,.1)}
+.topic.u3:hover,.topic.u3.open{border-color:rgba(98,126,234,.35);box-shadow:0 0 0 1px rgba(98,126,234,.1)}
+.topic.u4:hover,.topic.u4.open{border-color:rgba(34,211,165,.35);box-shadow:0 0 0 1px rgba(34,211,165,.1)}
+.topic.u5:hover,.topic.u5.open{border-color:rgba(245,158,11,.35);box-shadow:0 0 0 1px rgba(245,158,11,.1)}
+.t-hdr{
+  display:flex;align-items:center;gap:12px;padding:14px 18px;cursor:pointer;
+  transition:background .15s;user-select:none;
+}
+.t-hdr:hover{background:var(--bg3)}
+.t-num{
+  font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:500;
+  padding:2px 8px;border-radius:4px;flex-shrink:0;
+}
+.u1 .t-num{background:var(--u1b);color:var(--u1)}
+.u2 .t-num{background:var(--u2b);color:var(--u2)}
+.u3 .t-num{background:var(--u3b);color:var(--u3)}
+.u4 .t-num{background:var(--u4b);color:var(--u4)}
+.u5 .t-num{background:var(--u5b);color:var(--u5)}
+.t-title{font-family:'Syne',sans-serif;font-size:14px;font-weight:700;color:#fff;flex:1}
+.t-bdg{
+  font-family:'JetBrains Mono',monospace;font-size:10px;padding:2px 8px;
+  border-radius:3px;background:var(--bg4);color:var(--txt2);flex-shrink:0;
+}
+.t-chev{flex-shrink:0;transition:transform .25s;color:var(--txt3)}
+.open .t-chev{transform:rotate(180deg)}
+.t-body{display:none;padding:0 20px 22px;border-top:1px solid var(--brd)}
+.open .t-body{display:block}
+
+/* ── CONTENT ELEMENTS ── */
+.t-body h3{font-family:'Syne',sans-serif;font-size:15px;font-weight:700;color:#fff;margin:20px 0 8px}
+.t-body h4{font-family:'Syne',sans-serif;font-size:11.5px;font-weight:700;color:var(--txt2);text-transform:uppercase;letter-spacing:.1em;margin:16px 0 7px}
+.t-body p{margin:10px 0;color:var(--txt);line-height:1.75}
+
+.def{
+  border-left:3px solid;border-radius:0 6px 6px 0;
+  padding:12px 16px;margin:14px 0;font-style:italic;
+  font-size:14.5px;line-height:1.65;color:var(--txt);
+}
+.def.u1{border-color:var(--u1);background:var(--u1b)}
+.def.u2{border-color:var(--u2);background:var(--u2b)}
+.def.u3{border-color:var(--u3);background:var(--u3b)}
+.def.u4{border-color:var(--u4);background:var(--u4b)}
+.def.u5{border-color:var(--u5);background:var(--u5b)}
+
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:13.5px}
+th{background:var(--bg4);font-family:'Syne',sans-serif;font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;padding:9px 12px;text-align:left;color:var(--txt)}
+td{padding:8px 12px;border-bottom:1px solid var(--brd);color:var(--txt);vertical-align:top}
+tr:last-child td{border-bottom:none}
+tr:nth-child(even) td{background:rgba(255,255,255,.02)}
+
+.code{
+  background:#080812;border:1px solid var(--brd);border-radius:8px;
+  padding:16px 18px;margin:14px 0;font-family:'JetBrains Mono',monospace;
+  font-size:12.5px;line-height:1.7;overflow-x:auto;white-space:pre;
+}
+.code .kw{color:var(--kw)}
+.code .fn{color:var(--fn)}
+.code .str{color:var(--str)}
+.code .num{color:var(--num)}
+.code .cm{color:var(--cm);font-style:italic}
+.code .ty{color:var(--ty)}
+
+.formula{
+  background:#080812;border:1px solid rgba(34,211,165,.25);border-radius:8px;
+  padding:14px 18px;margin:14px 0;font-family:'JetBrains Mono',monospace;
+  font-size:13px;color:#22d3a5;line-height:2;
+}
+
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin:14px 0}
+.card{background:var(--bg3);border:1px solid var(--brd);border-radius:8px;padding:14px}
+.c-lbl{font-family:'Syne',sans-serif;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:var(--txt2);margin-bottom:4px}
+.c-val{font-family:'JetBrains Mono',monospace;font-size:13px;color:#fff;margin-bottom:4px}
+.c-desc{font-size:12.5px;color:var(--txt2);line-height:1.5}
+
+.flow{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:14px 0;padding:14px;background:var(--bg3);border-radius:8px;border:1px solid var(--brd)}
+.fs{background:var(--bg4);border:1px solid var(--brd);border-radius:6px;padding:7px 12px;font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--txt);white-space:nowrap}
+.fa{color:var(--txt3);font-size:14px;flex-shrink:0}
+
+.tip{
+  background:rgba(245,158,11,.1);border:1px solid rgba(245,158,11,.3);
+  border-radius:8px;padding:13px 16px;margin:14px 0;font-size:13.5px;line-height:1.65;
+}
+.tip::before{content:"★ EXAM TIP: ";font-family:'Syne',sans-serif;font-weight:700;color:var(--u5)}
+
+.warn{
+  background:rgba(239,68,68,.1);border:1px solid rgba(239,68,68,.3);
+  border-radius:8px;padding:13px 16px;margin:14px 0;font-size:13.5px;
+}
+.warn::before{content:"⚠ ";font-weight:700;color:#ef4444}
+
+.hbox{
+  background:var(--u3b);border:1px solid rgba(98,126,234,.3);
+  border-radius:8px;padding:13px 16px;margin:14px 0;font-size:13.5px;line-height:1.65;
+}
+
+.mono{font-family:'JetBrains Mono',monospace;font-size:12px;background:var(--bg4);padding:1px 6px;border-radius:3px;color:#e2e8f0}
+
+/* ── MOBILE ── */
+#mob-tog{
+  display:none;position:fixed;bottom:20px;right:20px;z-index:200;
+  width:48px;height:48px;border-radius:50%;background:var(--u1);
+  border:none;cursor:pointer;align-items:center;justify-content:center;
+  box-shadow:0 4px 20px rgba(232,121,249,.4);transition:transform .2s;
+}
+#mob-tog:hover{transform:scale(1.1)}
+#mob-tog svg{width:20px;height:20px;fill:none;stroke:#fff;stroke-width:2}
+
+@media(max-width:860px){
+  main{margin-left:0}
+  #sidebar{transform:translateX(-100%)}
+  #sidebar.open{transform:translateX(0)}
+  #mob-tog{display:flex}
+  #content{padding:0 16px 60px}
+  #hero{padding:40px 16px 30px}
+  .g2,.g3{grid-template-columns:1fr}
+  .flow{flex-direction:column;align-items:flex-start}
+}
+</style>
+</head>
+<body>
+
+<!-- BACK BUTTON -->
+<a href="index.html" style="position: fixed; top: 20px; right: 20px; z-index: 300; background: var(--bg3); border: 1px solid var(--border); padding: 8px 16px; border-radius: 8px; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--text); text-decoration: none; transition: all 0.2s; display: flex; align-items: center; gap: 6px;" onmouseover="this.style.borderColor='var(--u3)'; this.style.color='var(--white)';" onmouseout="this.style.borderColor='var(--border)'; this.style.color='var(--text)';">
+  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+  Back to Index
+</a>
+
+<!-- SIDEBAR -->
+<nav id="sidebar">
+  <div id="sb-logo">
+    <div class="code">23Z601</div>
+    <h2>Machine Learning</h2>
+    <p>Complete Syllabus Guide</p>
+  </div>
+  <div id="sb-nav">
+    <!-- Unit 1 -->
+    <div class="sb-unit">
+      <div class="sb-unit-hdr u1" onclick="toggleSbUnit(this)">
+        <span class="dot"></span>Unit 1 — Introduction
+        <svg style="margin-left:auto;width:12px;height:12px;transition:transform .25s" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+      <div class="sb-links open">
+        <a class="sb-link u1" href="#designing_learning" onclick="goto('designing_learning')">1.1 Designing a Learning System</a>
+        <a class="sb-link u1" href="#concept_learning" onclick="goto('concept_learning')">1.2 Concept Learning</a>
+        <a class="sb-link u1" href="#find_s" onclick="goto('find_s')">1.3 Find-S Algorithm</a>
+        <a class="sb-link u1" href="#candidate_elimination" onclick="goto('candidate_elimination')">1.4 Candidate Elimination</a>
+        <a class="sb-link u1" href="#polynomial_curve" onclick="goto('polynomial_curve')">1.5 Polynomial Curve Fitting</a>
+        <a class="sb-link u1" href="#bayesian_prob" onclick="goto('bayesian_prob')">1.6 Bayesian Probabilities</a>
+        <a class="sb-link u1" href="#gaussian_dist" onclick="goto('gaussian_dist')">1.7 The Gaussian Distribution</a>
+        <a class="sb-link u1" href="#curve_prob" onclick="goto('curve_prob')">1.8 Curve Fitting (Probabilistic)</a>
+        <a class="sb-link u1" href="#bayesian_curve" onclick="goto('bayesian_curve')">1.9 Bayesian Curve Fitting</a>
+      </div>
+    </div>
+    <!-- Unit 2 -->
+    <div class="sb-unit">
+      <div class="sb-unit-hdr u2" onclick="toggleSbUnit(this)">
+        <span class="dot"></span>Unit 2 — Linear Models
+        <svg style="margin-left:auto;width:12px;height:12px;transition:transform .25s" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+      <div class="sb-links">
+        <a class="sb-link u2" href="#linear_regression" onclick="goto('linear_regression')">2.1 Linear Regression</a>
+        <a class="sb-link u2" href="#mle" onclick="goto('mle')">2.2 Maximum Likelihood Estimation</a>
+        <a class="sb-link u2" href="#least_squares" onclick="goto('least_squares')">2.3 Least Squares</a>
+        <a class="sb-link u2" href="#bias_variance" onclick="goto('bias_variance')">2.4 Bias-Variance Decomposition</a>
+        <a class="sb-link u2" href="#linear_classification" onclick="goto('linear_classification')">2.5 Linear Models for Classification</a>
+        <a class="sb-link u2" href="#lda" onclick="goto('lda')">2.6 Linear Discriminant Analysis</a>
+        <a class="sb-link u2" href="#prob_generative" onclick="goto('prob_generative')">2.7 Probabilistic Generative Models</a>
+        <a class="sb-link u2" href="#prob_discriminative" onclick="goto('prob_discriminative')">2.8 Probabilistic Discriminative Models</a>
+      </div>
+    </div>
+    <!-- Unit 3 -->
+    <div class="sb-unit">
+      <div class="sb-unit-hdr u3" onclick="toggleSbUnit(this)">
+        <span class="dot"></span>Unit 3 — Neural & Trees
+        <svg style="margin-left:auto;width:12px;height:12px;transition:transform .25s" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+      <div class="sb-links">
+        <a class="sb-link u3" href="#feedforward" onclick="goto('feedforward')">3.1 Feed-forward Networks</a>
+        <a class="sb-link u3" href="#network_training" onclick="goto('network_training')">3.2 Network Training</a>
+        <a class="sb-link u3" href="#delta_rule" onclick="goto('delta_rule')">3.3 Delta Rule</a>
+        <a class="sb-link u3" href="#gradient_descent" onclick="goto('gradient_descent')">3.4 Gradient Descent</a>
+        <a class="sb-link u3" href="#backprop" onclick="goto('backprop')">3.5 Error Backpropagation</a>
+        <a class="sb-link u3" href="#regularization" onclick="goto('regularization')">3.6 Regularization in NNs</a>
+        <a class="sb-link u3" href="#decision_tree" onclick="goto('decision_tree')">3.7 Decision Tree Learning</a>
+        <a class="sb-link u3" href="#dt_representation" onclick="goto('dt_representation')">3.8 DT Representation</a>
+        <a class="sb-link u3" href="#inductive_bias" onclick="goto('inductive_bias')">3.9 Inductive Bias & Issues</a>
+      </div>
+    </div>
+    <!-- Unit 4 -->
+    <div class="sb-unit">
+      <div class="sb-unit-hdr u4" onclick="toggleSbUnit(this)">
+        <span class="dot"></span>Unit 4 — Kernel & Graphical
+        <svg style="margin-left:auto;width:12px;height:12px;transition:transform .25s" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+      <div class="sb-links">
+        <a class="sb-link u4" href="#kernels" onclick="goto('kernels')">4.1 Constructing Kernels</a>
+        <a class="sb-link u4" href="#rbf_networks" onclick="goto('rbf_networks')">4.2 RBF Networks</a>
+        <a class="sb-link u4" href="#max_margin" onclick="goto('max_margin')">4.3 Maximum Margin Classifiers</a>
+        <a class="sb-link u4" href="#svm" onclick="goto('svm')">4.4 Support Vector Machines</a>
+        <a class="sb-link u4" href="#bayes_theorem" onclick="goto('bayes_theorem')">4.5 Bayes Theorem</a>
+        <a class="sb-link u4" href="#naive_bayes" onclick="goto('naive_bayes')">4.6 Naive Bayes</a>
+        <a class="sb-link u4" href="#bayesian_networks" onclick="goto('bayesian_networks')">4.7 Bayesian Networks</a>
+      </div>
+    </div>
+    <!-- Unit 5 -->
+    <div class="sb-unit">
+      <div class="sb-unit-hdr u5" onclick="toggleSbUnit(this)">
+        <span class="dot"></span>Unit 5 — Unsupervised & RL
+        <svg style="margin-left:auto;width:12px;height:12px;transition:transform .25s" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+      </div>
+      <div class="sb-links">
+        <a class="sb-link u5" href="#similarity" onclick="goto('similarity')">5.1 Similarity & Dissimilarity</a>
+        <a class="sb-link u5" href="#clustering" onclick="goto('clustering')">5.2 Clustering Overview</a>
+        <a class="sb-link u5" href="#kmeans" onclick="goto('kmeans')">5.3 K-Means</a>
+        <a class="sb-link u5" href="#hierarchical" onclick="goto('hierarchical')">5.4 Hierarchical Methods</a>
+        <a class="sb-link u5" href="#rl_intro" onclick="goto('rl_intro')">5.5 Reinforcement Learning</a>
+        <a class="sb-link u5" href="#rl_tasks" onclick="goto('rl_tasks')">5.6 RL Tasks</a>
+        <a class="sb-link u5" href="#q_learning" onclick="goto('q_learning')">5.7 Q-Learning</a>
+      </div>
+    </div>
+  </div>
+  <div id="sb-progress">
+    <div class="lbl" id="prog-lbl">0 / 40 topics read</div>
+    <div id="prog-bar-wrap"><div id="prog-bar"></div></div>
+  </div>
+</nav>
+
+<!-- MAIN -->
+<main>
+<div id="hero">
+  <div class="hero-tag">Anna University · 23Z601</div>
+  <h1>Machine <span>Learning</span></h1>
+  <p class="hero-sub">Complete interactive study guide covering all 5 units — definitions, derivations, algorithms, comparisons, and exam tips.</p>
+  <div class="hero-pills">
+    <span class="hpill u1">Unit 1: Introduction</span>
+    <span class="hpill u2">Unit 2: Linear Models</span>
+    <span class="hpill u3">Unit 3: Neural &amp; Trees</span>
+    <span class="hpill u4">Unit 4: Kernel &amp; Graphical</span>
+    <span class="hpill u5">Unit 5: Unsupervised &amp; RL</span>
+  </div>
+</div>
+<div id="content">
+<!-- ═══════════════════════════════════════ UNIT 1 ═══════════════════════════════════════ -->
+<div class="sec-ban">
+  <span class="sec-num u1">Unit 1</span>
+  <span class="sec-title">Introduction</span>
+  <span class="sec-line"></span>
+</div>
+
+<!-- 1.1 -->
+<div class="topic u1" id="designing_learning">
+  <div class="t-hdr" onclick="openTopic(this)">
+    <span class="t-num">1.1</span>
+    <span class="t-title">Designing a Learning System</span>
+    <span class="t-bdg">Foundations</span>
+    <svg class="t-chev" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+  </div>
+  <div class="t-body">
+    <div class="def u1">A <strong>machine learning system</strong> is a computational model that improves its performance on a task through experience, without being explicitly programmed for every scenario.</div>
+    <p>Machine learning sits at the intersection of computer science, statistics, and domain knowledge. The central idea is that instead of hand-coding rules, we give a system data and let it discover patterns. Tom Mitchell's formal definition states: <em>"A computer program is said to learn from experience E with respect to some class of tasks T and performance measure P, if its performance at tasks in T, as measured by P, improves with experience E."</em></p>
+    <p>Designing a learning system involves several key decisions: what data to use, what representation to employ, which learning algorithm to apply, and how to evaluate the learned model. Each choice has tradeoffs.</p>
+    <h3>Key Components of a Learning System</h3>
+    <div class="g3">
+      <div class="card"><div class="c-lbl">Task (T)</div><div class="c-val">The problem</div><div class="c-desc">E.g., classify email as spam or not spam; predict house prices</div></div>
+      <div class="card"><div class="c-lbl">Experience (E)</div><div class="c-val">Training data</div><div class="c-desc">Labelled examples or unlabelled observations from which the system learns</div></div>
+      <div class="card"><div class="c-lbl">Performance (P)</div><div class="c-val">Metric</div><div class="c-desc">Accuracy, RMSE, F1-score — quantifies how well the task is done</div></div>
+    </div>
+    <h3>Phases of a Learning System</h3>
+    <div class="flow">
+      <span class="fs">Raw Data</span><span class="fa">→</span>
+      <span class="fs">Pre-processing</span><span class="fa">→</span>
+      <span class="fs">Feature Extraction</span><span class="fa">→</span>
+      <span class="fs">Learning Algorithm</span><span class="fa">→</span>
+      <span class="fs">Model</span><span class="fa">→</span>
+      <span class="fs">Evaluation</span><span class="fa">→</span>
+      <span class="fs">Deployment</span>
+    </div>
+    <h3>Types of Machine Learning</h3>
+    <table>
+      <tr><th>Type</th><th>Data</th><th>Goal</th><th>Example</th></tr>
+      <tr><td>Supervised</td><td>Labelled (X, y)</td><td>Learn mapping X→y</td><td>Email spam detection</td></tr>
+      <tr><td>Unsupervised</td><td>Unlabelled (X)</td><td>Discover structure</td><td>Customer segmentation</td></tr>
+      <tr><td>Semi-supervised</td><td>Few labels + many unlabelled</td><td>Leverage both</td><td>Image classification with few labels</td></tr>
+      <tr><td>Reinforcement</td><td>Rewards from environment</td><td>Maximize cumulative reward</td><td>Game-playing agents (AlphaGo)</td></tr>
+    </table>
+    <h3>Well-Posed Learning Problems</h3>
+    <p>A learning problem is <em>well-posed</em> if T, P, and E are clearly defined. Example: <strong>Checkers-playing</strong> — T = play checkers, P = % games won, E = games against itself (self-play used by Samuel's program, 1959).</p>
+    <div class="formula">Well-posed: (T, P, E) all clearly specified
+Example — Handwriting recognition:
+  T = Recognise handwritten characters
+  P = % correctly classified on test set
+  E = Database of handwritten characters with labels</div>
+    <div class="tip">Examiners look for the Mitchell definition quoted precisely: "learn from experience E… task T… performance P." Always give a concrete example and label all three components. Draw the phase diagram (data → preprocessing → features → model → evaluation). Common mistake: confusing the type of learning with the algorithm.</div>
+  </div>
+</div>
+
+<!-- 1.2 -->
+<div class="topic u1" id="concept_learning">
+  <div class="t-hdr" onclick="openTopic(this)">
+    <span class="t-num">1.2</span>
+    <span class="t-title">Concept Learning</span>
+    <span class="t-bdg">Core Theory</span>
+    <svg class="t-chev" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+  </div>
+  <div class="t-body">
+    <div class="def u1"><strong>Concept learning</strong> is the task of inferring a Boolean-valued function from training examples — learning to classify instances as positive or negative based on their attributes.</div>
+    <p>In concept learning, the hypothesis space H is the set of all possible Boolean functions over the instance space X. A <em>hypothesis</em> h : X → {0, 1} classifies each instance. The goal is to find h ∈ H that agrees with all training examples and generalises to unseen ones.</p>
+    <p>Instances are typically represented as attribute-value vectors. A hypothesis constrains each attribute to a specific value, "?" (any value acceptable), or "∅" (no value acceptable — the hypothesis rejects all instances).</p>
+    <h3>EnjoySport — The Running Example</h3>
+    <table>
+      <tr><th>Sky</th><th>AirTemp</th><th>Humidity</th><th>Wind</th><th>Water</th><th>Forecast</th><th>EnjoySport</th></tr>
+      <tr><td>Sunny</td><td>Warm</td><td>Normal</td><td>Strong</td><td>Warm</td><td>Same</td><td>Yes (+)</td></tr>
+      <tr><td>Sunny</td><td>Warm</td><td>High</td><td>Strong</td><td>Warm</td><td>Same</td><td>Yes (+)</td></tr>
+      <tr><td>Rainy</td><td>Cold</td><td>High</td><td>Strong</td><td>Warm</td><td>Change</td><td>No (−)</td></tr>
+      <tr><td>Sunny</td><td>Warm</td><td>High</td><td>Strong</td><td>Cool</td><td>Change</td><td>Yes (+)</td></tr>
+    </table>
+    <h3>Hypothesis Ordering: General-to-Specific</h3>
+    <p>A hypothesis h<sub>j</sub> is <em>more general than or equal to</em> h<sub>k</sub> (written h<sub>j</sub> ≥<sub>g</sub> h<sub>k</sub>) if every instance classified positive by h<sub>k</sub> is also classified positive by h<sub>j</sub>. The most general hypothesis is <span class="mono">(?,?,?,?,?,?)</span> (accepts everything); the most specific is <span class="mono">(∅,∅,∅,∅,∅,∅)</span> (accepts nothing).</p>
+    <div class="formula">General-to-Specific ordering:
+  h_j ≥_g h_k  iff  {x: h_k(x)=1} ⊆ {x: h_j(x)=1}
+
+Maximally specific hypothesis: ∅ (null, rejects all)
+Maximally general hypothesis:  ? (accepts all instances)</div>
+    <div class="tip">Examiners expect you to know the EnjoySport dataset and draw the general-to-specific lattice. Key contrast: Find-S finds the most specific consistent hypothesis; Candidate Elimination maintains both boundaries. Always state what "consistent" means: h is consistent with D if h(x)=c(x) for all (x,c(x)) in D.</div>
+  </div>
+</div>
+
+<!-- 1.3 -->
+<div class="topic u1" id="find_s">
+  <div class="t-hdr" onclick="openTopic(this)">
+    <span class="t-num">1.3</span>
+    <span class="t-title">Find-S Algorithm</span>
+    <span class="t-bdg">Algorithm</span>
+    <svg class="t-chev" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+  </div>
+  <div class="t-body">
+    <div class="def u1">The <strong>Find-S algorithm</strong> finds the maximally specific hypothesis consistent with all positive training examples, ignoring all negative examples.</div>
+    <p>Find-S begins with the most specific hypothesis (∅ for all attributes) and generalises it just enough to cover each positive example encountered. Negative examples are completely ignored — a key limitation. The algorithm assumes the target concept is in H and that training data is noise-free.</p>
+    <h3>Algorithm Pseudocode</h3>
+    <div class="formula">FIND-S Algorithm:
+1. Initialise h ← most specific hypothesis: (∅, ∅, ∅, ∅, ∅, ∅)
+2. For each POSITIVE training instance x:
+     For each attribute a_i:
+       If h[a_i] == ∅:          h[a_i] ← x[a_i]      (start specific)
+       Elif h[a_i] != x[a_i]:   h[a_i] ← "?"          (generalise)
+       Else:                     h[a_i] unchanged
+3. Return h</div>
+    <h3>Trace on EnjoySport</h3>
+    <table>
+      <tr><th>Step</th><th>Instance</th><th>Action</th><th>Hypothesis h</th></tr>
+      <tr><td>Init</td><td>—</td><td>Start most specific</td><td>(∅,∅,∅,∅,∅,∅)</td></tr>
+      <tr><td>x1 (+)</td><td>Sunny,Warm,Normal,Strong,Warm,Same</td><td>Generalise all ∅→value</td><td>(Sunny,Warm,Normal,Strong,Warm,Same)</td></tr>
+      <tr><td>x2 (+)</td><td>Sunny,Warm,High,Strong,Warm,Same</td><td>Humidity differs → ?</td><td>(Sunny,Warm,?,Strong,Warm,Same)</td></tr>
+      <tr><td>x3 (−)</td><td>Rainy,Cold,High,Strong,Warm,Change</td><td>Negative → ignore</td><td>(Sunny,Warm,?,Strong,Warm,Same)</td></tr>
+      <tr><td>x4 (+)</td><td>Sunny,Warm,High,Strong,Cool,Change</td><td>Water,Forecast differ → ?</td><td>(Sunny,Warm,?,Strong,?,?)</td></tr>
+    </table>
+    <p>Final hypothesis: <span class="mono">(Sunny, Warm, ?, Strong, ?, ?)</span></p>
+    <h3>Limitations of Find-S</h3>
+    <div class="g2">
+      <div class="card"><div class="c-lbl">Problem 1</div><div class="c-val">Ignores negatives</div><div class="c-desc">Cannot detect inconsistency caused by noisy negative examples</div></div>
+      <div class="card"><div class="c-lbl">Problem 2</div><div class="c-val">Single hypothesis</div><div class="c-desc">Returns only one consistent hypothesis; cannot quantify uncertainty</div></div>
+      <div class="card"><div class="c-lbl">Problem 3</div><div class="c-val">No justification</div><div class="c-desc">Why prefer most specific? There may be many maximally specific hypotheses</div></div>
+      <div class="card"><div class="c-lbl">Problem 4</div><div class="c-val">Assumes noise-free</div><div class="c-desc">One mislabelled positive example can make h overly general</div></div>
+    </div>
+    <div class="tip">Examiners love a full trace of Find-S. Memorise the four steps and the EnjoySport trace. Key terms: "most specific consistent hypothesis", "positive examples only". Always contrast with Candidate Elimination which also uses negatives. Common mistake: applying Find-S to negative examples.</div>
+  </div>
+</div>
+
+<!-- 1.4 -->
+<div class="topic u1" id="candidate_elimination">
+  <div class="t-hdr" onclick="openTopic(this)">
+    <span class="t-num">1.4</span>
+    <span class="t-title">Candidate Elimination Algorithm</span>
+    <span class="t-bdg">Algorithm</span>
+    <svg class="t-chev" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+  </div>
+  <div class="t-body">
+    <div class="def u1">The <strong>Candidate Elimination algorithm</strong> maintains the entire <em>version space</em> — the set of all hypotheses consistent with training data — represented compactly by a general boundary G and a specific boundary S.</div>
+    <p>Rather than returning one hypothesis, Candidate Elimination maintains two boundaries: S (most specific consistent hypotheses) and G (most general consistent hypotheses). All hypotheses between S and G form the version space — the set of hypotheses consistent with all seen training examples.</p>
+    <h3>Algorithm Pseudocode</h3>
+    <div class="formula">CANDIDATE-ELIMINATION:
+Initialise:
+  G ← { (?,?,?,?,?,?) }     // most general
+  S ← { (∅,∅,∅,∅,∅,∅) }   // most specific
+
+For each training example d = (x, c(x)):
+  IF d is POSITIVE:
+    Remove from G any h inconsistent with d
+    For each s in S inconsistent with d:
+      Remove s from S
+      Add to S all minimal generalisations h of s such that:
+        (i)  h is consistent with d
+        (ii) some member of G is more general than h
+      Remove from S any h more general than another in S
+
+  IF d is NEGATIVE:
+    Remove from S any h inconsistent with d
+    For each g in G inconsistent with d:
+      Remove g from G
+      Add to G all minimal specialisations h of g such that:
+        (i)  h is consistent with d
+        (ii) some member of S is more specific than h
+      Remove from G any h more specific than another in G</div>
+    <h3>Version Space</h3>
+    <p>The version space VS<sub>H,D</sub> is the subset of hypotheses in H consistent with all examples in D. It is bounded by S (most specific boundary) and G (most general boundary). Any hypothesis between S and G is in the version space.</p>
+    <div class="formula">VS_{H,D} = { h ∈ H : ∀(x,c(x)) ∈ D, h(x) = c(x) }
+                   = { h : ∃s∈S, ∃g∈G such that g ≥_g h ≥_g s }</div>
+    <h3>Convergence</h3>
+    <table>
+      <tr><th>Condition</th><th>Implication</th></tr>
+      <tr><td>S = G (single hypothesis)</td><td>Concept identified uniquely</td></tr>
+      <tr><td>S or G = ∅</td><td>No consistent hypothesis exists (noisy data or H insufficient)</td></tr>
+      <tr><td>S ≠ G</td><td>Ambiguity remains; need more data</td></tr>
+    </table>
+    <h3>Trace on EnjoySport (S boundary)</h3>
+    <table>
+      <tr><th>Example</th><th>S boundary after update</th><th>G boundary after update</th></tr>
+      <tr><td>x1 (+)</td><td>{(Sunny,Warm,Normal,Strong,Warm,Same)}</td><td>{(?,?,?,?,?,?)}</td></tr>
+      <tr><td>x2 (+)</td><td>{(Sunny,Warm,?,Strong,Warm,Same)}</td><td>{(?,?,?,?,?,?)}</td></tr>
+      <tr><td>x3 (−)</td><td>{(Sunny,Warm,?,Strong,Warm,Same)}</td><td>{(Sunny,?,?,?,?,?),(?,Warm,?,?,?,?),(?,?,?,?,Warm,?),(?,?,?,?,?,Same)}</td></tr>
+      <tr><td>x4 (+)</td><td>{(Sunny,Warm,?,Strong,?,?)}</td><td>{(Sunny,?,?,?,?,?),(?,Warm,?,?,?,?)}</td></tr>
+    </table>
+    <div class="tip">Examiners want the full S and G trace plus the definition of version space. Contrast: Find-S returns max-specific; CE maintains full version space. Key insight: CE outputs all consistent hypotheses implicitly. Common error: not updating G on negative examples and S on positive examples — the opposite is wrong.</div>
+  </div>
+</div>
+
+<!-- 1.5 -->
+<div class="topic u1" id="polynomial_curve">
+  <div class="t-hdr" onclick="openTopic(this)">
+    <span class="t-num">1.5</span>
+    <span class="t-title">Polynomial Curve Fitting</span>
+    <span class="t-bdg">Regression</span>
+    <svg class="t-chev" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+  </div>
+  <div class="t-body">
+    <div class="def u1"><strong>Polynomial curve fitting</strong> fits a polynomial function of degree M to observed data points by minimising the sum of squared errors between predictions and targets.</div>
+    <p>Given N observations {x_n, t_n}, we fit a polynomial y(x, w) = Σ<sub>j=0</sub><sup>M</sup> w<sub>j</sub>x<sup>j</sup> parameterised by weight vector w. The order M controls model complexity and represents the key bias-variance tradeoff: low M → underfitting; high M → overfitting.</p>
+    <h3>Error Function</h3>
+    <div class="formula">Polynomial model:
+  y(x, w) = w₀ + w₁x + w₂x² + ... + w_M x^M
+           = Σ_{j=0}^{M} w_j x^j
+
+Sum-of-Squares Error (SSE):
+  E(w) = (1/2) Σ_{n=1}^{N} { y(x_n, w) - t_n }²
+
+Minimise E(w) w.r.t. w → closed-form solution (Normal Equations):
+  w* = (Φᵀ Φ)⁻¹ Φᵀ t
+
+where Φ is the design matrix: Φ_{nj} = x_n^j</div>
+    <h3>Effect of Polynomial Degree M</h3>
+    <table>
+      <tr><th>M</th><th>Behaviour</th><th>Train Error</th><th>Test Error</th><th>Term</th></tr>
+      <tr><td>0</td><td>Constant (horizontal line)</td><td>High</td><td>High</td><td>Underfitting</td></tr>
+      <tr><td>1</td><td>Linear fit</td><td>Moderate</td><td>Moderate</td><td>Underfitting</td></tr>
+      <tr><td>3</td><td>Good fit (BISHOP example)</td><td>Low</td><td>Low</td><td>Good</td></tr>
+      <tr><td>9 (= N-1)</td><td>Passes through all points</td><td>0</td><td>Very High</td><td>Overfitting</td></tr>
+    </table>
+    <h3>Overfitting and Regularisation</h3>
+    <p>With M = N−1, the polynomial passes exactly through all training points (E = 0), but wildly oscillates between them. Large coefficients are a hallmark of overfitting. Adding a regularisation term penalises large weights:</p>
+    <div class="formula">Regularised Error:
+  Ẽ(w) = E(w) + (λ/2)||w||²
+       = (1/2) Σ_{n}(y(x_n,w) - t_n)² + (λ/2) Σ_j w_j²
+
+λ → 0: no regularisation (can overfit)
+λ → ∞: heavy shrinkage (can underfit)
+Optimal λ: found via cross-validation</div>
+    <div class="tip">Know the design matrix Φ formula and the normal equation w* = (ΦᵀΦ)⁻¹Φᵀt. Draw the M=0, M=1, M=3, M=9 curves and explain overfitting. Mention that regularisation (ridge) controls overfitting. Common mistake: confusing degree M with number of parameters (M+1 parameters for degree M).</div>
+  </div>
+</div>
+
+<!-- 1.6 -->
+<div class="topic u1" id="bayesian_prob">
+  <div class="t-hdr" onclick="openTopic(this)">
+    <span class="t-num">1.6</span>
+    <span class="t-title">Bayesian Probabilities</span>
+    <span class="t-bdg">Probability Theory</span>
+    <svg class="t-chev" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+  </div>
+  <div class="t-body">
+    <div class="def u1"><strong>Bayesian probability</strong> treats probability as a degree of belief, updated from prior knowledge via Bayes' theorem when new data is observed.</div>
+    <p>The frequentist interpretation treats probability as a limiting frequency of events. The Bayesian interpretation allows probability to represent uncertainty about parameters — even for non-repeatable events. In ML, we assign a prior distribution p(w) over model parameters, observe data D, and compute the posterior p(w|D) via Bayes' theorem.</p>
+    <h3>Bayes' Theorem</h3>
+    <div class="formula">Bayes' Theorem:
+  P(w | D) = P(D | w) · P(w) / P(D)
+
+  Posterior ∝ Likelihood × Prior
+
+  P(w)   = Prior  : belief about w BEFORE seeing data
+  P(D|w) = Likelihood : probability of data given parameters w
+  P(D)   = Evidence (normalisation constant)
+  P(w|D) = Posterior : updated belief AFTER seeing data
+
+Normalisation:
+  P(D) = ∫ P(D|w) P(w) dw</div>
+    <h3>Sum and Product Rules</h3>
+    <div class="formula">Sum Rule:  p(X) = Σ_Y p(X,Y)             (marginalisation)
+Product Rule: p(X,Y) = p(Y|X) · p(X)    (chain rule)
+Independence: p(X,Y) = p(X)·p(Y)  iff  X⊥Y</div>
+    <h3>Frequentist vs. Bayesian</h3>
+    <table>
+      <tr><th>Aspect</th><th>Frequentist</th><th>Bayesian</th></tr>
+      <tr><td>Probability</td><td>Long-run frequency</td><td>Degree of belief</td></tr>
+      <tr><td>Parameters</td><td>Fixed unknown constants</td><td>Random variables with distributions</td></tr>
+      <tr><td>Inference</td><td>Maximum Likelihood</td><td>Posterior distribution</td></tr>
+      <tr><td>Prior</td><td>Not used</td><td>Encodes domain knowledge</td></tr>
+      <tr><td>Result</td><td>Point estimate</td><td>Full distribution over parameters</td></tr>
+    </table>
+    <div class="tip">Memorise the Bayes' theorem formula and the four terms: prior, likelihood, evidence, posterior. The classic examiner question: "What is posterior proportional to?" Answer: Likelihood × Prior. Draw the comparison table. Know sum and product rules.</div>
+  </div>
+</div>
+
+<!-- 1.7 -->
+<div class="topic u1" id="gaussian_dist">
+  <div class="t-hdr" onclick="openTopic(this)">
+    <span class="t-num">1.7</span>
+    <span class="t-title">The Gaussian Distribution</span>
+    <span class="t-bdg">Probability</span>
+    <svg class="t-chev" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+  </div>
+  <div class="t-body">
+    <div class="def u1">The <strong>Gaussian (Normal) distribution</strong> N(x; μ, σ²) is a bell-shaped probability density fully characterised by its mean μ and variance σ², and is central to ML due to the Central Limit Theorem.</div>
+    <p>The Gaussian is the most widely used distribution in machine learning. It appears naturally as the limiting distribution of sums of independent random variables (CLT), makes analytic computation tractable, and is the maximum-entropy distribution for a given mean and variance.</p>
+    <h3>Univariate Gaussian</h3>
+    <div class="formula">Univariate Gaussian:
+  N(x; μ, σ²) = (1/√(2πσ²)) · exp( -(x-μ)²/(2σ²) )
+
+Parameters:
+  μ  = mean (location parameter)
+  σ² = variance (scale parameter)
+  σ  = standard deviation
+  precision β = 1/σ²
+
+Properties:
+  E[x] = μ
+  Var[x] = σ²
+  Mode = μ = Median = Mean  (symmetric, unimodal)</div>
+    <h3>Multivariate Gaussian</h3>
+    <div class="formula">D-dimensional Gaussian:
+  N(x; μ, Σ) = (1/((2π)^(D/2)|Σ|^(1/2))) · exp( -(1/2)(x-μ)ᵀΣ⁻¹(x-μ) )
+
+  μ ∈ ℝᴰ   = mean vector
+  Σ ∈ ℝᴰˣᴰ = covariance matrix (symmetric, positive semi-definite)
+  |Σ|       = determinant of Σ
+  (x-μ)ᵀΣ⁻¹(x-μ) = Mahalanobis distance squared</div>
+    <h3>MLE for Gaussian Parameters</h3>
+    <div class="formula">Given data {x₁,...,x_N} i.i.d. from N(μ,σ²):
+Log-likelihood:
+  ln p(X|μ,σ²) = -(N/2)ln(2π) - (N/2)ln(σ²) - (1/(2σ²)) Σ(xₙ-μ)²
+
+MLE solutions:
+  μ_ML  = (1/N) Σ xₙ          (sample mean — unbiased)
+  σ²_ML = (1/N) Σ (xₙ-μ_ML)² (sample variance — biased!)
+
+Unbiased variance estimate:
+  s² = (1/(N-1)) Σ (xₙ-μ_ML)²</div>
+    <table>
+      <tr><th>Property</th><th>Value</th></tr>
+      <tr><td>68-95-99.7 Rule</td><td>68% within ±1σ, 95% within ±2σ, 99.7% within ±3σ</td></tr>
+      <tr><td>MLE of mean</td><td>Unbiased</td></tr>
+      <tr><td>MLE of variance</td><td>Biased (divides by N, not N−1)</td></tr>
+      <tr><td>Entropy</td><td>(1/2)ln(2πeσ²) — maximum for given variance</td></tr>
+    </table>
+    <div class="tip">Know both the univariate and multivariate forms. Examiners ask: "Is MLE variance biased?" — Yes, it underestimates. The correction is N/(N-1). Also know the log-likelihood form because it's used in parameter estimation throughout the course.</div>
+  </div>
+</div>
+
+<!-- 1.8 -->
+<div class="topic u1" id="curve_prob">
+  <div class="t-hdr" onclick="openTopic(this)">
+    <span class="t-num">1.8</span>
+    <span class="t-title">Curve Fitting — Probabilistic Perspective</span>
+    <span class="t-bdg">Probabilistic ML</span>
+    <svg class="t-chev" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+  </div>
+  <div class="t-body">
+    <div class="def u1">The <strong>probabilistic perspective on curve fitting</strong> models the target variable as Gaussian noise around the true function, turning regression into maximum likelihood estimation of parameters.</div>
+    <p>Instead of minimising squared error as an arbitrary criterion, we model the data generation process: each target t_n is the true polynomial value y(x_n, w) corrupted by additive Gaussian noise with precision β. Under this model, minimising squared error is equivalent to maximising the likelihood.</p>
+    <h3>Probabilistic Model</h3>
+    <div class="formula">Likelihood model:
+  p(t | x, w, β) = N(t ; y(x,w), β⁻¹)
+                  = √(β/2π) · exp( -β/2 · (t - y(x,w))² )
+
+Assuming N i.i.d. observations:
+  p(t | X, w, β) = Π_{n=1}^{N} N(t_n ; y(x_n,w), β⁻¹)
+
+Log-likelihood:
+  ln p = (N/2)ln β - (N/2)ln(2π) - β · E(w)
+
+  where E(w) = (1/2) Σ (y(x_n,w) - t_n)²
+
+Maximising ln p w.r.t. w ≡ Minimising E(w) ← SSE criterion!</div>
+    <h3>MLE for β (noise precision)</h3>
+    <div class="formula">∂ ln p / ∂β = 0  →  1/β_ML = (1/N) Σ (y(x_n, w_ML) - t_n)²
+
+β_ML gives the noise variance = mean squared residual</div>
+    <h3>Predictive Distribution</h3>
+    <div class="formula">After finding w_ML and β_ML:
+  p(t | x, w_ML, β_ML) = N(t ; y(x, w_ML), β_ML⁻¹)
+
+This gives POINT PREDICTION with uncertainty quantification:
+  Mean prediction: y(x, w_ML)
+  Variance:        β_ML⁻¹  (noise level)</div>
+    <div class="tip">Key insight: minimising SSE ≡ maximising Gaussian likelihood. Examiners ask for this equivalence derivation. Show that the log-likelihood = constant − β·E(w), so maximising log-likelihood = minimising E(w). Also know that β_ML = inverse of mean squared residual.</div>
+  </div>
+</div>
+
+<!-- 1.9 -->
+<div class="topic u1" id="bayesian_curve">
+  <div class="t-hdr" onclick="openTopic(this)">
+    <span class="t-num">1.9</span>
+    <span class="t-title">Bayesian Curve Fitting</span>
+    <span class="t-bdg">Bayesian ML</span>
+    <svg class="t-chev" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+  </div>
+  <div class="t-body">
+    <div class="def u1"><strong>Bayesian curve fitting</strong> places a prior distribution over model weights and computes the full posterior distribution, enabling principled prediction with uncertainty estimates that avoid overfitting.</div>
+    <p>Instead of a point estimate w_ML, Bayesian fitting maintains a distribution over w. Predictions integrate over all possible w values weighted by the posterior — this is <em>marginalisation</em>. The result is a predictive distribution, not just a single curve, providing built-in uncertainty quantification and natural regularisation.</p>
+    <h3>Bayesian Setup</h3>
+    <div class="formula">Prior over weights:
+  p(w | α) = N(w ; 0, α⁻¹ I)  where α = precision of prior
+
+Likelihood (same as probabilistic perspective):
+  p(t | X, w, β) = Π N(t_n ; y(x_n,w), β⁻¹)
+
+Posterior (by Bayes' theorem):
+  p(w | t, X, α, β) ∝ p(t | X, w, β) · p(w | α)
+
+For linear model, posterior is Gaussian:
+  p(w | t) = N(w ; m_N, S_N)
+  S_N⁻¹ = α I + β Φᵀ Φ
+  m_N   = β S_N Φᵀ t</div>
+    <h3>Predictive Distribution</h3>
+    <div class="formula">Predictive distribution (integrate out w):
+  p(t* | x*, t, α, β) = ∫ p(t* | x*, w, β) p(w | t, α, β) dw
+                       = N(t* ; m_N^T φ(x*), σ²(x*))
+
+where:
+  σ²(x*) = 1/β + φ(x*)ᵀ S_N φ(x*)
+  ↑ noise   ↑ uncertainty in w (reduces with more data)</div>
+    <h3>MLE vs MAP vs Bayesian</h3>
+    <table>
+      <tr><th>Method</th><th>What it returns</th><th>Regularisation</th><th>Uncertainty</th></tr>
+      <tr><td>MLE</td><td>Point estimate w_ML</td><td>None (prone to overfit)</td><td>No</td></tr>
+      <tr><td>MAP</td><td>Point estimate w_MAP (mode of posterior)</td><td>Yes (≡ L2 regularisation)</td><td>No</td></tr>
+      <tr><td>Full Bayesian</td><td>Posterior distribution p(w|D)</td><td>Yes (implicit)</td><td>Yes (full predictive variance)</td></tr>
+    </table>
+    <p><strong>MAP as regularised MLE:</strong> Maximising the posterior (MAP) with a Gaussian prior is equivalent to MLE with L2 regularisation (ridge regression). The regularisation parameter λ = α/β.</p>
+    <div class="formula">MAP estimate:
+  w_MAP = argmax_w [ln p(w|t)] = argmin_w [β E(w) + α/2 ||w||²]
+  → This is exactly ridge regression with λ = α/β!</div>
+    <div class="tip">Examiners ask: "How does Bayesian differ from MLE/MAP?" — MLE gives point estimate; MAP adds prior (= regularisation); full Bayesian gives a distribution (= predictive variance). Show that MAP = ridge regression. Know S_N and m_N formulas. The predictive variance has two terms: noise (1/β) + weight uncertainty (φᵀS_Nφ).</div>
+  </div>
+</div>
+<!-- ═══════════════════════════════════════ UNIT 2 ═══════════════════════════════════════ -->
+<div class="sec-ban">
+  <span class="sec-num u2">Unit 2</span>
+  <span class="sec-title">Linear Models</span>
+  <span class="sec-line"></span>
+</div>
+
+<!-- 2.1 -->
+<div class="topic u2" id="linear_regression">
+  <div class="t-hdr" onclick="openTopic(this)">
+    <span class="t-num">2.1</span>
+    <span class="t-title">Linear Regression Models</span>
+    <span class="t-bdg">Core Model</span>
+    <svg class="t-chev" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+  </div>
+  <div class="t-body">
+    <div class="def u2"><strong>Linear regression</strong> models the relationship between input features and a continuous target as a weighted linear combination of basis functions, optimised by minimising sum-of-squared errors.</div>
+    <p>Linear regression is the foundational supervised learning algorithm for continuous-valued prediction. Despite its name, "linear" refers to linearity in the <em>parameters</em> w, not necessarily in the inputs x. By using nonlinear basis functions φ(x), we can fit complex curves while keeping the model linear in parameters.</p>
+    <h3>Model Formulation</h3>
+    <div class="formula">Linear Regression Model:
+  y(x, w) = w₀ + Σ_{j=1}^{M-1} w_j φ_j(x)
+           = wᵀ φ(x)
+
+where:
+  w = (w₀, w₁, ..., w_{M-1})ᵀ  — weight vector (M params)
+  φ(x) = (φ₀(x), ..., φ_{M-1}(x))ᵀ  — basis functions
+  φ₀(x) = 1  (bias term / intercept)
+
+Common basis functions:
+  Polynomial: φ_j(x) = x^j
+  Gaussian:   φ_j(x) = exp(-(x-μ_j)²/(2s²))
+  Sigmoidal:  φ_j(x) = σ((x-μ_j)/s)</div>
+    <h3>Normal Equations (Closed-form solution)</h3>
+    <div class="formula">Design Matrix Φ (N×M):
+  Φ_{nj} = φ_j(x_n)
+
+Sum-of-Squares Error:
+  E(w) = (1/2) ||Φw - t||²
+
+Setting ∇E = 0:
+  ΦᵀΦ w = Φᵀ t
+
+Normal Equations → Optimal weights:
+  w* = (ΦᵀΦ)⁻¹ Φᵀ t = Φ† t
+
+where Φ† = (ΦᵀΦ)⁻¹Φᵀ is the Moore-Penrose pseudo-inverse</div>
+    <h3>Comparison of Regression Types</h3>
+    <table>
+      <tr><th>Type</th><th>Model</th><th>Basis φ</th><th>Use case</th></tr>
+      <tr><td>Simple linear</td><td>y = w₀ + w₁x</td><td>x</td><td>1-input linear relationship</td></tr>
+      <tr><td>Multiple linear</td><td>y = w₀ + Σwⱼxⱼ</td><td>xⱼ</td><td>Multi-input prediction</td></tr>
+      <tr><td>Polynomial</td><td>y = Σwⱼx^j</td><td>x^j</td><td>Nonlinear 1D curves</td></tr>
+      <tr><td>RBF regression</td><td>y = Σwⱼexp(...)</td><td>Gaussians</td><td>Local approximations</td></tr>
+    </table>
+    <div class="tip">Memorise the Normal Equations: w* = (ΦᵀΦ)⁻¹Φᵀt. Know the design matrix Φ structure. When examiners ask for the derivation, set ∇_w E(w) = Φᵀ(Φw−t) = 0. Common error: forgetting the bias term φ₀ = 1.</div>
+  </div>
+</div>
+
+<!-- 2.2 -->
+<div class="topic u2" id="mle">
+  <div class="t-hdr" onclick="openTopic(this)">
+    <span class="t-num">2.2</span>
+    <span class="t-title">Maximum Likelihood Estimation</span>
+    <span class="t-bdg">Estimation</span>
+    <svg class="t-chev" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+  </div>
+  <div class="t-body">
+    <div class="def u2"><strong>Maximum Likelihood Estimation (MLE)</strong> finds the parameter values that maximise the probability (likelihood) of the observed data under the assumed model.</div>
+    <p>MLE is a general parameter estimation framework: given data D = {x₁,...,xₙ} assumed i.i.d. from p(x|θ), we find θ_ML = argmax_θ p(D|θ). Because the logarithm is monotonic, we maximise the log-likelihood, which converts products into sums.</p>
+    <h3>MLE Procedure</h3>
+    <div class="flow">
+      <span class="fs">Specify model p(x|θ)</span><span class="fa">→</span>
+      <span class="fs">Write Likelihood L(θ)</span><span class="fa">→</span>
+      <span class="fs">Take log → ℓ(θ)</span><span class="fa">→</span>
+      <span class="fs">Differentiate ∂ℓ/∂θ=0</span><span class="fa">→</span>
+      <span class="fs">Solve for θ_ML</span>
+    </div>
+    <div class="formula">Likelihood (i.i.d. assumption):
+  L(θ) = p(D|θ) = Π_{n=1}^{N} p(x_n | θ)
+
+Log-likelihood (numerically stable):
+  ℓ(θ) = ln L(θ) = Σ_{n=1}^{N} ln p(x_n | θ)
+
+MLE:
+  θ_ML = argmax_θ ℓ(θ)
+  Condition: ∂ℓ/∂θ = 0  (set gradient to zero)</div>
+    <h3>MLE for Gaussian — Full Derivation</h3>
+    <div class="formula">Model: x_n ~ N(μ, σ²)
+Log-likelihood:
+  ℓ(μ,σ²) = -(N/2)ln(2π) - (N/2)ln(σ²) - (1/2σ²) Σ(x_n - μ)²
+
+∂ℓ/∂μ = 0  →  μ_ML = (1/N) Σ x_n     (sample mean)
+∂ℓ/∂σ² = 0 →  σ²_ML = (1/N) Σ(x_n - μ_ML)²  (biased variance)</div>
+    <h3>Properties of MLE</h3>
+    <table>
+      <tr><th>Property</th><th>Description</th></tr>
+      <tr><td>Consistency</td><td>θ_ML → θ_true as N→∞</td></tr>
+      <tr><td>Asymptotic normality</td><td>θ_ML approximately Gaussian for large N</td></tr>
+      <tr><td>Efficiency</td><td>Achieves Cramér-Rao lower bound asymptotically</td></tr>
+      <tr><td>Invariance</td><td>MLE of f(θ) is f(θ_ML)</td></tr>
+      <tr><td>Bias</td><td>Can be biased for small samples (e.g., variance MLE)</td></tr>
+    </table>
+    <div class="tip">MLE = maximise log-likelihood. For Gaussian data → minimise SSE. Key exam: derive μ_ML and σ²_ML from the Gaussian log-likelihood. Note σ²_ML is biased (divides by N, not N−1). Contrast MLE (no prior) vs MAP (with prior).</div>
+  </div>
+</div>
+
+<!-- 2.3 -->
+<div class="topic u2" id="least_squares">
+  <div class="t-hdr" onclick="openTopic(this)">
+    <span class="t-num">2.3</span>
+    <span class="t-title">Least Squares</span>
+    <span class="t-bdg">Optimisation</span>
+    <svg class="t-chev" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+  </div>
+  <div class="t-body">
+    <div class="def u2">The <strong>least squares</strong> method finds model parameters by minimising the sum of squared differences between predicted and observed values.</div>
+    <p>Least squares (LS) is both a computational method (minimise SSE) and — when data has Gaussian noise — a statistically principled method (equivalent to MLE). It produces the Best Linear Unbiased Estimator (BLUE) under the Gauss-Markov conditions.</p>
+    <h3>Ordinary Least Squares (OLS)</h3>
+    <div class="formula">Objective:
+  E(w) = (1/2) Σ_{n=1}^{N} (t_n - y(x_n, w))²
+       = (1/2) (t - Φw)ᵀ (t - Φw)
+
+Gradient:
+  ∇_w E = Φᵀ(Φw - t) = 0
+
+Solution (Normal Equations):
+  w_OLS = (ΦᵀΦ)⁻¹ Φᵀ t
+
+Fitted values: ŷ = Φw_OLS = Φ(ΦᵀΦ)⁻¹Φᵀ t = H t
+Hat matrix: H = Φ(ΦᵀΦ)⁻¹Φᵀ  (projection onto column space of Φ)</div>
+    <h3>Ridge Regression (Regularised Least Squares)</h3>
+    <div class="formula">Regularised Objective (L2 penalty):
+  Ẽ(w) = (1/2)(t - Φw)ᵀ(t - Φw) + (λ/2)wᵀw
+
+Gradient = 0:
+  (ΦᵀΦ + λI)w = Φᵀt
+
+Ridge solution:
+  w_Ridge = (ΦᵀΦ + λI)⁻¹ Φᵀ t
+
+λ → 0: recovers OLS
+λ → ∞: w → 0 (all weights shrink to zero)</div>
+    <h3>Lasso (L1 Regularisation)</h3>
+    <div class="formula">Lasso objective:
+  Ẽ(w) = (1/2)||t - Φw||² + λ||w||₁
+  where ||w||₁ = Σ|w_j|
+
+No closed-form solution; solved iteratively.
+Effect: induces SPARSITY (many w_j = exactly 0)</div>
+    <table>
+      <tr><th>Method</th><th>Penalty</th><th>Solution</th><th>Effect</th></tr>
+      <tr><td>OLS</td><td>None</td><td>Closed-form</td><td>Unbiased, can overfit</td></tr>
+      <tr><td>Ridge</td><td>λ||w||²</td><td>Closed-form</td><td>Shrinks all weights</td></tr>
+      <tr><td>Lasso</td><td>λ||w||₁</td><td>Iterative</td><td>Sparsity, feature selection</td></tr>
+      <tr><td>Elastic Net</td><td>λ₁||w||₁+λ₂||w||²</td><td>Iterative</td><td>Ridge+Lasso benefits</td></tr>
+    </table>
+    <div class="tip">Know all three: OLS, Ridge, Lasso. Key formulas: w_OLS = (ΦᵀΦ)⁻¹Φᵀt; w_Ridge = (ΦᵀΦ+λI)⁻¹Φᵀt. The λI term ensures invertibility (solves ill-conditioning). Lasso → sparsity; Ridge → uniform shrinkage. Common exam Q: "What is the hat matrix?" H = Φ(ΦᵀΦ)⁻¹Φᵀ, an orthogonal projector.</div>
+  </div>
+</div>
+
+<!-- 2.4 -->
+<div class="topic u2" id="bias_variance">
+  <div class="t-hdr" onclick="openTopic(this)">
+    <span class="t-num">2.4</span>
+    <span class="t-title">Bias-Variance Decomposition</span>
+    <span class="t-bdg">Model Analysis</span>
+    <svg class="t-chev" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+  </div>
+  <div class="t-body">
+    <div class="def u2">The <strong>bias-variance decomposition</strong> shows that the expected generalisation error equals the squared bias plus variance plus irreducible noise, quantifying the fundamental tradeoff in model complexity.</div>
+    <p>For a regression model, the expected squared loss on new data decomposes into three terms. Bias measures systematic error — how far the average prediction is from the truth. Variance measures sensitivity to training data fluctuations. Noise is irreducible (inherent in the data). Increasing model complexity reduces bias but increases variance.</p>
+    <h3>Decomposition Formula</h3>
+    <div class="formula">Expected Loss = Bias² + Variance + Noise
+
+More precisely, for model prediction h(x) of true function f(x):
+
+  E[(h(x) - f(x))²] = (E[h(x)] - f(x))² + E[(h(x) - E[h(x)])²] + σ²_noise
+                     = Bias²(h)           + Variance(h)            + σ²_noise
+
+Definitions:
+  Bias(h)     = E[h(x)] - f(x)        : average deviation from truth
+  Variance(h) = E[(h(x) - E[h(x)])²]  : sensitivity to training data
+  σ²_noise    = E[(t - f(x))²]        : irreducible noise in labels</div>
+    <h3>The Tradeoff</h3>
+    <table>
+      <tr><th>Model Complexity</th><th>Bias</th><th>Variance</th><th>Error</th><th>Condition</th></tr>
+      <tr><td>Very Low (simple)</td><td>High</td><td>Low</td><td>High</td><td>Underfitting</td></tr>
+      <tr><td>Optimal</td><td>Medium</td><td>Medium</td><td>Minimum</td><td>Good generalisation</td></tr>
+      <tr><td>Very High (complex)</td><td>Low</td><td>High</td><td>High</td><td>Overfitting</td></tr>
+    </table>
+    <h3>Regularisation Effect</h3>
+    <div class="formula">Regularisation (λ) shifts the tradeoff:
+  λ=0   : Low bias, High variance (MLE, overfit)
+  λ→∞  : High bias, Low variance (constant prediction)
+  Optimal λ: minimise total expected loss on validation set
+
+Cross-validation: split data into train/validation sets
+  to empirically select optimal λ (or polynomial degree M)</div>
+    <h3>Visual Intuition (with polynomial M)</h3>
+    <div class="g3">
+      <div class="card"><div class="c-lbl">M=1 (underfitting)</div><div class="c-val">High Bias</div><div class="c-desc">Straight line can't capture nonlinear truth; consistently wrong prediction regardless of training set</div></div>
+      <div class="card"><div class="c-lbl">M=3–4 (good)</div><div class="c-val">Balanced</div><div class="c-desc">Captures true structure; stable across different training sets; low test error</div></div>
+      <div class="card"><div class="c-lbl">M=9 (overfitting)</div><div class="c-val">High Variance</div><div class="c-desc">Fits training noise; wildly different curves for different training sets; high test error</div></div>
+    </div>
+    <div class="tip">Memorise: Total Error = Bias² + Variance + Noise. Regularisation INCREASES bias but DECREASES variance. Cross-validation selects optimal λ. Common exam trap: "Can we eliminate all three?" No — noise is irreducible. Draw the U-shaped error curve vs complexity.</div>
+  </div>
+</div>
+
+<!-- 2.5 -->
+<div class="topic u2" id="linear_classification">
+  <div class="t-hdr" onclick="openTopic(this)">
+    <span class="t-num">2.5</span>
+    <span class="t-title">Linear Models for Classification</span>
+    <span class="t-bdg">Classification</span>
+    <svg class="t-chev" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+  </div>
+  <div class="t-body">
+    <div class="def u2">A <strong>linear classifier</strong> partitions the input space using a hyperplane y(x) = wᵀx + w₀ = 0, assigning class labels based on which side of the hyperplane a point falls.</div>
+    <p>Classification differs from regression in that the output is a class label. A linear discriminant function assigns class C_k if y_k(x) is largest. For 2-class problems, y(x) = wᵀx + w₀ where w is the weight vector (normal to decision boundary) and w₀ is the bias (threshold).</p>
+    <h3>Binary Linear Classifier</h3>
+    <div class="formula">Decision function:
+  y(x) = wᵀx + w₀
+  Assign C₁ if y(x) ≥ 0, C₂ if y(x) < 0
+
+Decision boundary: wᵀx + w₀ = 0  (a (D-1)-dimensional hyperplane)
+
+Geometric interpretation:
+  w is perpendicular to the decision boundary
+  |w₀|/||w|| = distance from origin to boundary
+  y(x)/||w|| = signed distance from x to boundary</div>
+    <h3>Three Approaches to Linear Classification</h3>
+    <div class="g3">
+      <div class="card"><div class="c-lbl">Discriminant Function</div><div class="c-val">LDA / Perceptron</div><div class="c-desc">Directly learn w to separate classes; no probability output</div></div>
+      <div class="card"><div class="c-lbl">Probabilistic Generative</div><div class="c-val">Naive Bayes, LDA</div><div class="c-desc">Model p(x|C_k) and p(C_k), compute p(C_k|x) via Bayes</div></div>
+      <div class="card"><div class="c-lbl">Probabilistic Discriminative</div><div class="c-val">Logistic Regression</div><div class="c-desc">Directly model p(C_k|x) using sigmoid/softmax</div></div>
+    </div>
+    <h3>Multiclass Extension</h3>
+    <div class="formula">K-class linear discriminant:
+  y_k(x) = w_kᵀ x + w_{k0}
+
+Assign class: C_k = argmax_k y_k(x)
+
+Decision regions: convex (singly-connected) for linear discriminants
+Decision boundaries: each is a (D-1)-dim hyperplane</div>
+    <table>
+      <tr><th>Strategy</th><th>Method</th><th>Classifiers needed</th><th>Issue</th></tr>
+      <tr><td>One-vs-All (OvA)</td><td>K classifiers, each vs rest</td><td>K</td><td>Ambiguous regions</td></tr>
+      <tr><td>One-vs-One (OvO)</td><td>All pairs</td><td>K(K-1)/2</td><td>Voting needed</td></tr>
+      <tr><td>Single multiclass</td><td>Softmax regression</td><td>1 model</td><td>Preferred approach</td></tr>
+    </table>
+    <div class="tip">Know the three approaches to classification. Distinguish discriminant functions (no probabilities) from probabilistic methods. Key formula: signed distance = y(x)/||w||. Multiclass: OvA, OvO, softmax. Exam typically asks for decision boundary equation and what determines its orientation (w) and offset (w₀).</div>
+  </div>
+</div>
+
+<!-- 2.6 -->
+<div class="topic u2" id="lda">
+  <div class="t-hdr" onclick="openTopic(this)">
+    <span class="t-num">2.6</span>
+    <span class="t-title">Linear Discriminant Analysis (LDA)</span>
+    <span class="t-bdg">Dimensionality Reduction</span>
+    <svg class="t-chev" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+  </div>
+  <div class="t-body">
+    <div class="def u2"><strong>Linear Discriminant Analysis (LDA)</strong> finds a linear projection that maximises the ratio of between-class variance to within-class variance — separating classes while compacting each class.</div>
+    <p>Fisher's LDA is both a dimensionality reduction technique and a classification method. The core idea is to project high-dimensional data onto a lower-dimensional subspace where classes are maximally separated. In 2-class case, we project onto a 1D line; the criterion maximises the separation of projected class means relative to the projected within-class scatter.</p>
+    <h3>Fisher's Criterion (2-class)</h3>
+    <div class="formula">Class means and scatter matrices:
+  m_k = (1/N_k) Σ_{x∈C_k} x           (class mean)
+
+  S_W = Σ_{x∈C_1}(x-m_1)(x-m_1)ᵀ + Σ_{x∈C_2}(x-m_2)(x-m_2)ᵀ
+      = within-class scatter matrix
+
+  S_B = (m_1-m_2)(m_1-m_2)ᵀ
+      = between-class scatter matrix
+
+Fisher Criterion J(w):
+  J(w) = (wᵀ S_B w) / (wᵀ S_W w)   ← maximise this ratio
+
+Solution (Fisher's Linear Discriminant):
+  w* = S_W⁻¹ (m_1 - m_2)
+
+Threshold for classification:
+  y(x) = wᵀx; assign C₁ if y > threshold</div>
+    <h3>LDA as Dimensionality Reduction</h3>
+    <div class="formula">For K classes, generalized:
+  S_W = Σ_k Σ_{x∈C_k} (x-m_k)(x-m_k)ᵀ
+  S_B = Σ_k N_k (m_k - m)(m_k - m)ᵀ   where m = overall mean
+
+Generalised eigenvalue problem:
+  S_B w = λ S_W w
+  → S_W⁻¹ S_B w = λ w
+
+Maximum K-1 non-zero eigenvalues → project to (K-1) dimensions
+(K-1 ≤ D − dimensionality reduction)</div>
+    <h3>LDA vs PCA</h3>
+    <table>
+      <tr><th>Aspect</th><th>PCA</th><th>LDA</th></tr>
+      <tr><td>Type</td><td>Unsupervised</td><td>Supervised</td></tr>
+      <tr><td>Criterion</td><td>Maximum variance</td><td>Maximum class separation</td></tr>
+      <tr><td>Uses labels?</td><td>No</td><td>Yes</td></tr>
+      <tr><td>Max dimensions</td><td>D (all features)</td><td>K−1 (classes minus 1)</td></tr>
+      <tr><td>Best for</td><td>Compression, visualisation</td><td>Classification</td></tr>
+    </table>
+    <div class="tip">Memorise S_W (within-class scatter), S_B (between-class scatter), and w* = S_W⁻¹(m₁−m₂). Fisher criterion = S_B/S_W ratio. Key contrast: PCA maximises variance (unsupervised); LDA maximises class separation (supervised). Max LDA dimensions = K−1.</div>
+  </div>
+</div>
+
+<!-- 2.7 -->
+<div class="topic u2" id="prob_generative">
+  <div class="t-hdr" onclick="openTopic(this)">
+    <span class="t-num">2.7</span>
+    <span class="t-title">Probabilistic Generative Models</span>
+    <span class="t-bdg">Generative Approach</span>
+    <svg class="t-chev" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+  </div>
+  <div class="t-body">
+    <div class="def u2">A <strong>probabilistic generative model</strong> learns the joint distribution p(x, C_k) = p(x|C_k)p(C_k), then applies Bayes' theorem to obtain class posteriors for classification.</div>
+    <p>Generative models explicitly model how data is generated within each class. They estimate the class-conditional density p(x|C_k) and class prior p(C_k), then use Bayes' rule to compute posterior probabilities. This approach allows generating new synthetic samples and is interpretable.</p>
+    <h3>Bayes-Optimal Classification</h3>
+    <div class="formula">Class posterior (Bayes' theorem):
+  p(C_k | x) = p(x | C_k) p(C_k) / p(x)
+  where p(x) = Σ_k p(x|C_k) p(C_k)   (normalisation)
+
+Decision: assign x to class C_k* = argmax_k p(C_k|x)
+
+For 2-class case, use posterior ratio:
+  p(C_1|x) / p(C_2|x) ≥ 1  →  assign C_1
+
+Logit / log-odds:
+  ln [p(C_1|x) / p(C_2|x)] = ln[p(x|C_1)/p(x|C_2)] + ln[p(C_1)/p(C_2)]</div>
+    <h3>Gaussian Generative Model (Linear Decision Boundary)</h3>
+    <div class="formula">Assume: p(x|C_k) = N(x; μ_k, Σ)    (shared covariance!)
+
+Parameter estimates (MLE):
+  p̂(C_k) = N_k / N                     (class prior)
+  μ̂_k    = (1/N_k) Σ_{x∈C_k} x        (class mean)
+  Σ̂      = (1/N) Σ_k Σ_{x∈C_k} (x-μ_k)(x-μ_k)ᵀ  (pooled covariance)
+
+Result: log p(C_k|x) is LINEAR in x → linear decision boundary!
+
+If covariances differ (Σ_k ≠ Σ_j):
+  → Quadratic Discriminant Analysis (QDA) — quadratic decision boundary</div>
+    <h3>LDA vs QDA</h3>
+    <table>
+      <tr><th>Method</th><th>Covariance</th><th>Boundary</th><th>Parameters</th><th>When to use</th></tr>
+      <tr><td>LDA</td><td>Shared Σ</td><td>Linear hyperplane</td><td>Fewer</td><td>Small N, Gaussian data</td></tr>
+      <tr><td>QDA</td><td>Per-class Σ_k</td><td>Quadratic surface</td><td>More</td><td>Large N, different class shapes</td></tr>
+    </table>
+    <div class="tip">Key insight: shared covariance Gaussian → linear boundary (LDA); different covariances → quadratic (QDA). The generative approach models p(x|C_k) first, then uses Bayes. Contrast with discriminative which directly models p(C_k|x). Exam often asks for the derivation showing why shared covariance → linear boundary.</div>
+  </div>
+</div>
+
+<!-- 2.8 -->
+<div class="topic u2" id="prob_discriminative">
+  <div class="t-hdr" onclick="openTopic(this)">
+    <span class="t-num">2.8</span>
+    <span class="t-title">Probabilistic Discriminative Models</span>
+    <span class="t-bdg">Logistic Regression</span>
+    <svg class="t-chev" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+  </div>
+  <div class="t-body">
+    <div class="def u2"><strong>Probabilistic discriminative models</strong> directly model the posterior class probability p(C_k|x) using a parameterised function, trained by maximising conditional likelihood.</div>
+    <p>Discriminative models skip the class-conditional density and directly model p(C_k|x). Logistic regression is the canonical example: it models the binary class posterior using the logistic sigmoid function applied to a linear function of x. This is more efficient than generative models when the goal is classification only.</p>
+    <h3>Logistic Regression (Binary)</h3>
+    <div class="formula">Logistic sigmoid function:
+  σ(a) = 1 / (1 + exp(-a))     where a = wᵀx + w₀
+
+Properties:
+  σ(a) ∈ (0,1)
+  σ(-a) = 1 - σ(a)
+  dσ/da = σ(a)(1-σ(a))
+
+Model:
+  p(C₁|x) = σ(wᵀx + w₀)
+  p(C₂|x) = 1 - σ(wᵀx + w₀)
+
+Decision boundary: σ(wᵀx) = 0.5  ⟺  wᵀx = 0  (linear!)</div>
+    <h3>Training: Maximum Likelihood (Cross-Entropy Loss)</h3>
+    <div class="formula">Binary Cross-Entropy (negative log-likelihood):
+  E(w) = -Σ_n [t_n ln p_n + (1-t_n) ln(1-p_n)]
+  where p_n = σ(wᵀx_n)
+
+Gradient:
+  ∇_w E = Σ_n (p_n - t_n) x_n  = Φᵀ(p - t)
+
+NOTE: No closed-form solution (unlike linear regression)
+→ Use iterative methods: Gradient Descent or IRLS
+
+IRLS (Iteratively Reweighted Least Squares):
+  w_new = (ΦᵀRΦ)⁻¹ Φᵀ Rz
+  R = diag(p_n(1-p_n)),  z_n = wᵀx_n + (t_n - p_n)/(p_n(1-p_n))    <h3>Softmax for Multiclass</h3>
+    <div class="formula">K-class softmax:
+  p(C_k|x) = exp(a_k) / Σ_j exp(a_j)
+  where a_k = w_kᵀx    (linear activations)
+
+Properties:
+  Σ_k p(C_k|x) = 1  (proper probability distribution)
+  Reduces to logistic sigmoid for K=2
+
+Training: minimise multiclass cross-entropy
+  E(w) = -Σ_n Σ_k t_{nk} ln p(C_k|x_n)</div>
+    <table>
+      <tr><th>Aspect</th><th>Generative (e.g., LDA)</th><th>Discriminative (e.g., LR)</th></tr>
+      <tr><td>What's modelled</td><td>Joint p(x,C_k)</td><td>Posterior p(C_k|x)</td></tr>
+      <tr><td>Parameters</td><td>More (μ_k, Σ)</td><td>Fewer (w only)</td></tr>
+      <tr><td>Sample generation</td><td>Yes</td><td>No</td></tr>
+      <tr><td>Accuracy (large N)</td><td>May be worse</td><td>Generally better</td></tr>
+      <tr><td>With few data</td><td>Better (uses prior)</td><td>May overfit</td></tr>
+    </table>
+    <div class="tip">Logistic regression is discriminative — directly models p(C_k|x). Decision boundary is still linear (wᵀx = 0). Training uses cross-entropy loss (not SSE). Gradient = Φᵀ(p−t) — same form as linear regression! No closed-form → use gradient descent or IRLS. Softmax = multiclass generalisation of sigmoid.</div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════ UNIT 3 ═══════════════════════════════════════ -->
+<div class="sec-ban">
+  <span class="sec-num u3">Unit 3</span>
+  <span class="sec-title">Neural Networks &amp; Decision Trees</span>
+  <span class="sec-line"></span>
+</div>
+
+<!-- 3.1 -->
+<div class="topic u3" id="feedforward">
+  <div class="t-hdr" onclick="openTopic(this)">
+    <span class="t-num">3.1</span>
+    <span class="t-title">Feed-forward Networks</span>
+    <span class="t-bdg">Architecture</span>
+    <svg class="t-chev" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+  </div>
+  <div class="t-body">
+    <div class="def u3">A <strong>feed-forward neural network</strong> is a layered computational graph where information flows strictly from input to output through intermediate hidden layers of nonlinear transformations.</div>
+    <p>A multilayer perceptron (MLP) stacks layers of neurons. Each hidden neuron computes a weighted sum of its inputs and applies a nonlinear activation function. The network can approximate any continuous function given enough hidden units (Universal Approximation Theorem).</p>
+    <h3>Network Architecture</h3>
+    <div class="flow">
+      <span class="fs">Input Layer x (D units)</span><span class="fa">→</span>
+      <span class="fs">Hidden Layer 1</span><span class="fa">→</span>
+      <span class="fs">Hidden Layer 2</span><span class="fa">→</span>
+      <span class="fs">Output Layer y (K units)</span>
+    </div>
+    <h3>Forward Pass Equations</h3>
+    <div class="formula">For a 2-layer MLP:
+Layer 1 (hidden):
+  a_j^(1) = Σ_i w_{ji}^(1) x_i + w_{j0}^(1)   (weighted sum)
+  z_j^(1) = h(a_j^(1))                          (activation)
+
+Layer 2 (output):
+  a_k^(2) = Σ_j w_{kj}^(2) z_j^(1) + w_{k0}^(2)
+  y_k     = f(a_k^(2))                          (output activation)
+
+In matrix form:
+  z = h(W^(1)x + b^(1))
+  y = f(W^(2)z + b^(2))</div>
+    <h3>Activation Functions</h3>
+    <table>
+      <tr><th>Function</th><th>Formula</th><th>Range</th><th>Problem</th></tr>
+      <tr><td>Step</td><td>1 if a≥0 else 0</td><td>{0,1}</td><td>Non-differentiable</td></tr>
+      <tr><td>Sigmoid</td><td>1/(1+e⁻ᵃ)</td><td>(0,1)</td><td>Vanishing gradient</td></tr>
+      <tr><td>Tanh</td><td>(eᵃ−e⁻ᵃ)/(eᵃ+e⁻ᵃ)</td><td>(−1,1)</td><td>Vanishing gradient</td></tr>
+      <tr><td>ReLU</td><td>max(0,a)</td><td>[0,∞)</td><td>Dying ReLU</td></tr>
+      <tr><td>Leaky ReLU</td><td>max(0.01a, a)</td><td>(−∞,∞)</td><td>Fixes dying ReLU</td></tr>
+      <tr><td>Softmax</td><td>eᵃₖ/Σeᵃⱼ</td><td>(0,1), sum=1</td><td>Exp overflow</td></tr>
+    </table>
+    <h3>Universal Approximation Theorem</h3>
+    <p>A single hidden layer with sufficient neurons can approximate any continuous function to arbitrary precision on a compact domain. This justifies the expressive power of neural networks, though in practice multiple layers are more efficient.</p>
+    <div class="tip">Know the forward pass equations and all activation functions with their formulas and issues. Sigmoid/tanh: vanishing gradient. ReLU: most popular for hidden layers. Softmax: for multiclass output. Universal Approximation Theorem: single hidden layer suffices theoretically, but deep networks are more efficient.</div>
+  </div>
+</div>
+
+<!-- 3.2 -->
+<div class="topic u3" id="network_training">
+  <div class="t-hdr" onclick="openTopic(this)">
+    <span class="t-num">3.2</span>
+    <span class="t-title">Network Training</span>
+    <span class="t-bdg">Optimisation</span>
+    <svg class="t-chev" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+  </div>
+  <div class="t-body">
+    <div class="def u3">Neural network training adjusts weights to minimise a loss function by computing gradients via backpropagation and updating weights using an optimisation algorithm like gradient descent.</div>
+    <p>Training a neural network is a non-convex optimisation problem. We define a loss function (SSE for regression, cross-entropy for classification), compute the gradient of the loss with respect to all weights using backpropagation, and iteratively update weights in the direction of steepest descent.</p>
+    <h3>Loss Functions</h3>
+    <div class="formula">Regression (SSE):
+  E(w) = (1/2) Σ_n ||y(x_n) - t_n||²
+
+Binary Classification (Cross-Entropy):
+  E(w) = -Σ_n [t_n ln y_n + (1-t_n) ln(1-y_n)]
+
+Multiclass Classification (Softmax + CE):
+  E(w) = -Σ_n Σ_k t_{nk} ln y_k(x_n)</div>
+    <h3>Training Variants</h3>
+    <table>
+      <tr><th>Method</th><th>Batch size</th><th>Update frequency</th><th>Properties</th></tr>
+      <tr><td>Batch GD</td><td>Full N</td><td>Once per epoch</td><td>Stable, slow, memory heavy</td></tr>
+      <tr><td>SGD</td><td>1</td><td>Per sample</td><td>Noisy, fast, escapes local minima</td></tr>
+      <tr><td>Mini-batch GD</td><td>32–256</td><td>Per mini-batch</td><td>Best trade-off; used in practice</td></tr>
+    </table>
+    <h3>Optimisers Beyond SGD</h3>
+    <div class="g2">
+      <div class="card"><div class="c-lbl">Momentum</div><div class="c-val">w += γv − η∇E</div><div class="c-desc">Accelerates in consistent gradient directions, dampens oscillations</div></div>
+      <div class="card"><div class="c-lbl">Adam</div><div class="c-val">Adaptive moments</div><div class="c-desc">Combines momentum and RMSprop; most popular for deep learning</div></div>
+      <div class="card"><div class="c-lbl">RMSprop</div><div class="c-val">Divide by rms of gradient</div><div class="c-desc">Adapts learning rate per parameter; good for RNNs</div></div>
+      <div class="card"><div class="c-lbl">Adagrad</div><div class="c-val">Accumulate gradient²</div><div class="c-desc">Large updates for rare features; learning rate decays</div></div>
+    </div>
+    <div class="tip">Key training components: loss function + backprop + optimiser. Mini-batch GD is standard in practice. Adam is the default optimiser for deep learning. Distinguish batch/SGD/mini-batch by batch size. Know cross-entropy for classification and SSE for regression.</div>
+  </div>
+</div>
+
+<!-- 3.3 -->
+<div class="topic u3" id="delta_rule">
+  <div class="t-hdr" onclick="openTopic(this)">
+    <span class="t-num">3.3</span>
+    <span class="t-title">Delta Rule</span>
+    <span class="t-bdg">Learning Rule</span>
+    <svg class="t-chev" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+  </div>
+  <div class="t-body">
+    <div class="def u3">The <strong>delta rule</strong> (Widrow-Hoff rule) updates weights proportional to the error signal (target − output), derived by applying gradient descent to the squared error for a single-layer linear network.</div>
+    <p>The delta rule is the gradient-descent learning rule for single-layer networks (perceptrons with linear/sigmoidal activations). It generalises the Hebbian rule by incorporating error feedback. The "delta" refers to the error signal δ = (t − y), which modulates the weight update.</p>
+    <h3>Delta Rule Derivation</h3>
+    <div class="formula">Single unit output: y = f(wᵀx)   (f = activation)
+Error for one sample: e = t - y
+SSE (one sample): E = (1/2)(t - y)²
+
+Gradient:
+  ∂E/∂w_i = -(t-y) · f'(wᵀx) · x_i = -δ · x_i
+
+Weight update (gradient descent):
+  Δw_i = -η · ∂E/∂w_i = η · δ · x_i
+
+Delta Rule:
+  Δw = η · (t - y) · x     (vector form)
+  w ← w + η · δ · x
+
+where:
+  η = learning rate
+  δ = (t - y) · f'(net)    (error signal, "delta")
+  net = wᵀx                (pre-activation)</div>
+    <h3>Delta Rule vs Perceptron Rule</h3>
+    <table>
+      <tr><th>Aspect</th><th>Perceptron Rule</th><th>Delta Rule</th></tr>
+      <tr><td>Basis</td><td>Heuristic</td><td>Gradient descent on SSE</td></tr>
+      <tr><td>Update when?</td><td>Only on misclassification</td><td>Every sample (based on error magnitude)</td></tr>
+      <tr><td>Activation</td><td>Step function</td><td>Any differentiable function</td></tr>
+      <tr><td>Convergence</td><td>Only if linearly separable</td><td>Converges to minimum of SSE</td></tr>
+    </table>
+    <p>The delta rule is the foundation of backpropagation — backprop is essentially the delta rule applied to multiple layers using the chain rule.</p>
+    <div class="tip">Know the delta rule formula: Δw = η(t−y)x for linear output. For sigmoid: Δw = η(t−y)·σ(1−σ)·x. Key term: δ = (t−y)·f'(net). Contrast: perceptron rule updates only on error; delta rule updates proportionally to error magnitude. Backprop = delta rule + chain rule for multilayer networks.</div>
+  </div>
+</div>
+
+<!-- 3.4 -->
+<div class="topic u3" id="gradient_descent">
+  <div class="t-hdr" onclick="openTopic(this)">
+    <span class="t-num">3.4</span>
+    <span class="t-title">Gradient Descent</span>
+    <span class="t-bdg">Optimisation</span>
+    <svg class="t-chev" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+  </div>
+  <div class="t-body">
+    <div class="def u3"><strong>Gradient descent</strong> iteratively updates model parameters in the direction of the negative gradient of the loss function, descending the error surface towards a minimum.</div>
+    <p>Gradient descent is the workhorse optimisation algorithm for neural networks. Because the loss surface is non-convex, gradient descent may converge to local minima or saddle points. However, in high-dimensional networks, saddle points are more common than local minima, and SGD's noise helps escape them.</p>
+    <h3>Update Rule</h3>
+    <div class="formula">Gradient Descent update:
+  w ← w - η ∇_w E(w)
+
+where:
+  η = learning rate (step size)
+  ∇_w E = gradient of loss w.r.t. weights
+
+Learning rate schedule:
+  Fixed:    η = constant
+  Decay:    η_t = η_0 / (1 + decay·t)
+  Warmup:   increase then decrease (used in transformers)</div>
+    <h3>Learning Rate Effects</h3>
+    <table>
+      <tr><th>η too small</th><th>η just right</th><th>η too large</th></tr>
+      <tr><td>Very slow convergence; trapped in plateaus</td><td>Smooth convergence to minimum</td><td>Oscillates or diverges; overshoots minimum</td></tr>
+    </table>
+    <h3>Gradient Descent Challenges</h3>
+    <div class="g2">
+      <div class="card"><div class="c-lbl">Vanishing Gradient</div><div class="c-val">Deep layers, sigmoid</div><div class="c-desc">Gradients become exponentially small; early layers learn very slowly. Fixed by ReLU, batch norm, residual connections.</div></div>
+      <div class="card"><div class="c-lbl">Exploding Gradient</div><div class="c-val">Deep layers, RNNs</div><div class="c-desc">Gradients grow exponentially; weights explode. Fixed by gradient clipping.</div></div>
+      <div class="card"><div class="c-lbl">Saddle Points</div><div class="c-val">High-D surfaces</div><div class="c-desc">Flat regions where gradient ≈ 0; SGD noise helps escape. More common than local minima.</div></div>
+      <div class="card"><div class="c-lbl">Plateaus</div><div class="c-val">Flat loss regions</div><div class="c-desc">Very small gradient magnitude; slow progress. Adaptive learning rates (Adam) help.</div></div>
+    </div>
+    <div class="formula">Stochastic Gradient Descent (SGD):
+  For each mini-batch B ⊂ {1,...,N}:
+    w ← w - η · (1/|B|) Σ_{n∈B} ∇_w E_n(w)
+
+Convergence guarantee:
+  Convex E: converges to global minimum
+  Non-convex E: converges to stationary point
+  Conditions: Ση_t = ∞, Ση_t² < ∞  (diminishing step sizes)</div>
+    <div class="tip">Know η effects: too small = slow, too large = diverge. Vanishing gradient → ReLU. Exploding gradient → gradient clipping. SGD adds noise (regularisation effect). Momentum: stores velocity for faster convergence. Adam = momentum + adaptive learning rate (most practical).</div>
+  </div>
+</div>
+
+<!-- 3.5 -->
+<div class="topic u3" id="backprop">
+  <div class="t-hdr" onclick="openTopic(this)">
+    <span class="t-num">3.5</span>
+    <span class="t-title">Error Backpropagation</span>
+    <span class="t-bdg">Core Algorithm</span>
+    <svg class="t-chev" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+  </div>
+  <div class="t-body">
+    <div class="def u3"><strong>Backpropagation</strong> is an efficient algorithm for computing the gradient of the loss with respect to all network weights by applying the chain rule layer-by-layer from output to input.</div>
+    <p>Backpropagation (Rumelhart et al., 1986) made training deep networks practical. It performs forward pass (compute outputs), then backward pass (propagate error signals using chain rule). The key insight is that by storing intermediate activations, we can compute all gradients in O(W) time (W = total weights).</p>
+    <h3>Chain Rule Foundation</h3>
+    <div class="formula">Chain rule for composite functions:
+  dE/dw = dE/da · da/dw
+
+For a neuron j with pre-activation a_j = Σ_i w_{ji} z_i:
+  dE/dw_{ji} = dE/da_j · da_j/dw_{ji}
+             = δ_j · z_i
+
+Error signal (delta):
+  δ_j = dE/da_j</div>
+    <h3>Backprop Algorithm</h3>
+    <div class="formula">BACKPROPAGATION:
+
+1. FORWARD PASS: Compute all activations
+   a_j = Σ_i w_{ji} z_i
+   z_j = h(a_j)
+
+2. OUTPUT DELTAS:
+   For SSE + identity output: δ_k = y_k - t_k
+   For CE + softmax output:   δ_k = y_k - t_k  (same form!)
+
+3. BACKWARD PASS: Propagate deltas back
+   For hidden unit j (layer below output):
+   δ_j = h'(a_j) · Σ_k w_{kj} δ_k
+
+   General pattern:
+   δ_j = f'(a_j) · Σ_{k: j feeds k} w_{kj} δ_k
+
+4. WEIGHT GRADIENTS:
+   ∂E/∂w_{ji} = δ_j · z_i
+
+5. UPDATE:
+   w_{ji} ← w_{ji} - η · δ_j · z_i</div>
+    <h3>Backprop for 2-layer MLP — Complete Example</h3>
+    <div class="formula">Notation: x=input, z=hidden, y=output, t=target, h=sigmoid
+
+Forward:
+  a_j = Σ_i w_{ji}^(1) x_i   →  z_j = σ(a_j)
+  a_k = Σ_j w_{kj}^(2) z_j   →  y_k = σ(a_k) [or softmax for multiclass]
+
+Output deltas (CE + sigmoid):
+  δ_k^(2) = y_k - t_k
+
+Hidden deltas:
+  δ_j^(1) = σ(a_j)(1-σ(a_j)) · Σ_k w_{kj}^(2) δ_k^(2)
+
+Gradients:
+  ∂E/∂w_{kj}^(2) = δ_k^(2) · z_j
+  ∂E/∂w_{ji}^(1) = δ_j^(1) · x_i</div>
+    <div class="hbox"><strong>Why CE + Softmax gives δ_k = y_k − t_k:</strong> The derivatives of cross-entropy and softmax cancel cleanly, giving a simple output error signal identical in form to SSE + linear output. This is why cross-entropy is preferred for classification.</div>
+    <div class="tip">Backprop = forward pass + backward pass using chain rule. Output delta for CE+softmax = y_k − t_k. Hidden delta = f'(a_j) × weighted sum of downstream deltas. Weight gradient = δ_j × z_i. Steps: forward → output δ → propagate δ backward → compute ∂E/∂w → update w.</div>
+  </div>
+</div>
+
+<!-- 3.6 -->
+<div class="topic u3" id="regularization">
+  <div class="t-hdr" onclick="openTopic(this)">
+    <span class="t-num">3.6</span>
+    <span class="t-title">Regularisation in Neural Networks</span>
+    <span class="t-bdg">Overfitting Control</span>
+    <svg class="t-chev" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+  </div>
+  <div class="t-body">
+    <div class="def u3"><strong>Regularisation</strong> encompasses techniques that reduce overfitting in neural networks by constraining model complexity, injecting noise, or stopping training early.</div>
+    <p>Neural networks have millions of parameters and can easily memorise training data. Regularisation techniques impose constraints to improve generalisation to unseen data.</p>
+    <h3>Weight Decay (L2 Regularisation)</h3>
+    <div class="formula">Modified loss with L2 penalty:
+  Ẽ(w) = E(w) + (λ/2) Σ_j w_j²
+
+Gradient update:
+  w_j ← w_j - η(∂E/∂w_j + λ w_j)
+       = (1 - ηλ) w_j - η ∂E/∂w_j
+
+Effect: weights decay toward zero each step (hence "weight decay")
+λ = regularisation strength (hyperparameter)</div>
+    <h3>Dropout</h3>
+    <p>During training, each neuron is randomly "dropped" (set to 0) with probability p. This prevents co-adaptation of features and acts like training an ensemble of thinned networks. At test time, weights are scaled by (1−p) or divided.</p>
+    <div class="formula">Dropout:
+  Training: z_j ← z_j · Bernoulli(1-p)  (randomly zero out)
+  Test:     use full network, scale: z_j *= (1-p)
+            OR use "inverted dropout" (scale during training)
+
+Typical p: 0.5 for FC layers, 0.1-0.2 for conv layers</div>
+    <h3>All Regularisation Techniques</h3>
+    <table>
+      <tr><th>Technique</th><th>Mechanism</th><th>Effect</th></tr>
+      <tr><td>L2 (Weight Decay)</td><td>Penalise ||w||²</td><td>Small weights, smooth solutions</td></tr>
+      <tr><td>L1</td><td>Penalise ||w||₁</td><td>Sparse weights, feature selection</td></tr>
+      <tr><td>Dropout</td><td>Random zeroing of neurons</td><td>Ensemble effect, co-adaptation prevention</td></tr>
+      <tr><td>Early Stopping</td><td>Stop when validation error rises</td><td>Implicit regularisation; stops before overfitting</td></tr>
+      <tr><td>Batch Normalisation</td><td>Normalise layer inputs</td><td>Smoother loss surface, higher learning rate</td></tr>
+      <tr><td>Data Augmentation</td><td>Transform training examples</td><td>Increases effective dataset size</td></tr>
+      <tr><td>Noise Injection</td><td>Add Gaussian noise to inputs</td><td>Equivalent to Tikhonov regularisation</td></tr>
+    </table>
+    <div class="tip">Memorise all techniques in the table. Exam favourite: "Compare L1 and L2 regularisation" — L2 shrinks all weights; L1 creates sparsity. Dropout = random ensemble at training. Early stopping = cheapest regularisation. Batch norm ≠ regularisation by definition but has regularising effect.</div>
+  </div>
+</div>
+
+<!-- 3.7 -->
+<div class="topic u3" id="decision_tree">
+  <div class="t-hdr" onclick="openTopic(this)">
+    <span class="t-num">3.7</span>
+    <span class="t-title">Decision Tree Learning</span>
+    <span class="t-bdg">Tree Methods</span>
+    <svg class="t-chev" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+  </div>
+  <div class="t-body">
+    <div class="def u3">A <strong>decision tree</strong> is a hierarchical model that recursively partitions the input space using axis-aligned splits, classifying instances by routing them from the root to a leaf according to attribute tests.</div>
+    <p>Decision trees are interpretable, handle both categorical and numerical features, and require no feature scaling. The ID3 algorithm (Quinlan, 1986) builds trees by greedily selecting the attribute that provides the maximum information gain at each node.</p>
+    <h3>ID3 Algorithm</h3>
+    <div class="formula">ID3 Algorithm:
+1. If all examples same class → return leaf node with that class
+2. If no attributes remain → return leaf with majority class
+3. Else:
+   A* = argmax_{A} Gain(S, A)    (best attribute)
+   Create decision node splitting on A*
+   For each value v of A*:
+     Sv = {x ∈ S : x[A*] = v}
+     Add child = ID3(Sv, Attributes − {A*})</div>
+    <h3>Information Gain</h3>
+    <div class="formula">Entropy of set S:
+  H(S) = -Σ_c p_c log₂(p_c)
+  where p_c = fraction of examples in class c
+
+  H = 0  when all examples same class (pure)
+  H = 1  when classes equally distributed (50-50 binary)
+
+Information Gain:
+  Gain(S, A) = H(S) - Σ_{v ∈ values(A)} (|S_v|/|S|) H(S_v)
+  = entropy before split − weighted entropy after split
+
+Gain Ratio (for ID3 extension C4.5):
+  GainRatio(S,A) = Gain(S,A) / SplitInfo(S,A)
+  SplitInfo(S,A) = -Σ_v (|S_v|/|S|) log₂(|S_v|/|S|)</div>
+    <h3>Splitting Criteria Comparison</h3>
+    <table>
+      <tr><th>Criterion</th><th>Formula</th><th>Task</th><th>Used in</th></tr>
+      <tr><td>Information Gain (Entropy)</td><td>H(S) − Σ(|S_v|/|S|)H(S_v)</td><td>Classification</td><td>ID3, C4.5</td></tr>
+      <tr><td>Gain Ratio</td><td>Gain / SplitInfo</td><td>Classification</td><td>C4.5</td></tr>
+      <tr><td>Gini Impurity</td><td>1 − Σp_c²</td><td>Classification</td><td>CART</td></tr>
+      <tr><td>Variance Reduction</td><td>Var(S) − weighted Var(S_v)</td><td>Regression</td><td>CART</td></tr>
+    </table>
+    <h3>Tennis Dataset Example (InfoGain)</h3>
+    <div class="formula">PlayTennis dataset: 14 examples, 9+ and 5−
+Entropy of S: H(S) = -(9/14)log₂(9/14) - (5/14)log₂(5/14)
+            = 0.940 bits
+
+Attribute "Outlook" (Sunny/Overcast/Rain):
+  Sunny:    5 examples, 2+, 3−  → H = 0.971
+  Overcast: 4 examples, 4+, 0−  → H = 0.0
+  Rain:     5 examples, 3+, 2−  → H = 0.971
+
+Gain(S, Outlook) = 0.940 − (5/14)·0.971 − (4/14)·0.0 − (5/14)·0.971
+                 = 0.940 − 0.347 − 0 − 0.347
+                 = 0.246 bits</div>
+    <div class="tip">Memorise the entropy formula H = −Σp·log₂(p) and information gain. Be able to compute by hand. Know: H=0 (pure), H=1 (balanced binary). Common exam: compute Gain for one attribute on PlayTennis. Gain Ratio fixes bias towards many-valued attributes (ID3 flaw). Gini used in scikit-learn by default.</div>
+  </div>
+</div>
+
+<!-- 3.8 -->
+<div class="topic u3" id="dt_representation">
+  <div class="t-hdr" onclick="openTopic(this)">
+    <span class="t-num">3.8</span>
+    <span class="t-title">Decision Tree Representation</span>
+    <span class="t-bdg">Structure</span>
+    <svg class="t-chev" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+  </div>
+  <div class="t-body">
+    <div class="def u3">A decision tree represents a disjunction of conjunctions — each path from root to leaf is a conjunction (AND) of attribute tests, and the set of paths is a disjunction (OR).</div>
+    <p>The representational power of decision trees is their ability to express any Boolean function (though exponentially large trees may be needed). They partition the feature space into axis-aligned rectangles and assign a class label to each region.</p>
+    <h3>Tree Structure</h3>
+    <div class="g3">
+      <div class="card"><div class="c-lbl">Root Node</div><div class="c-val">Best attribute</div><div class="c-desc">Topmost split; attribute with highest information gain</div></div>
+      <div class="card"><div class="c-lbl">Internal Node</div><div class="c-val">Attribute test</div><div class="c-desc">Subsequent splits; each branch represents one attribute value</div></div>
+      <div class="card"><div class="c-lbl">Leaf Node</div><div class="c-val">Class label</div><div class="c-desc">Final prediction; majority class of training examples reaching this node</div></div>
+    </div>
+    <h3>Overfitting and Pruning</h3>
+    <p>Decision trees grown fully on training data overfit. Pruning strategies reduce tree size to improve generalisation:</p>
+    <table>
+      <tr><th>Pruning Type</th><th>When</th><th>Method</th></tr>
+      <tr><td>Pre-pruning (Early Stopping)</td><td>During growth</td><td>Stop splitting when gain < threshold, or node has < minSamples</td></tr>
+      <tr><td>Post-pruning (Reduced Error)</td><td>After full growth</td><td>Remove subtrees that improve validation accuracy</td></tr>
+      <tr><td>Cost-Complexity Pruning</td><td>After full growth</td><td>Minimise E + α·(#leaves); sweep α</td></tr>
+    </table>
+    <h3>Advantages and Disadvantages</h3>
+    <table>
+      <tr><th>Advantages</th><th>Disadvantages</th></tr>
+      <tr><td>Interpretable, visual</td><td>Prone to overfitting</td></tr>
+      <tr><td>No feature scaling needed</td><td>Unstable (small data changes → different tree)</td></tr>
+      <tr><td>Handles mixed types</td><td>Greedy splits not globally optimal</td></tr>
+      <tr><td>Fast prediction (O(depth))</td><td>Cannot express XOR with small tree</td></tr>
+    </table>
+    <div class="tip">DT = DNF representation. "Each path = conjunction; tree = disjunction." Overfitting → pruning. Exam favourite: explain reduced-error pruning step by step. Know Random Forests (ensemble of decision trees) as a way to fix instability via bagging.</div>
+  </div>
+</div>
+
+<!-- 3.9 -->
+<div class="topic u3" id="inductive_bias">
+  <div class="t-hdr" onclick="openTopic(this)">
+    <span class="t-num">3.9</span>
+    <span class="t-title">Inductive Bias &amp; Issues in Learning</span>
+    <span class="t-bdg">Theory</span>
+    <svg class="t-chev" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+  </div>
+  <div class="t-body">
+    <div class="def u3"><strong>Inductive bias</strong> is the set of assumptions a learning algorithm makes to generalise beyond training data; without inductive bias, generalisation is impossible.</div>
+    <p>Any learning algorithm that generalises must make assumptions about the target function — the hypothesis space H and the preference ordering among hypotheses. These implicit assumptions constitute the inductive bias. Different algorithms have different biases, which determine what they can and cannot learn efficiently.</p>
+    <h3>Inductive Bias of Common Algorithms</h3>
+    <table>
+      <tr><th>Algorithm</th><th>Inductive Bias</th></tr>
+      <tr><td>Find-S</td><td>Most specific consistent hypothesis; positive examples only</td></tr>
+      <tr><td>Candidate Elimination</td><td>Target concept in H; training data is correct</td></tr>
+      <tr><td>ID3 Decision Tree</td><td>Prefer shorter trees; prefer high information gain at root</td></tr>
+      <tr><td>Linear Regression</td><td>Target is linear combination of features</td></tr>
+      <tr><td>k-NN</td><td>Nearby points have similar labels (locality)</td></tr>
+      <tr><td>Neural Network</td><td>Smooth functions; distributed representations</td></tr>
+    </table>
+    <h3>No Free Lunch Theorem</h3>
+    <p>No learning algorithm is universally better than any other across all possible problems. Every algorithm's advantage on some problems is paid for by disadvantage on others. This motivates the need for domain knowledge to choose the right algorithm.</p>
+    <div class="formula">No Free Lunch (Wolpert, 1996):
+  Σ_{f} E[L|A, f] = constant for all algorithms A
+
+  where f = target function, L = test loss
+
+Implication: averaged over all possible target functions,
+any two algorithms perform equally. Domain knowledge
+is required to make one algorithm better than another.</div>
+    <h3>Key Issues in Decision Tree Learning</h3>
+    <div class="g2">
+      <div class="card"><div class="c-lbl">Missing Attributes</div><div class="c-val">Incomplete data</div><div class="c-desc">Use most common value, or fractional splits across all values</div></div>
+      <div class="card"><div class="c-lbl">Continuous Attributes</div><div class="c-val">Real-valued splits</div><div class="c-desc">Sort values, test split points between adjacent values</div></div>
+      <div class="card"><div class="c-lbl">Noisy Data</div><div class="c-val">Inconsistent labels</div><div class="c-desc">Pruning prevents memorisation of noisy examples</div></div>
+      <div class="card"><div class="c-lbl">Multi-valued Attributes</div><div class="c-val">High cardinality</div><div class="c-desc">Information gain biased; use Gain Ratio instead</div></div>
+    </div>
+    <div class="tip">Define inductive bias precisely: "assumptions a learner makes to generalise beyond training data." No Free Lunch: no universally best algorithm. ID3 bias: prefer shorter trees, high IG at root. Common exam: "Why can't we learn without inductive bias?" — Because multiple consistent hypotheses always exist.</div>
+  </div>
+</div>
+<!-- ═══════════════════════════════════════ UNIT 4 ═══════════════════════════════════════ -->
+<div class="sec-ban">
+  <span class="sec-num u4">Unit 4</span>
+  <span class="sec-title">Kernel &amp; Graphical Methods</span>
+  <span class="sec-line"></span>
+</div>
+
+<!-- 4.1 -->
+<div class="topic u4" id="kernels">
+  <div class="t-hdr" onclick="openTopic(this)">
+    <span class="t-num">4.1</span>
+    <span class="t-title">Constructing Kernels</span>
+    <span class="t-bdg">Kernel Methods</span>
+    <svg class="t-chev" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+  </div>
+  <div class="t-body">
+    <div class="def u4">A <strong>kernel</strong> k(x, x') is a function that computes the inner product of two points in a (possibly infinite-dimensional) feature space without explicitly computing the feature mapping — the "kernel trick."</div>
+    <p>Kernel methods replace explicit feature maps φ(x) with kernel functions k(x,x') = φ(x)·φ(x'). Many algorithms — SVM, kernel PCA, Gaussian Processes — can be expressed entirely in terms of inner products, so substituting a kernel gives a nonlinear version without explicit high-dimensional feature computation.</p>
+    <h3>Kernel Trick</h3>
+    <div class="formula">Feature map: φ: ℝᴰ → ℝᴹ  (M >> D, possibly ∞)
+Explicit: φ(x)ᵀφ(x')  — expensive if M large
+
+Kernel trick: k(x,x') = φ(x)ᵀφ(x')
+Computed directly without forming φ(x)
+
+Example — Polynomial kernel:
+  k(x,x') = (xᵀx' + c)ᵈ
+  Implicitly maps to all monomials up to degree d</div>
+    <h3>Mercer's Condition (Valid Kernel)</h3>
+    <div class="formula">A function k(x,x') is a valid kernel iff the Gram matrix K
+(where K_{nm} = k(x_n, x_m)) is symmetric positive semi-definite
+for any finite set of points {x_1,...,x_N}.
+
+Equivalently: k(x,x') = φ(x)ᵀφ(x') for some feature map φ</div>
+    <h3>Common Kernels</h3>
+    <table>
+      <tr><th>Kernel</th><th>Formula</th><th>Feature Space</th><th>Hyperparams</th></tr>
+      <tr><td>Linear</td><td>xᵀx'</td><td>Original space</td><td>None</td></tr>
+      <tr><td>Polynomial</td><td>(xᵀx' + c)ᵈ</td><td>All degree-d monomials</td><td>d, c</td></tr>
+      <tr><td>RBF / Gaussian</td><td>exp(−||x−x'||²/2σ²)</td><td>Infinite-dimensional</td><td>σ (bandwidth)</td></tr>
+      <tr><td>Sigmoid</td><td>tanh(κ xᵀx' + θ)</td><td>Neural network-like</td><td>κ, θ</td></tr>
+    </table>
+    <h3>Constructing New Kernels</h3>
+    <div class="formula">Rules for valid kernels (closed under these operations):
+1. k(x,x') = c  (constant, c > 0)
+2. k(x,x') = k₁(x,x') + k₂(x,x')       (sum)
+3. k(x,x') = c·k₁(x,x')                  (positive scalar mult)
+4. k(x,x') = k₁(x,x') · k₂(x,x')        (product)
+5. k(x,x') = f(x) · k₁(x,x') · f(x')    (function scaling)
+6. k(x,x') = exp(k₁(x,x'))               (exponentiation)
+7. k(x,x') = xᵀAx'  where A ≥ 0 (PSD)  (quadratic form)</div>
+    <div class="tip">Know Mercer's condition: K matrix must be symmetric positive semi-definite. Know all 4 common kernels. RBF kernel is the most powerful — infinite-dimensional feature space. Rules for constructing new kernels from existing ones. Common exam: "How do you verify a kernel is valid?" → Check if Gram matrix is PSD.</div>
+  </div>
+</div>
+
+<!-- 4.2 -->
+<div class="topic u4" id="rbf_networks">
+  <div class="t-hdr" onclick="openTopic(this)">
+    <span class="t-num">4.2</span>
+    <span class="t-title">Radial Basis Function Networks</span>
+    <span class="t-bdg">Network Type</span>
+    <svg class="t-chev" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+  </div>
+  <div class="t-body">
+    <div class="def u4">A <strong>Radial Basis Function (RBF) network</strong> is a two-layer network where hidden units compute radially symmetric functions (e.g., Gaussians) centred at prototype points, and outputs are linear combinations of these basis functions.</div>
+    <p>RBF networks are a form of kernel regression where the basis function φ_j(x) depends only on the distance ||x − μ_j|| from a centre μ_j. They achieve universal approximation with Gaussian RBFs and have a clear probabilistic interpretation as mixture models.</p>
+    <h3>RBF Network Architecture</h3>
+    <div class="flow">
+      <span class="fs">Input x</span><span class="fa">→</span>
+      <span class="fs">RBF hidden: φ_j(x)=exp(-||x-μ_j||²/2σ²)</span><span class="fa">→</span>
+      <span class="fs">Linear output: y=Σw_jφ_j(x)</span>
+    </div>
+    <div class="formula">RBF Network Model:
+  y(x) = Σ_{j=1}^{M} w_j φ(||x - μ_j||)
+
+Common RBF: Gaussian basis
+  φ_j(x) = exp( -||x - μ_j||² / (2σ_j²) )
+
+Parameters:
+  μ_j = centre of j-th basis function (fixed or learned)
+  σ_j = width/scale of j-th basis (fixed or learned)
+  w_j = output weight (trained via least squares)
+
+Output layer: linear → solve w by normal equations
+Hidden layer: nonlinear, often pre-computed (2-phase training)</div>
+    <h3>Training Strategies</h3>
+    <table>
+      <tr><th>Method</th><th>Centres μ_j</th><th>Widths σ_j</th><th>Weights w_j</th></tr>
+      <tr><td>Fixed centres</td><td>Random subset of data</td><td>Heuristic (mean distance)</td><td>Least squares</td></tr>
+      <tr><td>K-means RBF</td><td>K-means clustering</td><td>Based on cluster size</td><td>Least squares</td></tr>
+      <tr><td>Fully learned</td><td>Gradient descent</td><td>Gradient descent</td><td>Gradient descent</td></tr>
+    </table>
+    <h3>RBF vs MLP Comparison</h3>
+    <table>
+      <tr><th>Aspect</th><th>RBF Network</th><th>MLP</th></tr>
+      <tr><td>Hidden activation</td><td>Gaussian (radial)</td><td>Sigmoid/ReLU (inner product)</td></tr>
+      <tr><td>Locality</td><td>Local (activated near μ_j)</td><td>Global (affects entire space)</td></tr>
+      <tr><td>Training</td><td>2-phase (unsupervised + supervised)</td><td>Joint backpropagation</td></tr>
+      <tr><td>Interpretation</td><td>Kernel regression / mixture model</td><td>Distributed representation</td></tr>
+    </table>
+    <div class="tip">RBF network = kernel regression with Gaussian basis. Key formula: y(x) = Σw_j·exp(-||x−μ_j||²/2σ²). Output layer is LINEAR → train with normal equations (fast). Centres often fixed by k-means. Contrast with MLP: RBF is local (each unit responds to nearby inputs), MLP is global.</div>
+  </div>
+</div>
+
+<!-- 4.3 -->
+<div class="topic u4" id="max_margin">
+  <div class="t-hdr" onclick="openTopic(this)">
+    <span class="t-num">4.3</span>
+    <span class="t-title">Maximum Margin Classifiers</span>
+    <span class="t-bdg">SVM Foundations</span>
+    <svg class="t-chev" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+  </div>
+  <div class="t-body">
+    <div class="def u4">A <strong>maximum margin classifier</strong> finds the hyperplane that maximises the perpendicular distance (margin) between the decision boundary and the nearest data points of each class.</div>
+    <p>Among all separating hyperplanes, the maximum margin classifier chooses the one with the largest margin. This provides the best generalisation bound (from VC theory) and is the foundation of SVMs. The nearest points to the boundary are called <em>support vectors</em>.</p>
+    <h3>Margin Geometry</h3>
+    <div class="formula">Decision boundary: wᵀx + w₀ = 0
+Canonical form (after normalisation):
+  y(x) = wᵀx + w₀
+  Margin constraints:
+    wᵀxₙ + w₀ ≥ +1  for class C₁ (t_n = +1)
+    wᵀxₙ + w₀ ≤ -1  for class C₂ (t_n = -1)
+  Combined: t_n(wᵀxₙ + w₀) ≥ 1  for all n
+
+Distance from boundary to support vectors:
+  Margin = 2/||w||
+
+Maximise margin = Minimise ||w||²
+Primal optimisation problem:
+  min  (1/2)||w||²
+  s.t. t_n(wᵀxₙ + b) ≥ 1  ∀n    <h3>Lagrangian Dual Formulation</h3>
+    <div class="formula">Lagrangian (introduce multipliers a_n ≥ 0):
+  L(w,b,a) = (1/2)||w||² - Σ_n a_n[t_n(wᵀxₙ+b) - 1]
+
+Dual problem (after KKT conditions):
+  max  Σ_n a_n - (1/2)Σ_n Σ_m a_n a_m t_n t_m k(x_n,x_m)
+  s.t. a_n ≥ 0, Σ_n a_n t_n = 0
+
+KKT conditions:
+  w = Σ_n a_n t_n x_n   (weight = combo of support vectors)
+  a_n[t_n(wᵀxₙ+b) - 1] = 0  (a_n=0 for non-support-vectors)
+
+Prediction:
+  y(x) = Σ_n a_n t_n k(x_n, x) + b</div>
+    <p><strong>Support vectors</strong> are the training points for which a_n > 0 — the points closest to the decision boundary. All other points have a_n = 0 and don't affect the solution. This sparsity is a key advantage: the solution depends only on a few support vectors.</p>
+    <div class="tip">Memorise: margin = 2/||w||. Primal: minimise ||w||² subject to t_n(wᵀxₙ+b)≥1. Dual: maximise Σa_n − (1/2)ΣΣa_na_m t_n t_m k(x_n,x_m). Support vectors are points with a_n>0. Key insight: prediction only needs support vectors (sparse).</div>
+  </div>
+</div>
+
+<!-- 4.4 -->
+<div class="topic u4" id="svm">
+  <div class="t-hdr" onclick="openTopic(this)">
+    <span class="t-num">4.4</span>
+    <span class="t-title">Support Vector Machines (SVM)</span>
+    <span class="t-bdg">Core Algorithm</span>
+    <svg class="t-chev" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+  </div>
+  <div class="t-body">
+    <div class="def u4">A <strong>Support Vector Machine (SVM)</strong> finds the maximum margin hyperplane in a kernel-induced feature space, optionally allowing soft margins to handle non-separable data via slack variables.</div>
+    <p>SVMs extend maximum margin classifiers to: (1) non-separable data via slack variables (soft margin), and (2) nonlinear boundaries via the kernel trick. They are convex optimisation problems with a unique global solution and have strong theoretical foundations in statistical learning theory.</p>
+    <h3>Soft Margin SVM (C-SVM)</h3>
+    <div class="formula">Slack variables ξₙ ≥ 0 allow margin violations:
+  Constraint: t_n(wᵀxₙ+b) ≥ 1 - ξₙ
+  ξₙ = 0: correctly classified outside margin
+  0 < ξₙ ≤ 1: inside margin but correct side
+  ξₙ > 1: misclassified
+
+Primal objective (C controls tradeoff):
+  min  (1/2)||w||² + C Σₙ ξₙ
+  s.t. t_n(wᵀxₙ+b) ≥ 1 - ξₙ,  ξₙ ≥ 0
+
+C → ∞: hard margin (no violations allowed)
+C → 0: all points can violate margin freely</div>
+    <h3>Kernel SVM</h3>
+    <div class="formula">Replace xᵀx' with kernel k(x,x') in dual:
+  max  Σₙ aₙ - (1/2)ΣΣ aₙaₘ tₙtₘ k(xₙ,xₘ)
+  s.t. 0 ≤ aₙ ≤ C,  Σₙ aₙtₙ = 0
+
+Prediction:
+  y(x) = sign( Σₙ aₙtₙ k(xₙ,x) + b )
+
+Common choice: RBF kernel → nonlinear boundary in input space</div>
+    <h3>SVM vs Logistic Regression</h3>
+    <table>
+      <tr><th>Aspect</th><th>SVM</th><th>Logistic Regression</th></tr>
+      <tr><td>Loss function</td><td>Hinge loss: max(0, 1−ty)</td><td>Log-loss (cross-entropy)</td></tr>
+      <tr><td>Output</td><td>Score (not probability)</td><td>Probability</td></tr>
+      <tr><td>Sparsity</td><td>Only support vectors matter</td><td>All training points</td></tr>
+      <tr><td>Kernel</td><td>Natural via kernel trick</td><td>Less natural</td></tr>
+      <tr><td>Optimisation</td><td>QP (convex, unique)</td><td>Gradient descent (convex)</td></tr>
+    </table>
+    <h3>Hinge Loss</h3>
+    <div class="formula">Hinge Loss: ℓ(y, t) = max(0, 1 - t·y)
+  = 0 when t·y ≥ 1 (correct and outside margin)
+  > 0 when t·y < 1 (inside margin or misclassified)
+
+SVM objective = (λ/2)||w||² + (1/N)Σ max(0, 1 - tₙyₙ)
+  = Regularisation + mean Hinge Loss</div>
+    <div class="tip">Know all: hard margin (separable), soft margin (slack ξ, parameter C), kernel SVM. C controls bias-variance: large C = low bias/high variance; small C = high bias/low variance. Hinge loss = max(0, 1−ty). SVM gives sparse solution (only support vectors). Always state KKT conditions in exams.</div>
+  </div>
+</div>
+
+<!-- 4.5 -->
+<div class="topic u4" id="bayes_theorem">
+  <div class="t-hdr" onclick="openTopic(this)">
+    <span class="t-num">4.5</span>
+    <span class="t-title">Bayes Theorem (in ML context)</span>
+    <span class="t-bdg">Probability</span>
+    <svg class="t-chev" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+  </div>
+  <div class="t-body">
+    <div class="def u4">Bayes' theorem relates the conditional probability of a hypothesis given evidence to the prior probability of the hypothesis and the likelihood of the evidence, providing the mathematical foundation for probabilistic ML.</div>
+    <p>In the machine learning context, Bayes' theorem is applied to classification: given features x and class label C_k, compute the posterior p(C_k|x) from the prior p(C_k) and likelihood p(x|C_k). It also underpins MAP estimation and full Bayesian inference.</p>
+    <h3>Bayes Theorem Forms</h3>
+    <div class="formula">General form:
+  P(H|E) = P(E|H) · P(H) / P(E)
+
+Classification (Bayes Optimal Classifier):
+  P(C_k|x) = P(x|C_k) · P(C_k) / P(x)
+  P(x) = Σ_k P(x|C_k) P(C_k)  (law of total probability)
+
+Decision rule (MAP classification):
+  C* = argmax_k P(C_k|x) = argmax_k P(x|C_k)·P(C_k)
+  (denominator P(x) is same for all classes, can be ignored)
+
+Log form (numerically stable):
+  C* = argmax_k [log P(x|C_k) + log P(C_k)]</div>
+    <h3>Bayesian Inference for Parameters</h3>
+    <div class="formula">Prior: p(θ)               = belief before seeing data
+Likelihood: p(D|θ)         = probability of data given θ
+Evidence: p(D) = ∫p(D|θ)p(θ)dθ
+Posterior: p(θ|D) = p(D|θ)p(θ)/p(D)
+
+Point estimates:
+  MLE: θ_ML = argmax_θ p(D|θ)
+  MAP: θ_MAP = argmax_θ p(θ|D) = argmax_θ [p(D|θ)p(θ)]
+  Full Bayes: maintain full distribution p(θ|D)</div>
+    <table>
+      <tr><th>Term</th><th>Symbol</th><th>Meaning in Classification</th></tr>
+      <tr><td>Prior</td><td>P(C_k)</td><td>Class frequency in training data</td></tr>
+      <tr><td>Likelihood</td><td>P(x|C_k)</td><td>How likely x comes from class C_k</td></tr>
+      <tr><td>Posterior</td><td>P(C_k|x)</td><td>True class probability given observation</td></tr>
+      <tr><td>Evidence</td><td>P(x)</td><td>Normalisation (same for all classes)</td></tr>
+    </table>
+    <div class="tip">Bayes theorem is tested on its own AND as the basis for Naive Bayes and Bayesian Networks. Know: posterior ∝ likelihood × prior. MAP ignores P(x). Common exam: convert posterior classification to log form. Difference from frequentist: parameters are random variables with distributions.</div>
+  </div>
+</div>
+
+<!-- 4.6 -->
+<div class="topic u4" id="naive_bayes">
+  <div class="t-hdr" onclick="openTopic(this)">
+    <span class="t-num">4.6</span>
+    <span class="t-title">Naive Bayes Classifier</span>
+    <span class="t-bdg">Generative Classifier</span>
+    <svg class="t-chev" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+  </div>
+  <div class="t-body">
+    <div class="def u4">The <strong>Naive Bayes classifier</strong> applies Bayes' theorem with the "naive" assumption that all features are conditionally independent given the class label, greatly simplifying the likelihood computation.</div>
+    <p>Despite its "naive" independence assumption being rarely true in practice, Naive Bayes works surprisingly well in many domains, especially text classification and spam filtering. The independence assumption converts a joint density (intractable) into a product of univariate densities (easy to estimate).</p>
+    <h3>Model and Classification Rule</h3>
+    <div class="formula">Naive Independence Assumption:
+  p(x|C_k) = Π_{j=1}^{D} p(x_j|C_k)
+  (each feature x_j independent of others given class C_k)
+
+Classification Rule:
+  P(C_k|x) ∝ P(C_k) · Π_{j=1}^{D} P(x_j|C_k)
+
+Log form (avoids underflow):
+  log P(C_k|x) = log P(C_k) + Σ_j log P(x_j|C_k)
+
+Prediction:
+  C* = argmax_k [ log P(C_k) + Σ_j log P(x_j|C_k) ]</div>
+    <h3>Parameter Estimation</h3>
+    <div class="formula">Prior (class probability):
+  P(C_k) = N_k / N    (fraction of training examples in class k)
+
+Likelihood for DISCRETE features (Multinomial NB):
+  P(x_j=v|C_k) = count(x_j=v, C_k) / N_k
+
+Laplace (Add-1) Smoothing to avoid zero probabilities:
+  P(x_j=v|C_k) = (count(x_j=v, C_k) + 1) / (N_k + |V_j|)
+  where |V_j| = number of distinct values of feature j
+
+Likelihood for CONTINUOUS features (Gaussian NB):
+  P(x_j|C_k) = N(x_j; μ_{jk}, σ²_{jk})
+  μ_{jk} = mean of feature j in class k
+  σ²_{jk} = variance of feature j in class k</div>
+    <h3>Text Classification Example (Spam Filter)</h3>
+    <p>Given vocabulary V and document as bag-of-words: estimate P(word_w|spam) and P(word_w|not_spam) from training corpus. Classify new email as spam if P(spam)·Π P(w|spam) > P(not spam)·Π P(w|not spam).</p>
+    <table>
+      <tr><th>Aspect</th><th>Naive Bayes</th><th>Logistic Regression</th></tr>
+      <tr><td>Type</td><td>Generative</td><td>Discriminative</td></tr>
+      <tr><td>Independence</td><td>Assumes feature independence</td><td>No such assumption</td></tr>
+      <tr><td>Training</td><td>Closed-form counts</td><td>Iterative (gradient descent)</td></tr>
+      <tr><td>Small data</td><td>Handles well</td><td>May overfit</td></tr>
+      <tr><td>Feature dependence</td><td>Hurt by correlated features</td><td>Handles correlated features</td></tr>
+    </table>
+    <div class="tip">Key: P(C_k|x) ∝ P(C_k)·ΠP(x_j|C_k). Always use log form to avoid underflow. Laplace smoothing prevents zero probabilities. "Why naive?" — conditional independence. Common exam: apply NB to classify a document with 3-4 features showing calculations. Mention text classification as real application.</div>
+  </div>
+</div>
+
+<!-- 4.7 -->
+<div class="topic u4" id="bayesian_networks">
+  <div class="t-hdr" onclick="openTopic(this)">
+    <span class="t-num">4.7</span>
+    <span class="t-title">Bayesian Networks</span>
+    <span class="t-bdg">Graphical Models</span>
+    <svg class="t-chev" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+  </div>
+  <div class="t-body">
+    <div class="def u4">A <strong>Bayesian Network</strong> is a directed acyclic graph (DAG) where nodes represent random variables and edges represent conditional dependencies, encoding the joint distribution as a product of local conditional probability tables.</div>
+    <p>Bayesian networks (Belief Networks) compactly represent joint probability distributions over many variables. By exploiting conditional independence, they require far fewer parameters than a full joint table. They support reasoning under uncertainty via probabilistic inference.</p>
+    <h3>Joint Distribution Factorisation</h3>
+    <div class="formula">For a DAG with nodes X₁,...,Xₙ:
+  P(X₁,...,Xₙ) = Π_{i=1}^{n} P(Xᵢ | Pa(Xᵢ))
+
+  Pa(Xᵢ) = parents of node Xᵢ in the DAG
+
+If Xᵢ has no parents: P(Xᵢ | Pa(Xᵢ)) = P(Xᵢ)  (prior)
+
+Chain Rule:
+  P(A,B,C,D) = P(A)·P(B|A)·P(C|B)·P(D|C,A)  [example]</div>
+    <h3>Classic Example: Student Network</h3>
+    <table>
+      <tr><th>Variable</th><th>Parents</th><th>Interpretation</th></tr>
+      <tr><td>Difficulty (D)</td><td>None</td><td>P(D)</td></tr>
+      <tr><td>Intelligence (I)</td><td>None</td><td>P(I)</td></tr>
+      <tr><td>Grade (G)</td><td>D, I</td><td>P(G|D,I)</td></tr>
+      <tr><td>SAT (S)</td><td>I</td><td>P(S|I)</td></tr>
+      <tr><td>Letter (L)</td><td>G</td><td>P(L|G)</td></tr>
+    </table>
+    <div class="formula">Joint: P(D,I,G,S,L) = P(D)·P(I)·P(G|D,I)·P(S|I)·P(L|G)
+
+Parameters without BN: 2⁵-1 = 31 (for binary vars)
+Parameters with BN:    1+1+4+2+2 = 10  (much fewer!)</div>
+    <h3>D-Separation and Conditional Independence</h3>
+    <div class="formula">Three canonical structures:
+1. Chain:    A → B → C
+   A and C independent given B: P(A,C|B) = P(A|B)P(C|B)
+
+2. Fork:     A ← B → C
+   A and C independent given B (common cause)
+
+3. Collider: A → B ← C
+   A and C INDEPENDENT marginally
+   A and C DEPENDENT given B (explaining away!)
+
+D-separation: X ⊥ Z | Y if every path from X to Z is blocked given Y
+A path is blocked if it contains:
+  - A chain/fork node in Y, OR
+  - A collider node NOT in Y (and no descendant in Y)</div>
+    <h3>Types of Inference</h3>
+    <table>
+      <tr><th>Type</th><th>Query</th><th>Example</th></tr>
+      <tr><td>Prior probability</td><td>P(X)</td><td>P(disease=yes)</td></tr>
+      <tr><td>Posterior probability</td><td>P(X|evidence)</td><td>P(disease|symptoms)</td></tr>
+      <tr><td>Most probable explanation</td><td>argmax P(X|evidence)</td><td>Diagnosis</td></tr>
+    </table>
+    <div class="tip">Know: BN = DAG + CPTs. Joint = product of P(X_i|Pa(X_i)). Three patterns: chain, fork, collider. Explaining away (collider): observing the effect makes causes negatively correlated. BN parameter count << full joint. Common exam: draw a BN, write joint factorisation, count parameters.</div>
+  </div>
+</div>
+<!-- ═══════════════════════════════════════ UNIT 5 ═══════════════════════════════════════ -->
+<div class="sec-ban">
+  <span class="sec-num u5">Unit 5</span>
+  <span class="sec-title">Unsupervised &amp; Reinforcement Learning</span>
+  <span class="sec-line"></span>
+</div>
+
+<!-- 5.1 -->
+<div class="topic u5" id="similarity">
+  <div class="t-hdr" onclick="openTopic(this)">
+    <span class="t-num">5.1</span>
+    <span class="t-title">Measures of Similarity and Dissimilarity</span>
+    <span class="t-bdg">Distance Metrics</span>
+    <svg class="t-chev" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+  </div>
+  <div class="t-body">
+    <div class="def u5"><strong>Similarity measures</strong> quantify how alike two data points are (higher = more similar), while <strong>dissimilarity/distance measures</strong> quantify how different they are (lower = more similar).</div>
+    <p>Clustering and many other ML algorithms depend critically on distance measures. The choice of metric determines what "nearby" means and directly affects the shape of clusters that can be discovered.</p>
+    <h3>Distance Metrics</h3>
+    <div class="formula">Minkowski Distance (generalises Euclidean/Manhattan):
+  d(x,y) = ( Σ_j |x_j - y_j|^p )^(1/p)
+
+  p=1: Manhattan distance    d = Σ|x_j - y_j|
+  p=2: Euclidean distance    d = √(Σ(x_j-y_j)²)
+  p=∞: Chebyshev distance    d = max_j|x_j - y_j|
+
+Cosine Similarity (for text/high-D data):
+  sim(x,y) = xᵀy / (||x|| · ||y||)     ∈ [-1, 1]
+  Dissimilarity: 1 - cos(x,y)
+
+Mahalanobis Distance:
+  d(x,y) = √((x-y)ᵀ Σ⁻¹ (x-y))
+  Accounts for correlations and scales of features</div>
+    <h3>Properties of a Valid Distance Metric</h3>
+    <div class="formula">A function d(x,y) is a metric iff:
+1. Non-negativity:    d(x,y) ≥ 0;  d(x,y)=0 iff x=y
+2. Symmetry:          d(x,y) = d(y,x)
+3. Triangle inequality: d(x,z) ≤ d(x,y) + d(y,z)</div>
+    <h3>Similarity Measures Comparison</h3>
+    <table>
+      <tr><th>Measure</th><th>Formula</th><th>Range</th><th>Best for</th></tr>
+      <tr><td>Euclidean</td><td>√Σ(xᵢ-yᵢ)²</td><td>[0,∞)</td><td>Continuous, isotropic data</td></tr>
+      <tr><td>Manhattan</td><td>Σ|xᵢ-yᵢ|</td><td>[0,∞)</td><td>Sparse, high-D data</td></tr>
+      <tr><td>Cosine</td><td>xᵀy/(||x||||y||)</td><td>[-1,1]</td><td>Text, document similarity</td></tr>
+      <tr><td>Jaccard</td><td>|A∩B|/|A∪B|</td><td>[0,1]</td><td>Set / binary data</td></tr>
+      <tr><td>Mahalanobis</td><td>√((x-y)ᵀΣ⁻¹(x-y))</td><td>[0,∞)</td><td>Correlated features</td></tr>
+      <tr><td>Hamming</td><td>Σ(xᵢ≠yᵢ)</td><td>[0,D]</td><td>Categorical/binary strings</td></tr>
+    </table>
+    <div class="tip">Know all distances with formulas. Euclidean is default; Cosine for text (magnitude-independent). Mahalanobis accounts for correlations (= Euclidean in whitened space). Exam: "Which metric for text data?" → Cosine. "Which for correlated features?" → Mahalanobis. Always state the 3 metric axioms.</div>
+  </div>
+</div>
+
+<!-- 5.2 -->
+<div class="topic u5" id="clustering">
+  <div class="t-hdr" onclick="openTopic(this)">
+    <span class="t-num">5.2</span>
+    <span class="t-title">Clustering Overview</span>
+    <span class="t-bdg">Unsupervised</span>
+    <svg class="t-chev" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+  </div>
+  <div class="t-body">
+    <div class="def u5"><strong>Clustering</strong> is an unsupervised learning task that groups data points into subsets (clusters) such that points within a cluster are more similar to each other than to points in other clusters.</div>
+    <p>Clustering has no ground truth labels — the goal is to discover inherent structure. Applications include customer segmentation, document organisation, anomaly detection, and biological sequence analysis. The quality of clustering depends heavily on the distance measure and algorithm choice.</p>
+    <h3>Types of Clustering</h3>
+    <div class="g3">
+      <div class="card"><div class="c-lbl">Partitioning</div><div class="c-val">K-Means, K-Medoids</div><div class="c-desc">Divide data into K non-overlapping clusters; each point in exactly one cluster</div></div>
+      <div class="card"><div class="c-lbl">Hierarchical</div><div class="c-val">Agglomerative, Divisive</div><div class="c-desc">Build a dendrogram; no fixed K required; shows cluster hierarchy</div></div>
+      <div class="card"><div class="c-lbl">Density-based</div><div class="c-val">DBSCAN, OPTICS</div><div class="c-desc">Clusters = dense regions; can find arbitrary shapes; handles noise</div></div>
+      <div class="card"><div class="c-lbl">Model-based</div><div class="c-val">GMM, EM</div><div class="c-desc">Fit probabilistic model to data; soft assignments; returns probabilities</div></div>
+      <div class="card"><div class="c-lbl">Grid-based</div><div class="c-val">STING, CLIQUE</div><div class="c-desc">Quantise feature space into grid cells; fast for large datasets</div></div>
+      <div class="card"><div class="c-lbl">Spectral</div><div class="c-val">Spectral Clustering</div><div class="c-desc">Use graph Laplacian eigenvectors; finds non-convex clusters</div></div>
+    </div>
+    <h3>Cluster Validity Indices</h3>
+    <table>
+      <tr><th>Index</th><th>Formula / Description</th><th>Optimal</th></tr>
+      <tr><td>SSE (Inertia)</td><td>Σ_k Σ_{x∈C_k} ||x - μ_k||²</td><td>Minimise</td></tr>
+      <tr><td>Silhouette Score</td><td>(b-a)/max(a,b); a=intra, b=nearest inter</td><td>Maximise (max=1)</td></tr>
+      <tr><td>Davies-Bouldin</td><td>Avg ratio intra/inter cluster distance</td><td>Minimise</td></tr>
+      <tr><td>Calinski-Harabasz</td><td>Ratio between/within scatter</td><td>Maximise</td></tr>
+    </table>
+    <div class="tip">Know the 4 main types: partitioning, hierarchical, density, model-based. Silhouette score measures cohesion vs separation. SSE decreases monotonically with K — use elbow method to find optimal K. DBSCAN handles noise and arbitrary shapes (advantages over K-means).</div>
+  </div>
+</div>
+
+<!-- 5.3 -->
+<div class="topic u5" id="kmeans">
+  <div class="t-hdr" onclick="openTopic(this)">
+    <span class="t-num">5.3</span>
+    <span class="t-title">K-Means Clustering</span>
+    <span class="t-bdg">Partitioning</span>
+    <svg class="t-chev" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+  </div>
+  <div class="t-body">
+    <div class="def u5">The <strong>K-means algorithm</strong> iteratively assigns each point to its nearest centroid and recomputes centroids as cluster means, minimising the total within-cluster sum of squared distances.</div>
+    <p>K-means (Lloyd's algorithm) is the most widely used clustering algorithm. It alternates between an assignment step (E-step) and an update step (M-step), similar to EM. It converges to a local minimum of the SSE objective (not necessarily global).</p>
+    <h3>K-Means Algorithm</h3>
+    <div class="formula">K-MEANS ALGORITHM:
+
+1. INITIALISE: Choose K centroids μ_1,...,μ_K randomly
+             (or use K-means++ for better initialisation)
+
+2. E-STEP (Assignment): Assign each point to nearest centroid
+   r_{nk} = 1 if k = argmin_j ||x_n - μ_j||², else 0
+
+3. M-STEP (Update): Recompute centroids as cluster means
+   μ_k = (Σ_n r_{nk} x_n) / (Σ_n r_{nk})
+
+4. REPEAT 2-3 until centroids don't change (convergence)
+
+Objective (SSE / Inertia):
+   J = Σ_n Σ_k r_{nk} ||x_n - μ_k||²    <h3>K-Means Worked Example</h3>
+    <table>
+      <tr><th>Iteration</th><th>Centroids</th><th>Assignment</th><th>SSE</th></tr>
+      <tr><td>Init</td><td>μ₁=(1,1), μ₂=(5,5)</td><td>Random</td><td>—</td></tr>
+      <tr><td>Iter 1</td><td>Assign each point to nearest</td><td>Based on Euclidean dist</td><td>Decreases</td></tr>
+      <tr><td>Iter 2</td><td>Recompute means of each cluster</td><td>Re-assign</td><td>Decreases</td></tr>
+      <tr><td>Converge</td><td>Centroids stable</td><td>Fixed</td><td>Local min</td></tr>
+    </table>
+    <h3>Limitations and Remedies</h3>
+    <table>
+      <tr><th>Limitation</th><th>Effect</th><th>Remedy</th></tr>
+      <tr><td>Fixed K</td><td>Must specify K in advance</td><td>Elbow method, silhouette score</td></tr>
+      <tr><td>Local minima</td><td>Different initialisations give different results</td><td>Multiple restarts, K-means++</td></tr>
+      <tr><td>Spherical assumption</td><td>Can't find elongated or non-convex clusters</td><td>GMM, DBSCAN, kernel k-means</td></tr>
+      <tr><td>Outlier sensitivity</td><td>Outliers drag centroids</td><td>K-medoids (uses actual data points)</td></tr>
+      <tr><td>Equal-size clusters</td><td>Tends to create equal-size clusters</td><td>Gaussian Mixture Model</td></tr>
+    </table>
+    <h3>K-means++ Initialisation</h3>
+    <div class="formula">K-means++ (Arthur & Vassilvitskii, 2007):
+1. Choose first centroid uniformly at random
+2. For i = 2 to K:
+   Choose next centroid x with probability ∝ d(x, nearest existing centroid)²
+3. Proceed with standard K-means
+
+Effect: O(log K)-competitive guarantee vs optimal solution
+Avoids pathological initialisations that lead to poor local minima</div>
+    <div class="tip">Memorise the algorithm: Initialise → Assign → Update → Repeat. Objective J = SSE. K-means++ avoids bad initialisations. Elbow method: plot SSE vs K, pick "elbow" point. K-medoids (PAM) is robust to outliers. Know that K-means is an EM algorithm on Gaussian mixtures with equal, spherical covariances.</div>
+  </div>
+</div>
+
+<!-- 5.4 -->
+<div class="topic u5" id="hierarchical">
+  <div class="t-hdr" onclick="openTopic(this)">
+    <span class="t-num">5.4</span>
+    <span class="t-title">Hierarchical Clustering</span>
+    <span class="t-bdg">Agglomerative</span>
+    <svg class="t-chev" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+  </div>
+  <div class="t-body">
+    <div class="def u5"><strong>Hierarchical clustering</strong> builds a tree (dendrogram) of nested clusters by either successively merging the closest clusters (agglomerative) or recursively splitting clusters (divisive).</div>
+    <p>The key advantage of hierarchical clustering is that it does not require K to be specified — the dendrogram reveals cluster structure at all granularities, and the user chooses a cut level. However, it's computationally expensive (O(N²) to O(N³)) and sensitive to the linkage criterion.</p>
+    <h3>Agglomerative Algorithm (HAC)</h3>
+    <div class="formula">AGGLOMERATIVE HIERARCHICAL CLUSTERING:
+
+1. Start: N clusters, each containing one data point
+2. Compute N×N distance matrix D
+3. Repeat until 1 cluster:
+   a. Find closest pair of clusters (i*, j*)
+   b. Merge them into new cluster
+   c. Update distance matrix (remove rows/cols of i*,j*;
+      add row/col for new merged cluster using linkage)
+4. Output dendrogram</div>
+    <h3>Linkage Criteria</h3>
+    <table>
+      <tr><th>Linkage</th><th>Distance Formula</th><th>Cluster Shape</th><th>Sensitivity</th></tr>
+      <tr><td>Single (MIN)</td><td>min{d(a,b): a∈A, b∈B}</td><td>Elongated, chains</td><td>Outlier sensitive (chaining)</td></tr>
+      <tr><td>Complete (MAX)</td><td>max{d(a,b): a∈A, b∈B}</td><td>Compact, spherical</td><td>Sensitive to outliers</td></tr>
+      <tr><td>Average (UPGMA)</td><td>avg of all cross-distances</td><td>Balanced</td><td>Less sensitive</td></tr>
+      <tr><td>Ward's</td><td>Increase in total SSE when merged</td><td>Compact, similar size</td><td>Minimises variance increase</td></tr>
+      <tr><td>Centroid</td><td>Distance between cluster centroids</td><td>Moderate</td><td>Can cause inversions</td></tr>
+    </table>
+    <h3>Dendrogram Reading</h3>
+    <p>A dendrogram is a binary tree where leaves = data points. The height of a merge = distance at which clusters merged. To get K clusters: draw horizontal line and count subtrees below it.</p>
+    <div class="formula">Reading the dendrogram:
+  - Horizontal cut at height h → clusters are disjoint subtrees below h
+  - Lower cut → more clusters
+  - Higher cut → fewer clusters
+  - Cophenetic correlation: measures how well dendrogram preserves pairwise distances</div>
+    <table>
+      <tr><th>Aspect</th><th>K-Means</th><th>Hierarchical</th></tr>
+      <tr><td>K required?</td><td>Yes, in advance</td><td>No (choose after)</td></tr>
+      <tr><td>Complexity</td><td>O(NKt) — fast</td><td>O(N² log N) — slow</td></tr>
+      <tr><td>Deterministic?</td><td>No (init-dependent)</td><td>Yes (for same linkage)</td></tr>
+      <tr><td>Cluster shape</td><td>Spherical</td><td>Depends on linkage</td></tr>
+    </table>
+    <div class="tip">Know all 4 linkage methods. Ward's linkage is most commonly used in practice. Single linkage → chaining effect. Complete linkage → compact clusters. Dendogram cut level determines K. Hierarchical is deterministic but slow. Common exam: draw dendrogram for 5 points, apply single/complete linkage.</div>
+  </div>
+</div>
+
+<!-- 5.5 -->
+<div class="topic u5" id="rl_intro">
+  <div class="t-hdr" onclick="openTopic(this)">
+    <span class="t-num">5.5</span>
+    <span class="t-title">Reinforcement Learning</span>
+    <span class="t-bdg">RL Foundations</span>
+    <svg class="t-chev" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+  </div>
+  <div class="t-body">
+    <div class="def u5"><strong>Reinforcement Learning (RL)</strong> is a learning paradigm where an agent learns to take actions in an environment to maximise cumulative reward through trial and error, without explicit supervision.</div>
+    <p>RL is inspired by behavioural psychology — organisms learn from the consequences of their actions. Unlike supervised learning, the agent is not told the correct action; it must discover it through exploration and exploitation. RL is the basis for AlphaGo, game-playing AI, robotics, and autonomous systems.</p>
+    <h3>RL Framework</h3>
+    <div class="flow">
+      <span class="fs">Agent</span><span class="fa">—action a_t→</span>
+      <span class="fs">Environment</span><span class="fa">—state s_{t+1}, reward r_t→</span>
+      <span class="fs">Agent (update policy)</span>
+    </div>
+    <div class="formula">Markov Decision Process (MDP):
+  (S, A, P, R, γ)
+  S = set of states
+  A = set of actions
+  P(s'|s,a) = transition probability (dynamics model)
+  R(s,a,s') = reward function
+  γ ∈ [0,1] = discount factor (how much future rewards matter)
+
+Agent's goal: maximise expected discounted cumulative reward:
+  G_t = r_t + γr_{t+1} + γ²r_{t+2} + ... = Σ_{k=0}^∞ γᵏ r_{t+k}</div>
+    <h3>Policy and Value Functions</h3>
+    <div class="formula">Policy π(a|s) = probability of taking action a in state s
+
+State-Value function V^π(s):
+  V^π(s) = E_π[G_t | S_t=s] = expected return starting from state s
+
+Action-Value function Q^π(s,a):
+  Q^π(s,a) = E_π[G_t | S_t=s, A_t=a]
+
+Bellman Equations:
+  V^π(s) = Σ_a π(a|s) Σ_{s'} P(s'|s,a)[R(s,a,s') + γV^π(s')]
+  Q^π(s,a) = Σ_{s'} P(s'|s,a)[R(s,a,s') + γ Σ_{a'} π(a'|s')Q^π(s',a')]</div>
+    <table>
+      <tr><th>Concept</th><th>Description</th></tr>
+      <tr><td>Exploration</td><td>Try new actions to discover better strategies (ε-greedy)</td></tr>
+      <tr><td>Exploitation</td><td>Use current best-known action to maximise reward</td></tr>
+      <tr><td>Discount factor γ</td><td>γ=0: myopic (only immediate reward); γ=1: infinite horizon</td></tr>
+      <tr><td>Episodic</td><td>Tasks with clear endpoint (chess game)</td></tr>
+      <tr><td>Continuing</td><td>Tasks without natural endpoint (temperature control)</td></tr>
+    </table>
+    <div class="tip">RL = MDP + goal of maximising G_t. Know: policy π, value V^π, action-value Q^π, Bellman equations. Exploration vs exploitation dilemma. γ controls discount. Real application: AlphaGo, Atari DQN (DeepMind), robotics. Contrast with supervised: no labels, only reward signals.</div>
+  </div>
+</div>
+
+<!-- 5.6 -->
+<div class="topic u5" id="rl_tasks">
+  <div class="t-hdr" onclick="openTopic(this)">
+    <span class="t-num">5.6</span>
+    <span class="t-title">Reinforcement Learning Tasks</span>
+    <span class="t-bdg">Task Types</span>
+    <svg class="t-chev" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+  </div>
+  <div class="t-body">
+    <div class="def u5">RL tasks are classified by whether the environment model is known (model-based) or unknown (model-free), and by whether learning occurs online (on-policy) or from past data (off-policy).</div>
+    <p>Different RL algorithms make different assumptions. Dynamic Programming requires a full model (P, R). Monte Carlo methods require episodes but no model. Temporal Difference learning is model-free and online — the most practically important category.</p>
+    <h3>RL Algorithm Taxonomy</h3>
+    <div class="g2">
+      <div class="card"><div class="c-lbl">Model-Based</div><div class="c-val">Dynamic Programming</div><div class="c-desc">Knows P(s'|s,a) and R(s,a). Uses Policy Iteration or Value Iteration. Exact but requires full model.</div></div>
+      <div class="card"><div class="c-lbl">Model-Free (MC)</div><div class="c-val">Monte Carlo</div><div class="c-desc">Learns from complete episodes. No model needed. High variance, must complete episodes.</div></div>
+      <div class="card"><div class="c-lbl">Model-Free (TD)</div><div class="c-val">TD Learning / Q-learning</div><div class="c-desc">Bootstraps: updates from incomplete episodes. Low variance, biased. Most practical.</div></div>
+      <div class="card"><div class="c-lbl">Policy Gradient</div><div class="c-val">REINFORCE, Actor-Critic</div><div class="c-desc">Directly optimise policy π_θ. Handles continuous action spaces. Used in robotics.</div></div>
+    </div>
+    <h3>Dynamic Programming</h3>
+    <div class="formula">Policy Evaluation (Bellman expectation update):
+  V_{k+1}(s) = Σ_a π(a|s) Σ_{s'} P(s'|s,a)[R + γV_k(s')]
+
+Policy Improvement:
+  π'(s) = argmax_a Σ_{s'} P(s'|s,a)[R + γV(s')]
+
+Value Iteration (combines evaluation + improvement):
+  V_{k+1}(s) = max_a Σ_{s'} P(s'|s,a)[R + γV_k(s')]
+  Converges to V* (optimal value function)</div>
+    <h3>Temporal Difference Learning</h3>
+    <div class="formula">TD(0) Update:
+  V(S_t) ← V(S_t) + α[r_{t+1} + γV(S_{t+1}) - V(S_t)]
+  
+TD Target: r_{t+1} + γV(S_{t+1})
+TD Error:  δ_t = r_{t+1} + γV(S_{t+1}) - V(S_t)
+
+SARSA (on-policy TD control):
+  Q(S_t,A_t) ← Q(S_t,A_t) + α[r + γQ(S_{t+1},A_{t+1}) - Q(S_t,A_t)]
+
+Q-Learning (off-policy TD control):
+  Q(S_t,A_t) ← Q(S_t,A_t) + α[r + γ max_a Q(S_{t+1},a) - Q(S_t,A_t)]</div>
+    <table>
+      <tr><th>Method</th><th>Model?</th><th>Episodes?</th><th>Policy</th><th>Convergence</th></tr>
+      <tr><td>DP</td><td>Yes</td><td>No</td><td>On</td><td>Exact (tabular)</td></tr>
+      <tr><td>MC</td><td>No</td><td>Complete</td><td>On/Off</td><td>High variance</td></tr>
+      <tr><td>TD</td><td>No</td><td>Partial</td><td>On</td><td>Low variance, biased</td></tr>
+      <tr><td>Q-Learning</td><td>No</td><td>Partial</td><td>Off</td><td>Converges to Q*</td></tr>
+    </table>
+    <div class="tip">TD is the most practical: no model, no complete episodes needed. SARSA is on-policy (uses actual next action); Q-learning is off-policy (uses max next Q). TD error δ_t is the crucial quantity. Bellman optimality equation defines Q*. Know policy iteration vs value iteration for DP.</div>
+  </div>
+</div>
+
+<!-- 5.7 -->
+<div class="topic u5" id="q_learning">
+  <div class="t-hdr" onclick="openTopic(this)">
+    <span class="t-num">5.7</span>
+    <span class="t-title">Q-Learning</span>
+    <span class="t-bdg">Core RL Algorithm</span>
+    <svg class="t-chev" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+  </div>
+  <div class="t-body">
+    <div class="def u5"><strong>Q-Learning</strong> is an off-policy temporal-difference algorithm that learns the optimal action-value function Q*(s,a) directly, regardless of which policy is being followed during learning.</div>
+    <p>Q-learning (Watkins, 1989) is the most famous RL algorithm. It maintains a Q-table Q(s,a) estimating the expected return for taking action a in state s and following the optimal policy thereafter. The key insight: off-policy learning — the behaviour policy (e.g., ε-greedy) can be exploratory while Q converges to the optimal policy.</p>
+    <h3>Q-Learning Algorithm</h3>
+    <div class="formula">Q-LEARNING ALGORITHM:
+
+Initialise: Q(s,a) ← 0 for all s,a
+
+For each episode:
+  Initialise state s
+  For each step t:
+    Choose action a from s using ε-greedy policy:
+      With probability ε: random action (explore)
+      With probability 1-ε: a = argmax_a Q(s,a) (exploit)
+    
+    Take action a, observe reward r and next state s'
+    
+    Q-Update (Bellman optimality):
+    Q(s,a) ← Q(s,a) + α[r + γ max_{a'} Q(s',a') - Q(s,a)]
+    
+    s ← s'
+  Until s is terminal
+
+Converges to Q*(s,a) if:
+  - All (s,a) pairs visited infinitely often
+  - Learning rate α satisfies: Ση_t=∞, Ση_t²<∞</div>
+    <h3>Q-Learning Update — Intuition</h3>
+    <div class="formula">Q(s,a) ← Q(s,a) + α · [Target - Current]
+
+Target = r + γ max_{a'} Q(s',a')    (Bellman backup)
+Error  = Target - Q(s,a)             (TD error)
+
+α = learning rate (how fast to update)
+γ = discount factor (future reward weight)
+ε = exploration rate (balance explore/exploit)</div>
+    <h3>Q-Learning Worked Example (Grid World)</h3>
+    <table>
+      <tr><th>State s</th><th>Action a</th><th>Reward r</th><th>Next state s'</th><th>Q update</th></tr>
+      <tr><td>(1,1)</td><td>Right</td><td>0</td><td>(1,2)</td><td>Q((1,1),R) += α[0+γ·maxQ((1,2),.) − Q((1,1),R)]</td></tr>
+      <tr><td>(1,2)</td><td>Right</td><td>+10</td><td>(1,3)=Goal</td><td>Q((1,2),R) += α[10+0 − Q((1,2),R)]</td></tr>
+    </table>
+    <h3>SARSA vs Q-Learning</h3>
+    <table>
+      <tr><th>Aspect</th><th>SARSA (On-policy)</th><th>Q-Learning (Off-policy)</th></tr>
+      <tr><td>Update uses</td><td>Actual next action A_{t+1}</td><td>Max over all next actions</td></tr>
+      <tr><td>Policy followed</td><td>Same as learned</td><td>Different from learned (ε-greedy)</td></tr>
+      <tr><td>Convergence</td><td>Converges to Q^π (optimal for followed policy)</td><td>Converges to Q* (optimal policy)</td></tr>
+      <tr><td>Safer?</td><td>Yes (accounts for exploration in learning)</td><td>Less safe in risky environments</td></tr>
+    </table>
+    <h3>Deep Q-Networks (DQN)</h3>
+    <p>For large state spaces, replace Q-table with a neural network Q(s,a;θ). DeepMind's DQN (2015) achieved human-level Atari gameplay using: experience replay (random sampling from buffer) and target network (separate network for stable targets).</p>
+    <div class="formula">DQN Loss:
+  L(θ) = E[(r + γ max_{a'} Q(s',a';θ⁻) - Q(s,a;θ))²]
+  
+θ⁻ = target network (updated periodically, not each step)
+Experience Replay Buffer: store (s,a,r,s') transitions,
+  sample random mini-batch for training (breaks correlations)</div>
+    <div class="tip">Q-learning is off-policy: updates use max Q (greedy), not the ε-greedy action taken. SARSA is on-policy: updates use actual next action. Both converge to Q*. Three key hyperparameters: α (learning rate), γ (discount), ε (exploration). DQN = Q-learning + neural network + experience replay + target network.</div>
+  </div>
+</div>
+
+</div><!-- end #content -->
+</main>
+
+<button id="mob-tog" onclick="document.getElementById('sidebar').classList.toggle('open')">
+  <svg viewBox="0 0 24 24"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+</button>
+
+<script>
+const TOTAL = 40;
+const opened = new Set();
+
+function openTopic(hdr) {
+  const card = hdr.closest('.topic');
+  const wasOpen = card.classList.contains('open');
+  card.classList.toggle('open');
+  if (!wasOpen) {
+    opened.add(card.id);
+    updateProgress();
+  }
+}
+
+function goto(id) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  el.scrollIntoView({behavior:'smooth', block:'start'});
+  setTimeout(() => {
+    if (!el.classList.contains('open')) {
+      el.querySelector('.t-hdr').click();
+    }
+  }, 350);
+  document.getElementById('sidebar').classList.remove('open');
+  return false;
+}
+
+function updateProgress() {
+  const pct = Math.round((opened.size / TOTAL) * 100);
+  document.getElementById('prog-lbl').textContent = opened.size + ' / ' + TOTAL + ' topics read';
+  document.getElementById('prog-bar').style.width = pct + '%';
+}
+
+function toggleSbUnit(hdr) {
+  const links = hdr.nextElementSibling;
+  const chevron = hdr.querySelector('svg');
+  links.classList.toggle('open');
+  if (chevron) chevron.style.transform = links.classList.contains('open') ? 'rotate(180deg)' : 'rotate(0deg)';
+}
+
+// Scroll spy
+const allLinks = document.querySelectorAll('.sb-link');
+window.addEventListener('scroll', () => {
+  let current = '';
+  document.querySelectorAll('.topic').forEach(sec => {
+    if (window.scrollY >= sec.offsetTop - 120) current = sec.id;
+  });
+  allLinks.forEach(a => {
+    a.classList.remove('active');
+    const href = a.getAttribute('href');
+    if (href && href === '#' + current) a.classList.add('active');
+  });
+});
+
+// Auto-open first topic of each unit on load
+document.addEventListener('DOMContentLoaded', () => {
+  const firstTopics = ['designing_learning','linear_regression','feedforward','kernels','similarity'];
+  firstTopics.forEach(id => {
+    const el = document.getElementById(id);
+    if (el && !el.classList.contains('open')) {
+      el.classList.add('open');
+      opened.add(id);
+    }
+  });
+  updateProgress();
+});
+</script>
+</body>
+</html>

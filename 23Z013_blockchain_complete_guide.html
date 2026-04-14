@@ -1,0 +1,3321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>23Z013 Blockchain Technology — Complete Study Guide</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=JetBrains+Mono:wght@300;400;500&family=Lora:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #05050a;
+  --surface: #0c0c14;
+  --card: #101018;
+  --border: #1a1a28;
+  --border2: #22223a;
+  --eth: #627eea;
+  --eth-dim: rgba(98,126,234,0.12);
+  --hl: #22d3a5;
+  --hl-dim: rgba(34,211,165,0.1);
+  --app: #f59e0b;
+  --app-dim: rgba(245,158,11,0.1);
+  --red: #ef4444;
+  --text: #e2e2ee;
+  --sub: #8888aa;
+  --mono: 'JetBrains Mono', monospace;
+  --sans: 'Syne', sans-serif;
+  --serif: 'Lora', serif;
+  --u1: #e879f9;
+  --u1d: rgba(232,121,249,0.1);
+  --u2: #f97316;
+  --u2d: rgba(249,115,22,0.1);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:var(--serif);
+  font-size:15px;
+  line-height:1.75;
+  overflow-x:hidden;
+}
+
+/* ── SIDEBAR ── */
+#sidebar{
+  position:fixed;
+  top:0;left:0;bottom:0;
+  width:260px;
+  background:var(--surface);
+  border-right:1px solid var(--border);
+  overflow-y:auto;
+  z-index:200;
+  display:flex;
+  flex-direction:column;
+  scrollbar-width:thin;
+  scrollbar-color:var(--border2) transparent;
+}
+#sidebar::-webkit-scrollbar{width:4px}
+#sidebar::-webkit-scrollbar-thumb{background:var(--border2);border-radius:2px}
+.sb-logo{
+  padding:24px 20px 16px;
+  border-bottom:1px solid var(--border);
+}
+.sb-logo h2{
+  font-family:var(--sans);
+  font-size:1rem;
+  font-weight:800;
+  letter-spacing:-0.3px;
+  line-height:1.2;
+}
+.sb-logo span{display:block;font-size:10px;color:var(--sub);font-family:var(--mono);margin-top:4px;letter-spacing:1px;text-transform:uppercase}
+.sb-section{padding:20px 0 8px}
+.sb-section-label{
+  padding:0 20px 8px;
+  font-family:var(--mono);
+  font-size:10px;
+  letter-spacing:2px;
+  text-transform:uppercase;
+  color:var(--sub);
+}
+.sb-link{
+  display:block;
+  padding:6px 20px;
+  color:var(--sub);
+  text-decoration:none;
+  font-family:var(--sans);
+  font-size:12.5px;
+  font-weight:600;
+  border-left:2px solid transparent;
+  transition:all 0.15s;
+  cursor:pointer;
+}
+.sb-link:hover{color:var(--text);background:rgba(255,255,255,0.03)}
+.sb-link.eth{border-color:transparent}
+.sb-link.eth.active,.sb-link.eth:hover{color:var(--eth);border-color:var(--eth)}
+.sb-link.hl.active,.sb-link.hl:hover{color:var(--hl);border-color:var(--hl)}
+.sb-link.app.active,.sb-link.app:hover{color:var(--app);border-color:var(--app)}
+.sb-progress{
+  margin-top:auto;
+  padding:16px 20px;
+  border-top:1px solid var(--border);
+  font-family:var(--mono);
+  font-size:11px;
+  color:var(--sub);
+}
+.progress-bar{
+  height:3px;
+  background:var(--border2);
+  border-radius:2px;
+  margin-top:6px;
+  overflow:hidden;
+}
+.progress-fill{height:100%;width:0%;background:linear-gradient(90deg,var(--eth),var(--hl));border-radius:2px;transition:width 0.5s}
+
+/* ── MAIN ── */
+#main{
+  margin-left:260px;
+  min-height:100vh;
+}
+.hero{
+  padding:60px 60px 48px;
+  border-bottom:1px solid var(--border);
+  background:radial-gradient(ellipse at 20% 50%, rgba(98,126,234,0.07) 0%, transparent 60%),
+             radial-gradient(ellipse at 80% 20%, rgba(34,211,165,0.05) 0%, transparent 50%);
+  position:relative;
+  overflow:hidden;
+}
+.hero::after{
+  content:'';
+  position:absolute;
+  bottom:-1px;left:0;right:0;
+  height:60px;
+  background:linear-gradient(to bottom, transparent, var(--bg));
+}
+.hero-eyebrow{
+  font-family:var(--mono);
+  font-size:11px;
+  letter-spacing:3px;
+  text-transform:uppercase;
+  color:var(--eth);
+  margin-bottom:16px;
+}
+.hero h1{
+  font-family:var(--sans);
+  font-size:clamp(2rem,4vw,3rem);
+  font-weight:800;
+  line-height:1.1;
+  letter-spacing:-1px;
+  max-width:600px;
+}
+.hero p{color:var(--sub);margin-top:12px;max-width:500px;font-family:var(--sans);font-size:14px;font-weight:400}
+.unit-pills{display:flex;gap:10px;margin-top:24px;flex-wrap:wrap}
+.pill{
+  padding:6px 14px;
+  border-radius:100px;
+  font-family:var(--mono);
+  font-size:10px;
+  letter-spacing:1px;
+  text-transform:uppercase;
+  font-weight:500;
+}
+.pill-eth{background:var(--eth-dim);border:1px solid rgba(98,126,234,0.3);color:var(--eth)}
+.pill-hl{background:var(--hl-dim);border:1px solid rgba(34,211,165,0.25);color:var(--hl)}
+.pill-app{background:var(--app-dim);border:1px solid rgba(245,158,11,0.25);color:var(--app)}
+
+/* ── CONTENT ── */
+.content{padding:0 60px 80px;max-width:900px}
+@media(max-width:900px){
+  #sidebar{display:none}
+  #main{margin-left:0}
+  .content,.hero{padding-left:24px;padding-right:24px}
+}
+
+/* SECTION BANNER */
+.section-banner{
+  display:flex;
+  align-items:center;
+  gap:20px;
+  padding:48px 0 24px;
+}
+.section-num{
+  font-family:var(--mono);
+  font-size:10px;
+  letter-spacing:3px;
+  text-transform:uppercase;
+  padding:6px 12px;
+  border-radius:4px;
+  white-space:nowrap;
+}
+.section-num.eth{background:var(--eth-dim);color:var(--eth);border:1px solid rgba(98,126,234,0.25)}
+.section-num.hl{background:var(--hl-dim);color:var(--hl);border:1px solid rgba(34,211,165,0.2)}
+.section-num.app{background:var(--app-dim);color:var(--app);border:1px solid rgba(245,158,11,0.2)}
+.section-title{font-family:var(--sans);font-size:1.8rem;font-weight:800;letter-spacing:-0.5px;flex:1}
+.section-line{flex:1;height:1px;background:var(--border)}
+
+/* TOPIC */
+.topic{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:14px;
+  margin-bottom:20px;
+  overflow:hidden;
+  transition:border-color 0.2s,box-shadow 0.2s;
+}
+.topic:hover{box-shadow:0 4px 24px rgba(0,0,0,0.3)}
+.topic.eth:hover{border-color:rgba(98,126,234,0.3)}
+.topic.hl:hover{border-color:rgba(34,211,165,0.2)}
+.topic.app:hover{border-color:rgba(245,158,11,0.2)}
+.topic-hdr{
+  display:flex;align-items:center;
+  padding:18px 22px;
+  cursor:pointer;
+  gap:14px;
+  user-select:none;
+}
+.topic-hdr:hover{background:rgba(255,255,255,0.015)}
+.t-num{font-family:var(--mono);font-size:10px;color:var(--sub);flex-shrink:0}
+.t-title{font-family:var(--sans);font-weight:700;font-size:0.95rem;flex:1;letter-spacing:-0.2px}
+.t-badge{
+  font-family:var(--mono);
+  font-size:9px;
+  padding:2px 8px;
+  border-radius:100px;
+  background:rgba(255,255,255,0.04);
+  color:var(--sub);
+  flex-shrink:0;
+  text-transform:uppercase;
+  letter-spacing:1px;
+}
+.chevron{width:18px;height:18px;color:var(--sub);transition:transform 0.3s;flex-shrink:0}
+.topic.open .chevron{transform:rotate(180deg)}
+.topic-body{
+  display:none;
+  padding:24px 26px 28px;
+  border-top:1px solid var(--border);
+}
+.topic.open .topic-body{display:block}
+
+/* CONTENT ELEMENTS */
+h3{
+  font-family:var(--sans);
+  font-size:1rem;
+  font-weight:700;
+  color:#fff;
+  margin:22px 0 10px;
+  letter-spacing:-0.2px;
+}
+h3:first-child{margin-top:0}
+h4{font-family:var(--sans);font-size:0.88rem;font-weight:700;color:var(--sub);text-transform:uppercase;letter-spacing:1px;margin:18px 0 8px}
+p{color:#c8c8de;margin-bottom:10px}
+ul,ol{padding-left:20px;color:#c0c0d8;margin-bottom:10px}
+li{margin-bottom:5px}
+li strong{color:var(--text)}
+a{color:var(--eth)}
+
+.def{
+  border-left:3px solid var(--eth);
+  background:var(--eth-dim);
+  padding:12px 16px;
+  border-radius:0 8px 8px 0;
+  margin:14px 0;
+  font-style:italic;
+  color:#d0d0e8;
+  font-size:14.5px;
+}
+.def.hl{border-color:var(--hl);background:var(--hl-dim)}
+.def.app{border-color:var(--app);background:var(--app-dim)}
+
+table{width:100%;border-collapse:collapse;margin:14px 0;font-size:13.5px}
+th{
+  background:rgba(255,255,255,0.04);
+  padding:9px 13px;
+  text-align:left;
+  font-family:var(--mono);
+  font-size:10px;
+  color:var(--sub);
+  text-transform:uppercase;
+  letter-spacing:1px;
+  border-bottom:1px solid var(--border);
+}
+td{padding:9px 13px;border-bottom:1px solid rgba(255,255,255,0.035);color:#c0c0d8;vertical-align:top}
+tr:last-child td{border-bottom:none}
+td:first-child{color:var(--text);font-weight:600;font-family:var(--sans);font-size:13.5px}
+
+.code{
+  background:#080810;
+  border:1px solid var(--border2);
+  border-radius:8px;
+  padding:16px 18px;
+  font-family:var(--mono);
+  font-size:12.5px;
+  color:#a8d8b0;
+  margin:14px 0;
+  line-height:1.8;
+  overflow-x:auto;
+  white-space:pre;
+}
+.kw{color:#c792ea}
+.fn{color:#82aaff}
+.str{color:#c3e88d}
+.num{color:#f78c6c}
+.cm{color:#546e7a;font-style:italic}
+.ty{color:#ffcb6b}
+
+.formula{
+  background:#07070f;
+  border:1px solid var(--border2);
+  border-radius:8px;
+  padding:14px 18px;
+  font-family:var(--mono);
+  font-size:12.5px;
+  color:#22d3a5;
+  margin:14px 0;
+  line-height:2;
+}
+
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:14px 0}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin:14px 0}
+@media(max-width:700px){.grid2,.grid3{grid-template-columns:1fr}}
+.card{
+  background:rgba(255,255,255,0.025);
+  border:1px solid var(--border);
+  border-radius:10px;
+  padding:14px 16px;
+}
+.card-lbl{font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:1.5px;color:var(--sub);margin-bottom:6px}
+.card-val{font-family:var(--sans);font-size:1.1rem;font-weight:700;color:var(--eth)}
+.card-val.hl{color:var(--hl)}
+.card-val.app{color:var(--app)}
+.card-desc{font-size:12.5px;color:#8888aa;margin-top:4px;font-family:var(--sans)}
+
+.flow{display:flex;align-items:center;gap:0;flex-wrap:wrap;margin:14px 0;row-gap:8px}
+.fs{
+  background:rgba(255,255,255,0.03);
+  border:1px solid var(--border);
+  border-radius:8px;
+  padding:9px 13px;
+  font-size:12.5px;
+  font-family:var(--sans);
+  font-weight:600;
+  text-align:center;
+}
+.fa{color:var(--sub);padding:0 8px;font-size:14px}
+
+.tip{
+  background:rgba(245,158,11,0.06);
+  border:1px solid rgba(245,158,11,0.18);
+  border-radius:8px;
+  padding:12px 16px;
+  margin:16px 0;
+  font-size:13px;
+  color:#d4b090;
+  font-family:var(--sans);
+}
+.tip::before{content:'★ EXAM TIP: ';font-weight:700;color:var(--app)}
+
+.tag{display:inline-block;margin:2px;padding:2px 9px;border-radius:100px;font-size:11.5px;background:rgba(98,126,234,0.08);border:1px solid rgba(98,126,234,0.2);color:#8899ee;font-family:var(--mono)}
+.tag.hl{background:rgba(34,211,165,0.07);border-color:rgba(34,211,165,0.2);color:#22d3a5}
+
+.warn{
+  background:rgba(239,68,68,0.07);
+  border:1px solid rgba(239,68,68,0.2);
+  border-radius:8px;
+  padding:10px 14px;
+  margin:12px 0;
+  font-size:13px;
+  color:#f8a0a0;
+  font-family:var(--sans);
+}
+.warn::before{content:'⚠ ';color:var(--red)}
+
+.highlight-box{
+  background:rgba(98,126,234,0.06);
+  border:1px solid rgba(98,126,234,0.15);
+  border-radius:8px;
+  padding:14px 16px;
+  margin:14px 0;
+}
+
+.mono{font-family:var(--mono);font-size:12px;background:rgba(255,255,255,0.06);padding:2px 6px;border-radius:3px;color:#c8d8ff}
+
+/* mobile toggle */
+#mob-toggle{display:none;position:fixed;top:12px;left:12px;z-index:300;background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:8px 12px;cursor:pointer;font-family:var(--mono);font-size:11px;color:var(--text)}
+@media(max-width:900px){#mob-toggle{display:block}#sidebar.mob-open{display:flex}}
+</style>
+</head>
+<body>
+
+<!-- BACK BUTTON -->
+<a href="23Z013_blockchain_index.html" style="position: fixed; top: 20px; right: 20px; z-index: 300; background: var(--bg3); border: 1px solid var(--border); padding: 8px 16px; border-radius: 8px; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--text); text-decoration: none; transition: all 0.2s; display: flex; align-items: center; gap: 6px;" onmouseover="this.style.borderColor='var(--u3)'; this.style.color='var(--white)';" onmouseout="this.style.borderColor='var(--border)'; this.style.color='var(--text)';">
+  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+  Back
+</a>
+
+<button id="mob-toggle" onclick="document.getElementById('sidebar').classList.toggle('mob-open')">☰ Menu</button>
+
+<!-- SIDEBAR -->
+<nav id="sidebar">
+  <div class="sb-logo">
+    <h2>23Z013 Blockchain<br>Technology</h2>
+    <span>Complete Syllabus · All 5 Units</span>
+  </div>
+
+  <div class="sb-section">
+    <div class="sb-section-label">Unit 1 · Introduction (11)</div>
+    <a class="sb-link u1" onclick="goto('dist')">Distributed Systems &amp; P2P</a>
+    <a class="sb-link u1" onclick="goto('dht')">Distributed Hash Table</a>
+    <a class="sb-link u1" onclick="goto('dlt')">DLT — Private/Public/Permissioned</a>
+    <a class="sb-link u1" onclick="goto('crypto')">Cryptographic Primitives</a>
+    <a class="sb-link u1" onclick="goto('pki')">Public Key Cryptography &amp; DSA</a>
+    <a class="sb-link u1" onclick="goto('hashing')">Hashing</a>
+    <a class="sb-link u1" onclick="goto('evolution')">Blockchain Evolution &amp; Structure</a>
+    <a class="sb-link u1" onclick="goto('lifecycle')">Life of a Blockchain App</a>
+    <a class="sb-link u1" onclick="goto('consensus')">Consensus Mechanisms</a>
+    <a class="sb-link u1" onclick="goto('byzantine')">Byzantine Generals &amp; BFT</a>
+  </div>
+  <div class="sb-section">
+    <div class="sb-section-label">Unit 2 · Bitcoin (12)</div>
+    <a class="sb-link u2" onclick="goto('blockhash')">Block Hash &amp; Block Structure</a>
+    <a class="sb-link u2" onclick="goto('txlife')">Transaction Lifecycle &amp; Types</a>
+    <a class="sb-link u2" onclick="goto('merkle')">Hash Computation &amp; Merkle Tree</a>
+    <a class="sb-link u2" onclick="goto('bitcoin')">Bitcoin &amp; Its Importance</a>
+    <a class="sb-link u2" onclick="goto('p2pnet')">Bitcoin P2P Network &amp; Protocols</a>
+    <a class="sb-link u2" onclick="goto('mining')">Mining Strategy &amp; Rewards</a>
+    <a class="sb-link u2" onclick="goto('pow')">PoW vs PoS — Difficulty &amp; Hash Rate</a>
+    <a class="sb-link u2" onclick="goto('wallets')">Wallets</a>
+    <a class="sb-link u2" onclick="goto('doublespend')">Double Spending &amp; Forking</a>
+    <a class="sb-link u2" onclick="goto('coinbase')">Token &amp; Coinbase</a>
+  </div>
+  <div class="sb-section">
+    <div class="sb-section-label">Unit 3 · Ethereum (12)</div>
+    <a class="sb-link eth" onclick="goto('dapps')">Dapps</a>
+    <a class="sb-link eth" onclick="goto('smartcontracts')">Smart Contracts</a>
+    <a class="sb-link eth" onclick="goto('evm')">Ethereum Virtual Machine</a>
+    <a class="sb-link eth" onclick="goto('ethdesign')">Ethereum High-Level Design</a>
+    <a class="sb-link eth" onclick="goto('addresses')">Addresses & Accounts</a>
+    <a class="sb-link eth" onclick="goto('transactions')">Transactions</a>
+    <a class="sb-link eth" onclick="goto('currency')">Currency & Gas</a>
+    <a class="sb-link eth" onclick="goto('tokens')">Tokens</a>
+    <a class="sb-link eth" onclick="goto('dao')">DAOs</a>
+    <a class="sb-link eth" onclick="goto('btcveth')">Bitcoin vs Ethereum</a>
+    <a class="sb-link eth" onclick="goto('trie')">Trie (Patricia Merkle)</a>
+    <a class="sb-link eth" onclick="goto('solidity')">Solidity Programming</a>
+    <a class="sb-link eth" onclick="goto('remix')">Remix IDE & TestNet</a>
+    <a class="sb-link eth" onclick="goto('issues')">Issues in Solidity</a>
+  </div>
+
+  <div class="sb-section">
+    <div class="sb-section-label">Blockchain 3.0 — Hyperledger</div>
+    <a class="sb-link hl" onclick="goto('hlfabric')">Fabric Architecture</a>
+    <a class="sb-link hl" onclick="goto('identity')">Identities & Policies</a>
+    <a class="sb-link hl" onclick="goto('msp')">Membership & Access Control</a>
+    <a class="sb-link hl" onclick="goto('channels')">Channels</a>
+    <a class="sb-link hl" onclick="goto('txvalidation')">Transaction Validation</a>
+    <a class="sb-link hl" onclick="goto('hlchaincode')">Chaincode (Smart Contracts)</a>
+  </div>
+
+  <div class="sb-section">
+    <div class="sb-section-label">Applications</div>
+    <a class="sb-link app" onclick="goto('kyc')">KYC</a>
+    <a class="sb-link app" onclick="goto('food')">Food Security</a>
+    <a class="sb-link app" onclick="goto('mortgage')">Mortgage on Blockchain</a>
+    <a class="sb-link app" onclick="goto('trade')">Blockchain-Enabled Trade</a>
+    <a class="sb-link app" onclick="goto('crossborder')">Cross-Border Payments</a>
+  </div>
+
+  <div class="sb-progress">
+    <span id="prog-text">0 / 45 topics read</span>
+    <div class="progress-bar"><div class="progress-fill" id="prog-fill"></div></div>
+  </div>
+</nav>
+
+<!-- MAIN -->
+<main id="main">
+<div class="hero">
+  <div class="hero-eyebrow">23Z013 · Complete Syllabus · All 5 Units · 35 Topics</div>
+  <h1>Blockchain Technology<br>Master Study Guide</h1>
+  <p>Every topic across all units — from distributed systems and Bitcoin to Hyperledger Fabric and real-world applications — in full exam-ready depth.</p>
+  <div class="unit-pills">
+    <span class="pill" style="background:rgba(232,121,249,.1);border:1px solid rgba(232,121,249,.3);color:#e879f9">Unit 1 · Introduction · 10 Topics</span>
+    <span class="pill" style="background:rgba(249,115,22,.1);border:1px solid rgba(249,115,22,.3);color:#f97316">Unit 2 · Bitcoin · 10 Topics</span>
+    <span class="pill pill-eth">Unit 3 · Ethereum · 14 Topics</span>
+    <span class="pill pill-hl">Unit 4 · Hyperledger · 6 Topics</span>
+    <span class="pill pill-app">Unit 5 · Applications · 5 Topics</span>
+  </div>
+</div>
+
+<div class="content">
+
+<!-- ══════════════════════════════════════════════
+     UNIT 1: INTRODUCTION
+══════════════════════════════════════════════ -->
+<div class="sec-ban" id="intro-section">
+  <span class="sec-num u1">Unit 1</span>
+  <h2 class="sec-title">Introduction to Blockchain</h2>
+  <div class="sec-line"></div>
+</div>
+
+<div class="topic u1" id="dist">
+  <div class="topic-hdr" onclick="openTopic(this)">
+    <span class="t-num">1.1</span><span class="t-title">Distributed Systems &amp; P2P Networks</span><span class="t-bdg">Foundational</span>
+    <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+  </div>
+  <div class="topic-body">
+    <h3>Distributed System</h3>
+    <div class="def">A distributed system is a collection of independent computers that appear to users as a single coherent system. Nodes communicate by message passing over a network. There is no shared clock or shared memory.</div>
+    <h3>Key Properties</h3>
+    <ul>
+      <li><strong>Concurrency:</strong> Multiple nodes operate simultaneously with no single controller</li>
+      <li><strong>No global clock:</strong> Nodes rely on logical timestamps; synchronization is a core challenge</li>
+      <li><strong>Partial failures:</strong> Some nodes may fail without crashing the entire system</li>
+      <li><strong>Scalability:</strong> Capacity grows by adding more nodes (horizontal scaling)</li>
+      <li><strong>Transparency:</strong> Location, access, and migration transparency hidden from users</li>
+    </ul>
+    <h3>CAP Theorem</h3>
+    <div class="def">CAP Theorem (Brewer, 2000): A distributed system can guarantee at most 2 of 3 properties simultaneously — Consistency (all nodes see same data), Availability (every request gets a response), and Partition Tolerance (system works despite network partitions).</div>
+    <table>
+      <tr><th>System</th><th>CAP Choice</th><th>Implication</th></tr>
+      <tr><td>Bitcoin</td><td>AP (eventual consistency)</td><td>Forks resolved probabilistically over time</td></tr>
+      <tr><td>Hyperledger Fabric</td><td>CP (strong consistency)</td><td>Raft ordering guarantees consistent ordering</td></tr>
+      <tr><td>Traditional DB (MySQL)</td><td>CA</td><td>Single datacenter, no partition tolerance</td></tr>
+    </table>
+    <h3>Peer-to-Peer (P2P) Networks</h3>
+    <div class="def">A P2P network is a distributed system where each node acts as both client and server. Peers communicate directly without a central coordinator. Bitcoin and Ethereum are P2P networks.</div>
+    <div class="g2">
+      <div class="card"><div class="c-lbl">Unstructured P2P</div><div class="c-desc">Random connections. Flooding-based search. Simple but inefficient (Gnutella). Used by early Bitcoin peer discovery.</div></div>
+      <div class="card"><div class="c-lbl">Structured P2P (DHT)</div><div class="c-desc">Nodes organized by DHT. Deterministic routing. Efficient O(log n) lookups. Kademlia DHT used by Ethereum devp2p.</div></div>
+    </div>
+    <h3>P2P vs Client-Server</h3>
+    <table>
+      <tr><th>Feature</th><th>Client-Server</th><th>P2P</th></tr>
+      <tr><td>Central control</td><td>Yes (single server)</td><td>No</td></tr>
+      <tr><td>Single point of failure</td><td>Yes</td><td>No</td></tr>
+      <tr><td>Scalability</td><td>Limited by server</td><td>Scales with peers</td></tr>
+      <tr><td>Censorship resistance</td><td>Low</td><td>High</td></tr>
+      <tr><td>Trust model</td><td>Trust the server</td><td>Trust the protocol</td></tr>
+    </table>
+    <div class="tip">CAP Theorem is a guaranteed exam question. Always state: public blockchains choose AP — they sacrifice strong consistency for availability and partition tolerance. Eventual consistency in Bitcoin means forks are resolved by the longest chain rule over time.</div>
+  </div>
+</div>
+
+<div class="topic u1" id="dht">
+  <div class="topic-hdr" onclick="openTopic(this)">
+    <span class="t-num">1.2</span><span class="t-title">Distributed Hash Table (DHT)</span><span class="t-bdg">Network Layer</span>
+    <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+  </div>
+  <div class="topic-body">
+    <h3>Definition</h3>
+    <div class="def">A Distributed Hash Table (DHT) is a decentralized key-value store spread across multiple nodes. Each node is responsible for a portion of the keyspace. No central directory needed. Lookups converge in O(log n) hops.</div>
+    <h3>Core Mechanism</h3>
+    <ul>
+      <li>Every node and every data item gets a hash-based ID in the same keyspace</li>
+      <li>A node stores data whose ID is "closest" to its own ID by a distance metric</li>
+      <li>Routing tables point to progressively closer nodes</li>
+      <li>Lookup: start at any node → follow routing table → O(log n) steps to target</li>
+    </ul>
+    <h3>Kademlia DHT (Ethereum devp2p)</h3>
+    <ul>
+      <li>Node IDs are 512-bit values in Ethereum's node discovery protocol</li>
+      <li><strong>XOR distance metric:</strong> Distance(A, B) = A XOR B. Gives symmetric tree-structured keyspace.</li>
+      <li><strong>k-buckets:</strong> Each node maintains k contacts per bit-distance range</li>
+      <li>Iterative parallel queries converge in ≤ log₂(n) steps</li>
+    </ul>
+    <div class="formula">Distance(A, B) = A XOR B
+Closer node = smaller XOR value
+Lookup convergence: O(log N) hops for N total nodes
+Security: Sybil-resistant because IDs are hash-based</div>
+    <h3>DHT in Blockchain</h3>
+    <table>
+      <tr><th>Platform</th><th>DHT Usage</th></tr>
+      <tr><td>Bitcoin</td><td>DNS seeds + addr messages for peer discovery (not strict DHT)</td></tr>
+      <tr><td>Ethereum</td><td>Kademlia-based devp2p for peer discovery and routing</td></tr>
+      <tr><td>IPFS</td><td>Kademlia DHT for locating distributed file chunks</td></tr>
+    </table>
+    <div class="tip">DHT = hash ID assignment + XOR distance + O(log n) lookup. Kademlia is the specific DHT used by Ethereum. Key benefit: no central directory — fully decentralized peer discovery that scales to millions of nodes.</div>
+  </div>
+</div>
+
+<div class="topic u1" id="dlt">
+  <div class="topic-hdr" onclick="openTopic(this)">
+    <span class="t-num">1.3</span><span class="t-title">Distributed Ledger Technology — Private, Public &amp; Permissioned</span><span class="t-bdg">Core Concept</span>
+    <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+  </div>
+  <div class="topic-body">
+    <h3>What is DLT?</h3>
+    <div class="def">Distributed Ledger Technology (DLT) is a digital system for recording, sharing, and synchronizing data across multiple locations without a central administrator. Blockchain is the most prominent form of DLT — data is grouped into cryptographically linked blocks.</div>
+    <h3>Traditional Ledger vs DLT</h3>
+    <table>
+      <tr><th>Feature</th><th>Traditional (Centralized)</th><th>DLT</th></tr>
+      <tr><td>Control</td><td>Single authority</td><td>Distributed across nodes</td></tr>
+      <tr><td>Failure risk</td><td>Single point of failure</td><td>No single point of failure</td></tr>
+      <tr><td>Transparency</td><td>Opaque (limited)</td><td>Configurable (public or private)</td></tr>
+      <tr><td>Immutability</td><td>Records can be altered</td><td>Cryptographically immutable</td></tr>
+      <tr><td>Trust model</td><td>Trust the institution</td><td>Trust the protocol and mathematics</td></tr>
+    </table>
+    <h3>Three Types of Blockchain Ledgers</h3>
+    <div class="g3">
+      <div class="card"><div class="c-lbl">Public Blockchain</div><div class="c-desc">Anyone joins, reads, writes. No identity required. Maximum decentralization. Consensus via PoW/PoS. Examples: Bitcoin, Ethereum.</div></div>
+      <div class="card"><div class="c-lbl">Private Blockchain</div><div class="c-desc">Single organization controls access. All participants known and vetted. Faster and higher throughput. Example: enterprise internal audit chain.</div></div>
+      <div class="card"><div class="c-lbl">Permissioned (Consortium)</div><div class="c-desc">Group of known organizations jointly govern. Known participants. High throughput. Examples: Hyperledger Fabric, R3 Corda, Quorum.</div></div>
+    </div>
+    <h3>Full Comparison</h3>
+    <table>
+      <tr><th>Property</th><th>Public</th><th>Private</th><th>Permissioned</th></tr>
+      <tr><td>Access</td><td>Open to all</td><td>Single org controls</td><td>Consortium controls</td></tr>
+      <tr><td>Participants</td><td>Anonymous</td><td>Known</td><td>Known and vetted</td></tr>
+      <tr><td>Consensus</td><td>PoW / PoS</td><td>Centralized / PBFT</td><td>PBFT / Raft</td></tr>
+      <tr><td>Throughput</td><td>Low (7–30 TPS)</td><td>Very high</td><td>High (1000+ TPS)</td></tr>
+      <tr><td>Energy</td><td>High (PoW)</td><td>Very low</td><td>Low</td></tr>
+      <tr><td>Privacy</td><td>Low</td><td>High</td><td>Configurable</td></tr>
+      <tr><td>Example</td><td>Bitcoin, Ethereum</td><td>Internal chain</td><td>Hyperledger, Corda</td></tr>
+    </table>
+    <div class="tip">This is a guaranteed 10-mark question. Know all three types with named examples. The comparison table is the core of the answer. Key insight: permissioned = known participants + configurable privacy + high throughput = ideal for enterprise blockchain.</div>
+  </div>
+</div>
+
+<div class="topic u1" id="crypto">
+  <div class="topic-hdr" onclick="openTopic(this)">
+    <span class="t-num">1.4</span><span class="t-title">Cryptographic Primitives</span><span class="t-bdg">Security</span>
+    <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+  </div>
+  <div class="topic-body">
+    <h3>Definition</h3>
+    <div class="def">Cryptographic primitives are the fundamental mathematical building blocks of secure systems. Blockchain relies on four key primitives: Hash Functions, Symmetric Encryption, Asymmetric Cryptography, and Digital Signatures.</div>
+    <h3>1. Hash Functions</h3>
+    <ul>
+      <li>Maps arbitrary input → fixed-length digest deterministically and one-way</li>
+      <li>Six properties: deterministic, one-way, 2nd pre-image resistance, collision resistant, avalanche effect, fixed output</li>
+      <li>Bitcoin: SHA-256 (double SHA-256). Ethereum: Keccak-256.</li>
+      <li>Uses: block chaining, PoW, Merkle trees, address generation</li>
+    </ul>
+    <h3>2. Symmetric Encryption</h3>
+    <ul>
+      <li>Same key for encryption and decryption. Fast. Problem: secure key distribution.</li>
+      <li>Algorithms: AES-256, ChaCha20</li>
+      <li>In blockchain: encrypts private keys in wallet keystore JSON files</li>
+    </ul>
+    <h3>3. Asymmetric (Public Key) Cryptography</h3>
+    <ul>
+      <li>Key pair: Public Key (share freely) + Private Key (keep secret)</li>
+      <li>Blockchain: ECDSA on secp256k1 curve for all transaction signing</li>
+      <li>Private key → public key via elliptic curve multiplication (one-way)</li>
+    </ul>
+    <h3>4. Digital Signatures</h3>
+    <ul>
+      <li>Sign: <span class="mono">sig = ECDSA(privateKey, hash(tx))</span></li>
+      <li>Verify: <span class="mono">ECDSA_Verify(publicKey, tx, sig) → true/false</span></li>
+      <li>Every Bitcoin/Ethereum transaction signed by sender's private key</li>
+    </ul>
+    <h3>5. Commitment Schemes</h3>
+    <ul>
+      <li>Commit to a value without revealing: <span class="mono">commit = Hash(value || nonce)</span></li>
+      <li>Used in Zero-Knowledge Proofs and sealed-bid DeFi auctions</li>
+    </ul>
+    <h3>Usage in Blockchain</h3>
+    <table>
+      <tr><th>Primitive</th><th>Blockchain Application</th></tr>
+      <tr><td>Hash function</td><td>Block linking, PoW, Merkle tree, address generation</td></tr>
+      <tr><td>Symmetric encryption</td><td>Wallet keystore file encryption</td></tr>
+      <tr><td>Asymmetric cryptography</td><td>Key generation, address derivation, tx signing</td></tr>
+      <tr><td>Digital signature</td><td>Authorize every transaction (ECDSA secp256k1)</td></tr>
+      <tr><td>Commitment scheme</td><td>ZKP, sealed auctions in DeFi</td></tr>
+    </table>
+    <div class="tip">List all 5 primitives with their blockchain use. Hash functions are most important — the 6 properties must be memorized. ECDSA secp256k1 is the specific algorithm — not RSA, not generic DSA.</div>
+  </div>
+</div>
+
+<div class="topic u1" id="pki">
+  <div class="topic-hdr" onclick="openTopic(this)">
+    <span class="t-num">1.5</span><span class="t-title">Public Key Cryptography &amp; Digital Signature Algorithm</span><span class="t-bdg">Core Crypto</span>
+    <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+  </div>
+  <div class="topic-body">
+    <h3>Public Key Cryptography</h3>
+    <div class="def">Asymmetric cryptography uses a mathematically linked key pair: public key (shared freely) and private key (kept secret). What one encrypts, only the other decrypts. Blockchain uses ECDSA on the secp256k1 elliptic curve.</div>
+    <h3>RSA vs ECDSA</h3>
+    <table>
+      <tr><th>Property</th><th>RSA</th><th>ECDSA (Blockchain)</th></tr>
+      <tr><td>Math basis</td><td>Integer factorization</td><td>Elliptic Curve Discrete Log (ECDLP)</td></tr>
+      <tr><td>Key size (128-bit security)</td><td>3072 bits</td><td>256 bits (12x smaller)</td></tr>
+      <tr><td>Signature size</td><td>~384 bytes</td><td>64 bytes</td></tr>
+      <tr><td>Speed</td><td>Slower</td><td>Much faster</td></tr>
+      <tr><td>Blockchain use</td><td>Not used</td><td>Bitcoin, Ethereum</td></tr>
+    </table>
+    <h3>Elliptic Curve Cryptography</h3>
+    <ul>
+      <li>Curve equation: <strong>y² = x³ + ax + b (mod p)</strong> over finite field</li>
+      <li>secp256k1 (Bitcoin/Ethereum): y² = x³ + 7 (mod p), p = 2²⁵⁶ − 2³² − 977</li>
+      <li>Private key k: random 256-bit integer</li>
+      <li>Public key K = k × G (point multiplication — one-way operation)</li>
+    </ul>
+    <div class="formula">Private Key:   k  (256-bit random)
+Public Key:    K = k × G  (G = secp256k1 generator point)
+
+Ethereum address = last 20 bytes of Keccak256(K)
+Bitcoin address  = Base58Check(0x00 + RIPEMD160(SHA256(K)))</div>
+    <h3>ECDSA Signing</h3>
+    <ol>
+      <li>z = hash(transaction data)</li>
+      <li>Generate random nonce k (MUST be unique per signature)</li>
+      <li>R = k × G; r = R.x mod n</li>
+      <li>s = k⁻¹ × (z + r × privateKey) mod n</li>
+      <li>Signature = (r, s, v) appended to transaction</li>
+    </ol>
+    <h3>ECDSA Verification</h3>
+    <ol>
+      <li>u1 = z × s⁻¹ mod n; u2 = r × s⁻¹ mod n</li>
+      <li>P = u1 × G + u2 × publicKey</li>
+      <li>Valid if P.x mod n == r</li>
+    </ol>
+    <div class="warn">If the same k is reused in two ECDSA signatures, the private key is algebraically recoverable. This is how the Sony PS3 was hacked (2010). Bitcoin wallets use RFC 6979 deterministic k generation to prevent this.</div>
+    <div class="tip">Know K = k × G (key derivation). Address = last 20 bytes of Keccak256(pubkey). ECDSA gives 256-bit security with 64-byte compact signatures. The k-reuse vulnerability is a frequent follow-up question.</div>
+  </div>
+</div>
+
+<div class="topic u1" id="hashing">
+  <div class="topic-hdr" onclick="openTopic(this)">
+    <span class="t-num">1.6</span><span class="t-title">Hashing</span><span class="t-bdg">Foundation</span>
+    <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+  </div>
+  <div class="topic-body">
+    <h3>Definition</h3>
+    <div class="def">A cryptographic hash function maps arbitrary-length input to a fixed-size digest deterministically and one-way. Even a one-bit input change produces a completely different hash — the avalanche effect.</div>
+    <h3>Six Properties</h3>
+    <table>
+      <tr><th>Property</th><th>Meaning</th><th>Blockchain Use</th></tr>
+      <tr><td>Deterministic</td><td>Same input → always same output</td><td>All nodes compute identical block hash</td></tr>
+      <tr><td>Pre-image resistance</td><td>Given H(x), cannot find x</td><td>PoW: cannot reverse hash to find nonce cheaply</td></tr>
+      <tr><td>2nd Pre-image resistance</td><td>Given x, cannot find x' with H(x')=H(x)</td><td>Cannot forge tx with same hash</td></tr>
+      <tr><td>Collision resistance</td><td>Cannot find any x≠y where H(x)=H(y)</td><td>Merkle tree integrity</td></tr>
+      <tr><td>Avalanche effect</td><td>1-bit change → ~50% output bits flip</td><td>PoW: tiny nonce change → completely new hash</td></tr>
+      <tr><td>Fixed output size</td><td>Always same digest length</td><td>Predictable 32-byte header fields</td></tr>
+    </table>
+    <h3>Hash Algorithms Used</h3>
+    <table>
+      <tr><th>Algorithm</th><th>Output</th><th>Used By</th><th>Notes</th></tr>
+      <tr><td>SHA-256</td><td>256 bits</td><td>Bitcoin (as SHA256d)</td><td>SHA-2 family, NSA designed</td></tr>
+      <tr><td>Keccak-256</td><td>256 bits</td><td>Ethereum</td><td>SHA-3 competition winner. Note: ≠ NIST SHA-3 (different padding)</td></tr>
+      <tr><td>RIPEMD-160</td><td>160 bits</td><td>Bitcoin addresses</td><td>Shortens address + extra security layer</td></tr>
+    </table>
+    <div class="formula">Bitcoin block hash:
+  SHA256(SHA256(80-byte-block-header)) = valid if < target
+
+Ethereum address derivation:
+  Keccak256(pubkey)[12:32] = 20-byte address
+
+Bitcoin address:
+  Base58Check(0x00 + RIPEMD160(SHA256(pubkey)))</div>
+    <h3>Hash Uses in Blockchain</h3>
+    <ul>
+      <li><strong>Block chaining:</strong> prevHash in each header — tamper makes hash mismatch</li>
+      <li><strong>PoW puzzle:</strong> Find nonce so SHA256d(header) &lt; target</li>
+      <li><strong>Merkle tree:</strong> All transactions summarized in single 32-byte Merkle Root</li>
+      <li><strong>Address generation:</strong> public key → hash(es) → shorter, more secure address</li>
+      <li><strong>Transaction ID:</strong> SHA256d(serialized transaction)</li>
+      <li><strong>State root:</strong> Ethereum hashes world state to single 32-byte root per block</li>
+    </ul>
+    <div class="tip">All 6 properties must be listed. SHA-256 = Bitcoin; Keccak-256 = Ethereum. Bitcoin uses double SHA-256 for extra collision resistance. The avalanche effect is what makes PoW work — changing nonce by 1 completely changes the entire hash output.</div>
+  </div>
+</div>
+
+<div class="topic u1" id="evolution">
+  <div class="topic-hdr" onclick="openTopic(this)">
+    <span class="t-num">1.7</span><span class="t-title">Blockchain Evolution &amp; Structure of Blockchain</span><span class="t-bdg">History + Structure</span>
+    <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+  </div>
+  <div class="topic-body">
+    <h3>Blockchain Generations</h3>
+    <div class="g3">
+      <div class="card"><div class="c-lbl">Blockchain 1.0 — 2009</div><div class="c-desc">Bitcoin. Cryptocurrency and digital cash. PoW consensus. UTXO model. Limited scripting.</div></div>
+      <div class="card"><div class="c-lbl">Blockchain 2.0 — 2015</div><div class="c-desc">Ethereum. Smart contracts. Turing-complete EVM. DApps, ICOs, DeFi. Programmable blockchain.</div></div>
+      <div class="card"><div class="c-lbl">Blockchain 3.0 — 2016+</div><div class="c-desc">Enterprise. Hyperledger Fabric, Corda, Quorum. Permissioned. Supply chain, healthcare, finance.</div></div>
+    </div>
+    <h3>Historical Timeline</h3>
+    <table>
+      <tr><th>Year</th><th>Milestone</th></tr>
+      <tr><td>1991</td><td>Haber &amp; Stornetta — first blockchain-like timestamping for documents</td></tr>
+      <tr><td>2008</td><td>Satoshi Nakamoto publishes Bitcoin whitepaper</td></tr>
+      <tr><td>Jan 3, 2009</td><td>Bitcoin genesis block. Coinbase: "The Times 03/Jan/2009 Chancellor on brink of second bailout for banks"</td></tr>
+      <tr><td>2010</td><td>First BTC purchase: 10,000 BTC for two pizzas (Laszlo Hanyecz)</td></tr>
+      <tr><td>2013</td><td>Vitalik Buterin publishes Ethereum whitepaper</td></tr>
+      <tr><td>2015</td><td>Ethereum mainnet launch. Linux Foundation launches Hyperledger.</td></tr>
+      <tr><td>2016</td><td>The DAO hack ($60M). Ethereum hard fork → ETH and ETC.</td></tr>
+      <tr><td>2022</td><td>Ethereum "The Merge" → Proof of Stake. 99.95% energy reduction.</td></tr>
+      <tr><td>2024</td><td>Bitcoin 4th halving: 3.125 BTC reward. Bitcoin ETF approved in US.</td></tr>
+    </table>
+    <h3>Structure of a Blockchain</h3>
+    <div class="def">A blockchain is an ordered, append-only, cryptographically linked list of blocks. Each block contains transactions and the hash of the previous block. Altering any block invalidates all subsequent blocks.</div>
+    <div class="g2">
+      <div class="card"><div class="c-lbl">Block Header</div><div class="c-desc">prevHash, Merkle Root, timestamp, nonce, difficulty (bits), version. 80 bytes in Bitcoin.</div></div>
+      <div class="card"><div class="c-lbl">Block Body</div><div class="c-desc">Transaction count + list of all transactions. First tx = coinbase (creates new BTC).</div></div>
+    </div>
+    <div class="formula">Block N:   hash_N = SHA256d(header_N)
+Block N+1: prevHash = hash_N
+If Block N altered → hash_N changes → N+1 prevHash mismatch → INVALID
+Attacker must re-mine all subsequent blocks → computationally infeasible</div>
+    <div class="tip">3 blockchain generations with examples. The chain-linking formula = WHY blockchain is immutable. Genesis block (Block 0) has prevHash = 0x0000...0000.</div>
+  </div>
+</div>
+
+<div class="topic u1" id="lifecycle">
+  <div class="topic-hdr" onclick="openTopic(this)">
+    <span class="t-num">1.8</span><span class="t-title">Life of a Blockchain Application</span><span class="t-bdg">Process</span>
+    <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+  </div>
+  <div class="topic-body">
+    <h3>Overview</h3>
+    <p>A blockchain application has a distinct lifecycle from design to live operation. Each phase has blockchain-specific concerns absent from traditional software development.</p>
+    <h3>Phase 1: Problem Identification &amp; Design</h3>
+    <ul>
+      <li>Suitability check: multiple untrusted parties? shared data? immutability needed?</li>
+      <li>Choose type: public (Ethereum), permissioned (Fabric), or Layer-2</li>
+      <li>Define actors, on-chain vs off-chain data, state variables, events</li>
+    </ul>
+    <h3>Phase 2: Development</h3>
+    <ul>
+      <li>Smart contracts in Solidity (Ethereum) or Go/Java chaincode (Hyperledger)</li>
+      <li>Frontend DApp using React + Web3.js / Ethers.js</li>
+      <li>Local dev environment: Hardhat / Ganache (Ethereum) or Fabric test network</li>
+    </ul>
+    <h3>Phase 3: Testing</h3>
+    <ul>
+      <li>Unit tests, integration tests, end-to-end tests</li>
+      <li><strong>Security audit:</strong> Mandatory third-party audit (Certik, Trail of Bits)</li>
+      <li>TestNet deployment on Sepolia (Ethereum) for real-network testing</li>
+    </ul>
+    <h3>Phase 4: Deployment</h3>
+    <ul>
+      <li>Deploy via transaction (to = null, data = bytecode)</li>
+      <li>Verify source code on Etherscan. Record ABI and contract address.</li>
+    </ul>
+    <h3>Phase 5: Operation &amp; Governance</h3>
+    <ul>
+      <li>Monitor with The Graph or Tenderly</li>
+      <li>Upgrades via proxy pattern (UUPS or Transparent)</li>
+      <li>Community governance via DAO for parameter changes</li>
+    </ul>
+    <h3>Blockchain Suitability</h3>
+    <table>
+      <tr><th>Question</th><th>If Yes</th><th>If No</th></tr>
+      <tr><td>Multiple untrusted parties?</td><td>Use blockchain</td><td>Central DB sufficient</td></tr>
+      <tr><td>Shared auditable data needed?</td><td>Use blockchain</td><td>Private DB</td></tr>
+      <tr><td>Immutability required?</td><td>Use blockchain</td><td>Mutable DB</td></tr>
+      <tr><td>Throughput &gt; 10,000 TPS?</td><td>Layer-2 or private chain</td><td>Traditional DB faster</td></tr>
+    </table>
+    <div class="tip">The suitability framework shows critical thinking — knowing when NOT to use blockchain impresses examiners. Key insight: blockchain adds value when multiple parties who don't fully trust each other need to share verified, immutable data.</div>
+  </div>
+</div>
+
+<div class="topic u1" id="consensus">
+  <div class="topic-hdr" onclick="openTopic(this)">
+    <span class="t-num">1.9</span><span class="t-title">Consensus Mechanisms</span><span class="t-bdg">Protocol</span>
+    <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+  </div>
+  <div class="topic-body">
+    <h3>Definition</h3>
+    <div class="def">Consensus is the process by which all nodes in a distributed blockchain network agree on the current ledger state — despite failures, delays, and potentially malicious actors. Consensus replaces the trusted third party of traditional systems.</div>
+    <h3>1. Proof of Work (PoW)</h3>
+    <ul>
+      <li>Find nonce so SHA256d(block_header) &lt; difficulty_target</li>
+      <li>Win probability ∝ hash rate fraction. Security: need &gt;51% of total hash rate to attack.</li>
+      <li><strong>Pros:</strong> Battle-tested, Sybil-resistant. <strong>Cons:</strong> Energy-intensive, 10 min blocks.</li>
+      <li>Used by: Bitcoin</li>
+    </ul>
+    <h3>2. Proof of Stake (PoS)</h3>
+    <ul>
+      <li>Validators stake ETH. Selection ∝ stake. Misbehavior = slashing (lose stake).</li>
+      <li>Ethereum: 32 ETH minimum stake. Block time: 12 seconds. 99.95% less energy than PoW.</li>
+      <li>Used by: Ethereum (post-Merge 2022), Cardano, Solana</li>
+    </ul>
+    <h3>3. Delegated PoS (DPoS)</h3>
+    <ul>
+      <li>Token holders elect fixed set of delegates (e.g., 21 in EOS)</li>
+      <li>High throughput, more centralized. Used by: EOS, TRON</li>
+    </ul>
+    <h3>4. PBFT</h3>
+    <ul>
+      <li>3-phase: Pre-prepare → Prepare → Commit. Tolerates ⌊(n-1)/3⌋ Byzantine nodes.</li>
+      <li>O(n²) message complexity. Requires known participants. Used in permissioned chains.</li>
+    </ul>
+    <h3>5. Raft</h3>
+    <ul>
+      <li>Crash Fault Tolerant (CFT). Leader election + log replication. Tolerates (n-1)/2 crashes.</li>
+      <li>Used by Hyperledger Fabric v2.x ordering service.</li>
+    </ul>
+    <h3>Comparison</h3>
+    <table>
+      <tr><th>Consensus</th><th>Fault Type</th><th>TPS</th><th>Energy</th><th>Example</th></tr>
+      <tr><td>PoW</td><td>51% hash attack</td><td>7</td><td>Very High</td><td>Bitcoin</td></tr>
+      <tr><td>PoS</td><td>67% stake attack</td><td>~30</td><td>Very Low</td><td>Ethereum</td></tr>
+      <tr><td>DPoS</td><td>Majority delegates</td><td>1000+</td><td>Low</td><td>EOS</td></tr>
+      <tr><td>PBFT</td><td>(n-1)/3 Byzantine</td><td>1000+</td><td>Low</td><td>Hyperledger (old)</td></tr>
+      <tr><td>Raft</td><td>(n-1)/2 crashes</td><td>1000+</td><td>Low</td><td>Hyperledger Fabric</td></tr>
+    </table>
+    <div class="tip">Know PoW formula, PoS mechanism, and BFT (malicious) vs CFT (crash only). Hyperledger Fabric uses Raft (CFT) because participants are known/authenticated — no Byzantine behavior assumed in enterprise consortiums.</div>
+  </div>
+</div>
+
+<div class="topic u1" id="byzantine">
+  <div class="topic-hdr" onclick="openTopic(this)">
+    <span class="t-num">1.10</span><span class="t-title">Byzantine Generals Problem &amp; Fault Tolerance</span><span class="t-bdg">Theory</span>
+    <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+  </div>
+  <div class="topic-body">
+    <h3>The Problem</h3>
+    <div class="def">Formulated by Lamport, Shostak &amp; Pease (1982). Several Byzantine army generals must agree (attack or retreat) via messages. Some generals may be traitors sending conflicting messages. The problem: how can loyal generals reach consensus despite traitors?</div>
+    <h3>Key Result</h3>
+    <div class="formula">Byzantine consensus requires: n > 3f
+  n = total nodes, f = Byzantine (malicious) faulty nodes
+  PBFT tolerates: f = floor((n-1)/3)
+
+Examples:
+  n=4, f=1: possible (4 > 3) — minimum viable BFT
+  n=3, f=1: impossible (3 = 3, not greater)
+  n=7, f=2: possible (7 > 6)</div>
+    <h3>Failure Types</h3>
+    <table>
+      <tr><th>Type</th><th>Description</th><th>Example</th></tr>
+      <tr><td>Crash Failure</td><td>Node stops completely. No messages sent.</td><td>Server power loss</td></tr>
+      <tr><td>Omission Failure</td><td>Node fails to send/receive some messages</td><td>Network packet loss</td></tr>
+      <tr><td>Byzantine Failure</td><td>Node sends arbitrary, inconsistent, malicious messages</td><td>Compromised miner</td></tr>
+    </table>
+    <h3>PBFT Protocol (3 Phases)</h3>
+    <div class="flow">
+      <div class="fs">Client sends<br>request to Primary</div><div class="fa">→</div>
+      <div class="fs">Pre-Prepare<br>Primary broadcasts</div><div class="fa">→</div>
+      <div class="fs">Prepare<br>All nodes broadcast<br>(collect 2f messages)</div><div class="fa">→</div>
+      <div class="fs">Commit<br>All broadcast<br>(collect 2f+1)</div><div class="fa">→</div>
+      <div class="fs">Execute &amp;<br>Reply to client</div>
+    </div>
+    <p>Communication: O(n²) messages per round. Limits scalability to ~100 nodes practically.</p>
+    <h3>Bitcoin's BFT Solution</h3>
+    <p>Bitcoin solves the Byzantine Generals Problem probabilistically using PoW: an attacker needs &gt;50% hash power. Economic incentives make honest mining more profitable than attacking. This Nakamoto consensus approach is practically equivalent to BFT at Internet scale.</p>
+    <h3>Fault Tolerance Summary</h3>
+    <table>
+      <tr><th>Type</th><th>Handles</th><th>Limit</th><th>Used In</th></tr>
+      <tr><td>CFT</td><td>Crashes only</td><td>(n-1)/2</td><td>Raft, Paxos</td></tr>
+      <tr><td>BFT</td><td>Malicious + crash</td><td>(n-1)/3</td><td>PBFT, Tendermint</td></tr>
+      <tr><td>Nakamoto</td><td>Hash/stake attacks</td><td>&lt;51% honest</td><td>Bitcoin, Ethereum</td></tr>
+    </table>
+    <div class="tip">The n &gt; 3f formula is essential — always state it. Draw the 3-phase PBFT flow. Key insight: Bitcoin is an elegant economic solution to the Byzantine Generals Problem — not pure algorithm theory but practical cryptoeconomics.</div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     UNIT 2: BITCOIN
+══════════════════════════════════════════════ -->
+<div class="sec-ban" id="bitcoin-section">
+  <span class="sec-num u2">Unit 2</span>
+  <h2 class="sec-title">Blockchain 1.0 — Bitcoin &amp; Cryptocurrency</h2>
+  <div class="sec-line"></div>
+</div>
+
+<div class="topic u2" id="blockhash">
+  <div class="topic-hdr" onclick="openTopic(this)">
+    <span class="t-num">2.1</span><span class="t-title">Block Hash &amp; Structure of Block — Syntax, Structures &amp; Validation</span><span class="t-bdg">Core</span>
+    <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+  </div>
+  <div class="topic-body">
+    <h3>Bitcoin Block Structure</h3>
+    <div class="def u2">A Bitcoin block consists of an 80-byte Block Header and a Block Body containing transactions. The block hash is SHA256(SHA256(80-byte-header)) and must be below the difficulty target to be valid.</div>
+    <h3>Block Header Fields (80 bytes total)</h3>
+    <table>
+      <tr><th>Field</th><th>Size</th><th>Description</th></tr>
+      <tr><td>Version</td><td>4 bytes</td><td>Block version number (protocol rules to follow)</td></tr>
+      <tr><td>Previous Block Hash</td><td>32 bytes</td><td>SHA256d of previous block header — the chain link</td></tr>
+      <tr><td>Merkle Root</td><td>32 bytes</td><td>Root hash of Merkle tree of all transactions in this block</td></tr>
+      <tr><td>Timestamp</td><td>4 bytes</td><td>Unix timestamp. Must be &gt; median of last 11 blocks.</td></tr>
+      <tr><td>Bits (Difficulty Target)</td><td>4 bytes</td><td>Compact encoding of current PoW difficulty target</td></tr>
+      <tr><td>Nonce</td><td>4 bytes</td><td>32-bit counter miners increment to find valid hash</td></tr>
+    </table>
+    <h3>Block Body</h3>
+    <ul>
+      <li><strong>Transaction Counter:</strong> Variable-length integer (varint) encoding number of transactions</li>
+      <li><strong>Transactions:</strong> List starting with coinbase tx (index 0), then regular txs by fee priority</li>
+      <li>Max block size: 1 MB base (4 MB weight with SegWit witness data)</li>
+    </ul>
+    <h3>Block Hash Computation</h3>
+    <div class="formula">block_hash = SHA256(SHA256(80-byte-header))
+           = SHA256d(version + prevHash + merkleRoot + timestamp + bits + nonce)
+
+Valid block: block_hash &lt; target (expressed as 0000...00xxxxx in hex)
+More leading zeros = more difficult target = more work required
+
+Example valid hash:
+  0000000000000000000b2e4b...  (19 leading zeros = ~difficulty 30 trillion)</div>
+    <h3>Block Validation Rules</h3>
+    <ul>
+      <li>Block hash must satisfy difficulty target (≤ target value)</li>
+      <li>Previous block hash must reference a known valid block in the chain</li>
+      <li>Timestamp within acceptable range (not too far in past/future)</li>
+      <li>Merkle root must match SHA256d-computed root of all included transactions</li>
+      <li>First transaction must be coinbase; all others independently valid</li>
+      <li>No double-spend: no UTXO referenced more than once</li>
+      <li>Total output value ≤ total input value + block reward</li>
+      <li>Block weight ≤ 4,000,000 weight units</li>
+    </ul>
+    <h3>Genesis Block (Block 0)</h3>
+    <div class="hbox"><p>Mined by Satoshi Nakamoto, January 3, 2009. Coinbase message: <em>"The Times 03/Jan/2009 Chancellor on brink of second bailout for banks"</em> — proof of timestamp and political statement. Previous hash = 0x0000...0000 (no predecessor). 50 BTC reward, never spendable (no outputs for unlock).</p></div>
+    <div class="tip">Know all 6 header fields with their sizes (total 80 bytes). Block hash = SHA256d of header. Leading zeros = difficulty (more zeros = harder). Validation rules: difficulty + prev hash + merkle root + no double spend + output ≤ input + reward.</div>
+  </div>
+</div>
+
+<div class="topic u2" id="txlife">
+  <div class="topic-hdr" onclick="openTopic(this)">
+    <span class="t-num">2.2</span><span class="t-title">Transaction Lifecycle &amp; Transaction Types</span><span class="t-bdg">Core</span>
+    <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+  </div>
+  <div class="topic-body">
+    <h3>Bitcoin Transaction Structure</h3>
+    <div class="def u2">A Bitcoin transaction consumes existing UTXOs (unspent outputs) as inputs and creates new UTXOs as outputs, signed by the owner's private key. Value is conserved: total inputs = total outputs + miner fee.</div>
+    <h3>Transaction Fields</h3>
+    <table>
+      <tr><th>Field</th><th>Description</th></tr>
+      <tr><td>Version</td><td>Transaction format version (1 or 2)</td></tr>
+      <tr><td>Inputs</td><td>List of UTXOs consumed: {prev_txid, output_index, scriptSig/witness, sequence}</td></tr>
+      <tr><td>Outputs</td><td>New UTXOs created: {value in satoshi, scriptPubKey (locking script)}</td></tr>
+      <tr><td>Locktime</td><td>Earliest block/timestamp when tx can be mined (0 = immediate)</td></tr>
+    </table>
+    <h3>UTXO Model</h3>
+    <p>Bitcoin has no accounts. It tracks Unspent Transaction Outputs. Every UTXO is a "coin" locked to a public key hash. To spend, you provide a valid unlocking script (signature + public key).</p>
+    <div class="formula">Miner Fee = Sum(Input Values) - Sum(Output Values)
+Example:
+  Inputs:  1.0 BTC (from Alice's UTXO)
+  Outputs: 0.7 BTC (to Bob) + 0.29 BTC (Alice change) + 0.01 BTC (fee)
+  Fee automatically goes to the miner</div>
+    <h3>Transaction Lifecycle</h3>
+    <div class="flow">
+      <div class="fs">Create tx<br>(inputs + outputs)</div><div class="fa">→</div>
+      <div class="fs">Sign with<br>ECDSA private key</div><div class="fa">→</div>
+      <div class="fs">Broadcast<br>to P2P network</div><div class="fa">→</div>
+      <div class="fs">Enters mempool<br>(unconfirmed)</div><div class="fa">→</div>
+      <div class="fs">Miner selects<br>(by fee rate)</div><div class="fa">→</div>
+      <div class="fs">Included in<br>mined block</div><div class="fa">→</div>
+      <div class="fs">6 confirmations<br>= final</div>
+    </div>
+    <h3>Bitcoin Transaction Types</h3>
+    <table>
+      <tr><th>Type</th><th>Script</th><th>Description</th></tr>
+      <tr><td>P2PKH</td><td>OP_DUP OP_HASH160 &lt;hash&gt; OP_EQUALVERIFY OP_CHECKSIG</td><td>Most common. Pay to address. BIP13.</td></tr>
+      <tr><td>P2PK</td><td>&lt;pubkey&gt; OP_CHECKSIG</td><td>Original format. Early blocks.</td></tr>
+      <tr><td>P2SH</td><td>OP_HASH160 &lt;scriptHash&gt; OP_EQUAL</td><td>Multisig, complex scripts. BIP16.</td></tr>
+      <tr><td>P2WPKH</td><td>OP_0 &lt;pubKeyHash&gt;</td><td>SegWit (BIP141). Smaller witness data.</td></tr>
+      <tr><td>P2TR</td><td>OP_1 &lt;tweakedPubKey&gt;</td><td>Taproot (BIP341, 2021). Privacy + efficiency.</td></tr>
+      <tr><td>Coinbase</td><td>Arbitrary data</td><td>First tx in block. No inputs. Creates new BTC.</td></tr>
+    </table>
+    <h3>Transaction Confirmation Levels</h3>
+    <ul>
+      <li>1 confirmation = in one block. Small amounts acceptable.</li>
+      <li>3 confirmations = medium confidence (~30 min)</li>
+      <li>6 confirmations = standard finality (~1 hour). Reversal requires re-mining 6 blocks.</li>
+    </ul>
+    <div class="tip">Know P2PKH script exactly — it's the most common. The UTXO model: no accounts, only coins locked to addresses. Fee = inputs - outputs (leftover automatically becomes miner fee). 6 confirmations = practically irreversible.</div>
+  </div>
+</div>
+
+<div class="topic u2" id="merkle">
+  <div class="topic-hdr" onclick="openTopic(this)">
+    <span class="t-num">2.3</span><span class="t-title">Hash Computation &amp; Merkle Hash Tree</span><span class="t-bdg">Data Structure</span>
+    <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+  </div>
+  <div class="topic-body">
+    <h3>What is a Merkle Tree?</h3>
+    <div class="def u2">A Merkle Tree (hash tree) is a binary tree where every leaf is the hash of a transaction, and every internal node is the hash of its two children. The Merkle Root summarizes all transactions in a 32-byte value stored in the block header.</div>
+    <h3>Construction Algorithm</h3>
+    <div class="formula">Given transactions: [Tx_A, Tx_B, Tx_C, Tx_D]
+
+Layer 0 (leaves):
+  H_A = SHA256d(Tx_A)
+  H_B = SHA256d(Tx_B)
+  H_C = SHA256d(Tx_C)
+  H_D = SHA256d(Tx_D)
+
+Layer 1:
+  H_AB = SHA256d(H_A || H_B)   [|| = concatenation]
+  H_CD = SHA256d(H_C || H_D)
+
+Merkle Root (Layer 2):
+  Root = SHA256d(H_AB || H_CD)  ← stored in block header
+
+Odd number of txs: duplicate the last tx (e.g., Tx_D || Tx_D)</div>
+    <h3>Why Merkle Trees?</h3>
+    <ul>
+      <li><strong>Compact header:</strong> All transactions summarized in 32-byte root in 80-byte header</li>
+      <li><strong>Merkle Proofs (SPV):</strong> Prove a tx is in a block with only O(log n) hashes — without all txs</li>
+      <li><strong>Tamper detection:</strong> Any change to any tx → different leaf hash → different root → invalid block</li>
+      <li><strong>Efficiency:</strong> For 1 million transactions, proof needs only ~20 hashes (log₂ 1M ≈ 20)</li>
+    </ul>
+    <h3>Merkle Proof Example</h3>
+    <p>To prove Tx_C is in a block with 4 transactions, provide: [Tx_C, H_D, H_AB]</p>
+    <ol>
+      <li>Compute H_C = SHA256d(Tx_C)</li>
+      <li>Compute H_CD = SHA256d(H_C || H_D)</li>
+      <li>Compute Root' = SHA256d(H_AB || H_CD)</li>
+      <li>If Root' == block header Merkle Root → PROVEN (tx is in block)</li>
+    </ol>
+    <h3>SPV (Simplified Payment Verification)</h3>
+    <p>Mobile wallets use SPV: download only 80-byte block headers (not full blocks). Verify payments using Merkle proofs from full nodes. Headers-only = ~60 MB for entire Bitcoin history vs ~600 GB for full chain.</p>
+    <h3>Merkle Tree Across Blockchains</h3>
+    <table>
+      <tr><th>Blockchain</th><th>Merkle Tree Usage</th></tr>
+      <tr><td>Bitcoin</td><td>One Merkle tree of transactions per block → Merkle Root in header</td></tr>
+      <tr><td>Ethereum</td><td>Three MPTs per block: transactions, receipts, world state</td></tr>
+      <tr><td>Hyperledger</td><td>Hash of block data covering all transactions in block</td></tr>
+    </table>
+    <div class="tip">Draw the 4-leaf tree with SHA256d formulas at each node. Merkle Proof = O(log n) hashes. This enables SPV light clients. If asked about "hash computation" — show the SHA256d formula. Merkle Root integrity means any tampered tx completely changes the root.</div>
+  </div>
+</div>
+
+<div class="topic u2" id="bitcoin">
+  <div class="topic-hdr" onclick="openTopic(this)">
+    <span class="t-num">2.4</span><span class="t-title">Bitcoin &amp; Its Importance / Creation of Coins</span><span class="t-bdg">Foundational</span>
+    <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+  </div>
+  <div class="topic-body">
+    <h3>What is Bitcoin?</h3>
+    <div class="def u2">Bitcoin is a decentralized peer-to-peer electronic cash system proposed by Satoshi Nakamoto (2008). It enables trustless value transfer without a central authority using cryptography, PoW consensus, and a distributed ledger. First successful blockchain implementation.</div>
+    <h3>Key Properties</h3>
+    <div class="g3">
+      <div class="card"><div class="c-lbl">Decentralized</div><div class="c-desc">No central bank or authority. Governed by protocol rules enforced by thousands of global nodes.</div></div>
+      <div class="card"><div class="c-lbl">Scarce</div><div class="c-desc">Hard cap: 21 million BTC. ~19.7M mined. Predictable supply schedule via halvings.</div></div>
+      <div class="card"><div class="c-lbl">Divisible</div><div class="c-desc">1 BTC = 100,000,000 Satoshi. Micropayments possible. 1 Satoshi = 0.00000001 BTC.</div></div>
+      <div class="card"><div class="c-lbl">Pseudonymous</div><div class="c-desc">Addresses not linked to names. All transactions public on blockchain. Chain analysis can de-anonymize.</div></div>
+      <div class="card"><div class="c-lbl">Immutable</div><div class="c-desc">6-confirmation transactions are practically irreversible. 51% attack required to reverse.</div></div>
+      <div class="card"><div class="c-lbl">Borderless</div><div class="c-desc">Same rules globally. International transfers in minutes vs days for bank wire.</div></div>
+    </div>
+    <h3>Bitcoin's Importance</h3>
+    <ul>
+      <li><strong>First digital cash:</strong> Solved the double-spending problem without a trusted third party</li>
+      <li><strong>Proof-of-concept for blockchain:</strong> Proved a P2P consensus system can maintain tamper-proof ledger</li>
+      <li><strong>Store of value:</strong> "Digital gold" — non-inflationary, portable, divisible, globally verifiable</li>
+      <li><strong>Financial inclusion:</strong> Accessible to anyone with a smartphone — not just banked populations</li>
+      <li><strong>Catalyzed Web3:</strong> Inspired Ethereum, DeFi, NFTs, and the entire blockchain ecosystem</li>
+    </ul>
+    <h3>Creation of Coins — Halving Schedule</h3>
+    <table>
+      <tr><th>Period</th><th>Block Reward</th><th>Years</th></tr>
+      <tr><td>Genesis</td><td>50 BTC per block</td><td>2009–2012</td></tr>
+      <tr><td>1st Halving</td><td>25 BTC</td><td>2012–2016</td></tr>
+      <tr><td>2nd Halving</td><td>12.5 BTC</td><td>2016–2020</td></tr>
+      <tr><td>3rd Halving</td><td>6.25 BTC</td><td>2020–2024</td></tr>
+      <tr><td>4th Halving</td><td>3.125 BTC</td><td>2024–2028</td></tr>
+      <tr><td>~33rd Halving</td><td>~0 BTC</td><td>~Year 2140</td></tr>
+    </table>
+    <div class="formula">Total BTC = 50×210,000 + 25×210,000 + 12.5×210,000 + ...
+           = 210,000 × (50 + 25 + 12.5 + ...) = 210,000 × 100 = 20,999,999.97 BTC ≈ 21M
+
+New BTC = only from coinbase transactions (mining reward)
+After ~2140: only transaction fees remain (no new BTC ever)</div>
+    <div class="tip">Bitcoin whitepaper title: "Bitcoin: A Peer-to-Peer Electronic Cash System" (2008). The halving schedule is testable. 1 BTC = 10⁸ Satoshi. Key achievement: solving double-spend without trusted third party using cryptography + economic incentives.</div>
+  </div>
+</div>
+
+<div class="topic u2" id="p2pnet">
+  <div class="topic-hdr" onclick="openTopic(this)">
+    <span class="t-num">2.5</span><span class="t-title">Bitcoin P2P Network &amp; Protocols</span><span class="t-bdg">Network</span>
+    <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+  </div>
+  <div class="topic-body">
+    <h3>Network Architecture</h3>
+    <div class="def u2">Bitcoin runs on a flat, unstructured P2P network. No central server. Each peer maintains 8+ outbound connections to peers. All peers are equal — no hierarchy. Communication via TCP on port 8333.</div>
+    <h3>Bitcoin Node Types</h3>
+    <table>
+      <tr><th>Node Type</th><th>Function</th><th>Storage</th></tr>
+      <tr><td>Full Node</td><td>Validates all blocks and txs from genesis. Enforces all rules.</td><td>Full blockchain (~600 GB)</td></tr>
+      <tr><td>Pruned Full Node</td><td>Validates everything but deletes old blocks after</td><td>~10 GB (configurable)</td></tr>
+      <tr><td>Mining Node</td><td>Full node + solves PoW + builds candidate blocks</td><td>Full blockchain</td></tr>
+      <tr><td>SPV/Light Node</td><td>Downloads only headers. Uses Merkle proofs. Mobile wallets.</td><td>Headers only (~60 MB)</td></tr>
+    </table>
+    <h3>Peer Discovery</h3>
+    <ul>
+      <li><strong>DNS Seeds:</strong> Hardcoded DNS names (seed.bitcoin.sipa.be etc.) return IPs of active nodes</li>
+      <li><strong>addr messages:</strong> Nodes share known peer IPs with each other continuously</li>
+      <li><strong>Hardcoded fallback:</strong> List of known-good IPs compiled into Bitcoin Core binary</li>
+    </ul>
+    <h3>Bitcoin Wire Protocol Messages</h3>
+    <table>
+      <tr><th>Message</th><th>Purpose</th></tr>
+      <tr><td>version / verack</td><td>Initial handshake: exchange capabilities, best block height</td></tr>
+      <tr><td>addr / getaddr</td><td>Share known peer addresses for network discovery</td></tr>
+      <tr><td>inv</td><td>Announce inventory: "I have tx/block with hash X"</td></tr>
+      <tr><td>getdata</td><td>Request specific tx or block by hash after seeing inv</td></tr>
+      <tr><td>tx</td><td>Transmit a full transaction</td></tr>
+      <tr><td>block</td><td>Transmit a full block</td></tr>
+      <tr><td>getheaders / headers</td><td>Sync block headers (used by SPV nodes)</td></tr>
+      <tr><td>ping / pong</td><td>Keep-alive check to detect dead connections</td></tr>
+      <tr><td>mempool</td><td>Request peer's mempool contents (unconfirmed txs)</td></tr>
+    </table>
+    <h3>Transaction &amp; Block Propagation</h3>
+    <div class="flow">
+      <div class="fs">Node creates tx</div><div class="fa">→</div>
+      <div class="fs">Validates locally<br>+ adds to mempool</div><div class="fa">→</div>
+      <div class="fs">Sends inv<br>to all peers</div><div class="fa">→</div>
+      <div class="fs">Peers send getdata</div><div class="fa">→</div>
+      <div class="fs">Node sends tx</div><div class="fa">→</div>
+      <div class="fs">Floods network<br>in ~2 seconds</div>
+    </div>
+    <p>Block propagation uses <strong>Compact Block Relay (BIP152)</strong>: sends only tx short IDs (which peers already have in mempool) + missing txs. Reduces block propagation bandwidth by ~98%.</p>
+    <div class="tip">Know the 4 node types and the 9 key protocol messages. The inv → getdata → tx/block pattern is the fundamental data exchange flow. DNS seeds are how new nodes bootstrap into the network without any prior knowledge of peers.</div>
+  </div>
+</div>
+
+<div class="topic u2" id="mining">
+  <div class="topic-hdr" onclick="openTopic(this)">
+    <span class="t-num">2.6</span><span class="t-title">Mining Strategy &amp; Rewards</span><span class="t-bdg">Economics</span>
+    <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+  </div>
+  <div class="topic-body">
+    <h3>What is Mining?</h3>
+    <div class="def u2">Mining is the process of collecting, validating, and recording transactions into the Bitcoin blockchain. Miners compete to find a nonce making SHA256d(block_header) &lt; difficulty target, earning block rewards and transaction fees.</div>
+    <h3>Step-by-Step Mining Process</h3>
+    <ol>
+      <li><strong>Collect transactions</strong> from mempool. Prioritize by fee rate (sat/byte = fee / tx size).</li>
+      <li><strong>Build coinbase transaction</strong> crediting self with block reward + total fees</li>
+      <li><strong>Construct Merkle tree</strong> → compute Merkle Root</li>
+      <li><strong>Assemble 80-byte header:</strong> version + prevHash + merkleRoot + timestamp + bits + nonce=0</li>
+      <li><strong>Hash header:</strong> SHA256d(header). If hash &lt; target → block found! Broadcast immediately.</li>
+      <li><strong>If not valid:</strong> Increment nonce (0 → 2³²). If exhausted all 4 billion → change extra nonce in coinbase → recompute Merkle Root → start again.</li>
+    </ol>
+    <h3>Mining Reward</h3>
+    <div class="formula">Total Miner Revenue = Block Reward + Transaction Fees
+                       = 3.125 BTC + Σ(inputᵢ - outputᵢ) for all included txs
+
+Transaction fees prioritized: higher sat/byte → included first
+After ~2140: Only transaction fees (no more block reward)</div>
+    <h3>Mining Pool Strategies</h3>
+    <p>Solo mining chance ≈ miner_hashrate / network_hashrate. At 100 TH/s vs 600 EH/s network: 1 in 6 billion chance per block. Pools combine hash power and share rewards:</p>
+    <table>
+      <tr><th>Strategy</th><th>Description</th><th>Risk to Miner</th></tr>
+      <tr><td>PPS (Pay Per Share)</td><td>Immediate payment per valid share. Fixed rate.</td><td>Low (pool bears luck risk)</td></tr>
+      <tr><td>PPLNS (Pay Per Last N Shares)</td><td>Payment based on shares in last N rounds</td><td>Medium (rewards loyalty)</td></tr>
+      <tr><td>FPPS (Full PPS)</td><td>PPS + proportional share of tx fees</td><td>Low (best for most miners)</td></tr>
+    </table>
+    <h3>Mining Hardware Evolution</h3>
+    <table>
+      <tr><th>Era</th><th>Hardware</th><th>Hash Rate</th></tr>
+      <tr><td>2009–2011</td><td>CPU</td><td>~10 MH/s</td></tr>
+      <tr><td>2011–2013</td><td>GPU</td><td>~500 MH/s</td></tr>
+      <tr><td>2013</td><td>FPGA</td><td>~1 GH/s</td></tr>
+      <tr><td>2013–present</td><td>ASIC</td><td>100+ TH/s per unit</td></tr>
+    </table>
+    <div class="tip">Know the full 6-step mining process. Current block reward = 3.125 BTC (post-April 2024 halving). Mining pools use PPS/PPLNS to smooth variance. ASIC dominance means only specialized hardware can profitably mine Bitcoin — raises centralization concerns.</div>
+  </div>
+</div>
+
+<div class="topic u2" id="pow">
+  <div class="topic-hdr" onclick="openTopic(this)">
+    <span class="t-num">2.7</span><span class="t-title">PoW vs PoS — Difficulty &amp; Hash Rate</span><span class="t-bdg">Consensus</span>
+    <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+  </div>
+  <div class="topic-body">
+    <h3>Proof of Work — Deep Dive</h3>
+    <div class="def u2">PoW requires miners to expend computational energy to produce a valid block. The work is finding a nonce such that SHA256d(block_header) is below the difficulty target. Work is expensive to perform but trivially cheap to verify.</div>
+    <h3>Difficulty, Target &amp; Hash Rate</h3>
+    <div class="formula">Target = Max_Target / Difficulty
+Valid hash: SHA256d(header) ≤ Target
+
+Difficulty Adjustment (every 2016 blocks ≈ 2 weeks):
+  New_Difficulty = Old_Difficulty × (Actual_Time / Expected_Time)
+  Expected_Time = 2016 × 10 min = 20,160 minutes
+
+If blocks came every 8 min → actual_time &lt; expected → difficulty INCREASES
+If blocks came every 12 min → actual_time &gt; expected → difficulty DECREASES
+
+Hash Rate: computations per second
+  Bitcoin network 2024: ~600 EH/s (6 × 10²⁰ hashes/second)
+  Expected hashes to find block ≈ Difficulty × 2³²</div>
+    <h3>Why 10-Minute Block Time?</h3>
+    <p>Satoshi's design choice balancing: fast enough for usability (1 confirmation ~10 min), but slow enough for global block propagation before next block found (reducing orphan/stale blocks and fork frequency).</p>
+    <h3>Proof of Stake — Deep Dive</h3>
+    <div class="def u2">PoS selects block proposers in proportion to their staked cryptocurrency. No energy-intensive computation. Misbehavior results in slashing — permanent loss of staked funds as economic deterrent.</div>
+    <h3>Ethereum PoS (Post-Merge)</h3>
+    <ul>
+      <li>Validators stake 32 ETH (~$100K) each. Current: ~900,000 validators</li>
+      <li>Block time: exactly 12 seconds (slots). Each slot one validator proposes.</li>
+      <li>Committees of validators attest (vote) on proposed blocks</li>
+      <li>Finality: after 2 epochs (~12.8 min), transactions are cryptoeconomically final</li>
+      <li>Energy: ~0.01 TWh/year vs Bitcoin's ~140 TWh/year (14,000x reduction)</li>
+    </ul>
+    <h3>PoW vs PoS Full Comparison</h3>
+    <table>
+      <tr><th>Property</th><th>Proof of Work</th><th>Proof of Stake</th></tr>
+      <tr><td>Resource spent</td><td>Electricity + hardware</td><td>Locked capital (cryptocurrency)</td></tr>
+      <tr><td>Energy use</td><td>~140 TWh/year (Bitcoin)</td><td>~0.01 TWh (Ethereum PoS)</td></tr>
+      <tr><td>Sybil resistance</td><td>Cost of hash power</td><td>Cost of staking coins</td></tr>
+      <tr><td>Attack cost</td><td>&gt;51% of hash rate</td><td>&gt;33% of staked coins</td></tr>
+      <tr><td>Finality</td><td>Probabilistic (6 blocks ~1hr)</td><td>Cryptoeconomic (~12.8 min)</td></tr>
+      <tr><td>Block time</td><td>~10 min (Bitcoin)</td><td>12 seconds (Ethereum)</td></tr>
+      <tr><td>Mining hardware</td><td>Specialized ASICs required</td><td>Any standard server</td></tr>
+      <tr><td>Used by</td><td>Bitcoin, Litecoin</td><td>Ethereum, Cardano, Solana</td></tr>
+    </table>
+    <div class="tip">Know the difficulty adjustment formula precisely. More hash rate joins → blocks found faster than 10 min → difficulty increases → returns to 10 min. This self-regulating mechanism is Bitcoin's most elegant security feature.</div>
+  </div>
+</div>
+
+<div class="topic u2" id="wallets">
+  <div class="topic-hdr" onclick="openTopic(this)">
+    <span class="t-num">2.8</span><span class="t-title">Bitcoin Wallets</span><span class="t-bdg">User Layer</span>
+    <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+  </div>
+  <div class="topic-body">
+    <h3>What is a Wallet?</h3>
+    <div class="def u2">A Bitcoin wallet does NOT store coins. It stores private keys. Coins exist on the blockchain as UTXOs locked to addresses. The wallet manages key generation, address derivation, transaction signing, and UTXO tracking.</div>
+    <h3>Wallet Types</h3>
+    <div class="g2">
+      <div class="card"><div class="c-lbl">Hot Wallet (Online)</div><div class="c-desc">Internet-connected. Software on mobile/desktop/browser. Convenient for daily use but higher risk. Examples: Electrum, MetaMask, Trust Wallet.</div></div>
+      <div class="card"><div class="c-lbl">Cold Wallet (Offline)</div><div class="c-desc">Offline storage. Hardware wallets (Ledger Nano, Trezor) sign txs internally — private key never exposed. Maximum security for large holdings.</div></div>
+      <div class="card"><div class="c-lbl">Custodial</div><div class="c-desc">Exchange holds private keys on your behalf. Convenient. Risk: exchange hacks or insolvency (Mt. Gox $473M, FTX $8B). "Not your keys, not your coins."</div></div>
+      <div class="card"><div class="c-lbl">Non-Custodial</div><div class="c-desc">User holds own private keys. Full sovereignty. User solely responsible for backups and security.</div></div>
+    </div>
+    <h3>HD Wallets (BIP32 / BIP39 / BIP44)</h3>
+    <ul>
+      <li><strong>BIP39 Mnemonic:</strong> 12 or 24 random words represent entire wallet. Example: "witch collapse practice feed shame open despair creek road again ice least"</li>
+      <li><strong>BIP32 Hierarchical Deterministic:</strong> One master seed → deterministically derive unlimited key pairs</li>
+      <li><strong>BIP44 Path:</strong> m/44'/0'/0'/0/n = coin 0 (Bitcoin), account 0, external chain, address n</li>
+      <li>Benefit: back up ONE 12-word phrase → recover ALL addresses and keys forever</li>
+    </ul>
+    <div class="formula">12-word mnemonic (BIP39)
+  → PBKDF2 + "mnemonic" → 512-bit seed
+  → HMAC-SHA512 → Master Private Key + Master Chain Code (BIP32)
+  → Derive at path m/44'/0'/0'/0/n
+  → Child private keys → public keys → Bitcoin addresses</div>
+    <h3>Multi-Signature Wallets</h3>
+    <p>M-of-N multisig requires M out of N keys to sign a transaction. Examples: 2-of-3 for corporate treasury (CEO + CFO + board), 3-of-5 for exchange cold storage. Implemented via P2SH or P2WSH scripts.</p>
+    <div class="tip">HD wallet (BIP32/39/44): one 12-word backup → infinite addresses. Hardware wallet: private key never leaves device = maximum security. "Not your keys, not your coins" is the most important wallet security principle. Multi-sig adds institutional-grade security.</div>
+  </div>
+</div>
+
+<div class="topic u2" id="doublespend">
+  <div class="topic-hdr" onclick="openTopic(this)">
+    <span class="t-num">2.9</span><span class="t-title">Double Spending &amp; Forking</span><span class="t-bdg">Security</span>
+    <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+  </div>
+  <div class="topic-body">
+    <h3>Double Spending Problem</h3>
+    <div class="def u2">Double spending is the attempt to spend the same digital coin twice. Unlike physical cash, digital files can be copied — without a trusted ledger, nothing prevents sending the same BTC to two different recipients simultaneously. Bitcoin solves this using blockchain + consensus.</div>
+    <h3>Bitcoin's Double-Spend Prevention</h3>
+    <ul>
+      <li>Every tx references specific UTXOs. Once a UTXO is included in a block, nodes mark it spent.</li>
+      <li>All full nodes maintain a UTXO set and reject any tx referencing already-spent outputs</li>
+      <li>Longest chain rule ensures all nodes agree on the canonical chain</li>
+      <li>6 confirmations make reversal computationally infeasible</li>
+    </ul>
+    <h3>51% Attack — Double Spend Attack</h3>
+    <ol>
+      <li>Attacker controls &gt;50% of network hash rate</li>
+      <li>Sends BTC to merchant (on public chain). Merchant ships goods.</li>
+      <li>Simultaneously mines a secret alternative chain WITHOUT that tx</li>
+      <li>When secret chain is longer → broadcasts it → network switches (longest chain rule)</li>
+      <li>Original tx disappears. Attacker keeps both goods AND BTC.</li>
+    </ol>
+    <p>Bitcoin 51% attack cost (2024): ~$5M/hour to rent enough hash power. Economically irrational for Bitcoin. However, feasible for small altcoins with low hash rates (Ethereum Classic was 51%-attacked multiple times).</p>
+    <h3>Blockchain Forks</h3>
+    <table>
+      <tr><th>Fork Type</th><th>Description</th><th>Example</th></tr>
+      <tr><td>Accidental Fork</td><td>Two miners find blocks simultaneously. Resolved by longest chain rule within 1–2 blocks.</td><td>Normal event, happens occasionally</td></tr>
+      <tr><td>Soft Fork</td><td>Backward-compatible rule tightening. Old nodes still accept new blocks. Gradual upgrade path.</td><td>SegWit (2017), Taproot (2021)</td></tr>
+      <tr><td>Hard Fork</td><td>Non-backward-compatible rule change. Old nodes reject new blocks. Permanent chain split if community divided.</td><td>BCH from BTC (2017), ETC from ETH (2016)</td></tr>
+    </table>
+    <h3>Notable Hard Forks</h3>
+    <ul>
+      <li><strong>Ethereum Classic (2016):</strong> DAO hack → Ethereum reversed transactions. Those objecting to "code is law" violation stayed on original chain → ETC.</li>
+      <li><strong>Bitcoin Cash (2017):</strong> Block size debate. BCH increased to 8MB blocks. Forked from BTC at block 478,558.</li>
+      <li><strong>Bitcoin SV (2018):</strong> Forked from BCH. Increased to 128MB blocks. Craig Wright claims to be Satoshi.</li>
+    </ul>
+    <div class="tip">Double spending = core problem blockchain solves. 51% attack = large-scale double spend. Soft fork = backward compatible (SegWit). Hard fork = chain split (BCH from BTC, ETC from ETH). Always explain the "longest chain rule" as the conflict resolution mechanism.</div>
+  </div>
+</div>
+
+<div class="topic u2" id="coinbase">
+  <div class="topic-hdr" onclick="openTopic(this)">
+    <span class="t-num">2.10</span><span class="t-title">Token &amp; Coinbase Transaction</span><span class="t-bdg">Economics</span>
+    <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+  </div>
+  <div class="topic-body">
+    <h3>Coinbase Transaction</h3>
+    <div class="def u2">The coinbase transaction is the first and special transaction in every Bitcoin block. It has no inputs (no UTXO consumed). It creates new Bitcoin from nothing — the block reward. The miner sets their address as the output recipient to claim the reward.</div>
+    <h3>Coinbase Transaction Structure</h3>
+    <table>
+      <tr><th>Field</th><th>Coinbase Value</th></tr>
+      <tr><td>Input TXID</td><td>0x0000...0000 (32 bytes of zeros — no previous tx)</td></tr>
+      <tr><td>Input vout index</td><td>0xFFFFFFFF (indicates coinbase)</td></tr>
+      <tr><td>ScriptSig (coinbase data)</td><td>2–100 bytes arbitrary data: block height (BIP34), extra nonce, miner message, pool tag</td></tr>
+      <tr><td>Output value</td><td>Block reward + sum of all tx fees in block</td></tr>
+      <tr><td>Output scriptPubKey</td><td>Miner's P2PKH/P2WPKH address (locking script)</td></tr>
+    </table>
+    <h3>Coinbase Maturity Rule</h3>
+    <p>Newly minted Bitcoin from coinbase cannot be spent for <strong>100 blocks</strong> (~17 hours). This protects miners against chain reorganizations — if the block is orphaned (replaced by a longer chain), the coinbase BTC disappear. The 100-block wait ensures the block is sufficiently buried.</p>
+    <h3>Token vs Coin</h3>
+    <table>
+      <tr><th>Term</th><th>Definition</th><th>Examples</th></tr>
+      <tr><td>Coin</td><td>Native currency of its own blockchain</td><td>BTC (Bitcoin), ETH (Ethereum)</td></tr>
+      <tr><td>Token</td><td>Asset issued on top of an existing blockchain</td><td>USDT (on Ethereum), UNI, LINK</td></tr>
+    </table>
+    <h3>Bitcoin-Native Token Protocols</h3>
+    <ul>
+      <li><strong>Colored Coins (2012):</strong> Annotate specific satoshis to represent real-world assets</li>
+      <li><strong>Omni Layer:</strong> Token protocol using OP_RETURN outputs. USDT originally launched on Omni.</li>
+      <li><strong>BRC-20 (2023):</strong> Experimental fungible token standard using Bitcoin Ordinals (inscriptions). Stores JSON data in satoshis.</li>
+      <li><strong>Runes (2024):</strong> More efficient Bitcoin-native fungible token protocol by Casey Rodarmor. Launched at 4th halving.</li>
+    </ul>
+    <div class="formula">Coinbase Output Value = Block Reward + Sum(All Tx Fees in Block)
+                        = 3.125 BTC + Σ fees
+
+Coinbase maturity: cannot spend for 100 blocks (~17 hours)
+After maturity: spendable like any normal UTXO</div>
+    <div class="tip">Coinbase = first tx in every block, no inputs, creates new BTC. Input TXID = 0x000...0 (32 zero bytes). Coinbase maturity = 100 blocks. Satoshi wrote the newspaper headline in the genesis coinbase — timestamp proof and political commentary simultaneously.</div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     UNIT: ETHEREUM
+══════════════════════════════════════════════ -->
+<div class="sec-ban" id="ethereum-section">
+  <span class="sec-num eth">Blockchain 2.0</span>
+  <h2 class="sec-title">Ethereum</h2>
+  <div class="sec-line"></div>
+</div>
+
+<!-- DAPPS -->
+<div class="topic eth" id="dapps">
+  <div class="topic-hdr" onclick="openTopic(this)">
+    <span class="t-num">2.1</span>
+    <span class="t-title">Distributed Applications (DApps)</span>
+    <span class="t-badge">Foundational</span>
+    <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+  </div>
+  <div class="topic-body">
+    <h3>Definition</h3>
+    <div class="def">A Decentralized Application (DApp) is a software application whose backend logic runs on a decentralized peer-to-peer network (blockchain) rather than on centralized servers. It combines a smart contract backend with a traditional frontend interface.</div>
+
+    <h3>DApp Architecture</h3>
+    <div class="g2">
+      <div class="card"><div class="card-lbl">Frontend</div><div class="card-val" style="font-size:.9rem">Web/Mobile UI</div><div class="c-desc">HTML/CSS/JS, React, Vue — runs in browser. Connects via Web3.js or Ethers.js library</div></div>
+      <div class="card"><div class="card-lbl">Backend</div><div class="card-val" style="font-size:.9rem">Smart Contract</div><div class="c-desc">Solidity code deployed on Ethereum. Business logic is on-chain and immutable</div></div>
+      <div class="card"><div class="card-lbl">Storage</div><div class="card-val" style="font-size:.9rem">IPFS / On-chain</div><div class="c-desc">Files stored on IPFS (decentralized). Only hashes stored on chain to save gas</div></div>
+      <div class="card"><div class="card-lbl">Wallet</div><div class="card-val" style="font-size:.9rem">MetaMask</div><div class="c-desc">Browser extension that manages keys and signs transactions on behalf of user</div></div>
+    </div>
+
+    <h3>Characteristics of DApps</h3>
+    <ul>
+      <li><strong>Open source:</strong> Code is publicly verifiable (smart contract on-chain)</li>
+      <li><strong>Decentralized:</strong> No single point of failure or control</li>
+      <li><strong>Incentivized:</strong> Validators rewarded via tokens/ETH</li>
+      <li><strong>Protocol-based:</strong> Consensus mechanism ensures data integrity</li>
+      <li><strong>Censorship resistant:</strong> No entity can shut down a deployed DApp</li>
+    </ul>
+
+    <h3>Traditional App vs DApp</h3>
+    <table>
+      <tr><th>Feature</th><th>Traditional App</th><th>DApp</th></tr>
+      <tr><td>Backend hosting</td><td>Centralized server (AWS, GCP)</td><td>Blockchain nodes worldwide</td></tr>
+      <tr><td>Data storage</td><td>Central database</td><td>Distributed ledger + IPFS</td></tr>
+      <tr><td>Downtime</td><td>Possible (server issues)</td><td>Near zero (thousands of nodes)</td></tr>
+      <tr><td>Censorship</td><td>Owner can shut down</td><td>Cannot be shut down once deployed</td></tr>
+      <tr><td>Trust</td><td>Trust the company</td><td>Trust the code (trustless)</td></tr>
+      <tr><td>Upgrades</td><td>Instant server push</td><td>Requires new deployment (proxy pattern)</td></tr>
+    </table>
+
+    <h3>DApp Categories</h3>
+    <ul>
+      <li><strong>DeFi:</strong> Uniswap (DEX), Aave (lending), Compound (yield)</li>
+      <li><strong>NFT Marketplaces:</strong> OpenSea, Rarible</li>
+      <li><strong>Gaming:</strong> Axie Infinity, Decentraland</li>
+      <li><strong>DAOs:</strong> MakerDAO, Compound Governance</li>
+      <li><strong>Identity:</strong> ENS (Ethereum Name Service)</li>
+    </ul>
+
+    <div class="tip">Define DApp as: open-source + decentralized + incentivized + protocol-based. Always contrast with traditional apps. Mention Web3.js/Ethers.js for connecting frontend to blockchain. MetaMask as the wallet bridge.</div>
+  </div>
+</div>
+
+<!-- SMART CONTRACTS -->
+<div class="topic eth" id="smartcontracts">
+  <div class="topic-hdr" onclick="openTopic(this)">
+    <span class="t-num">2.2</span>
+    <span class="t-title">Smart Contracts</span>
+    <span class="t-badge">Core</span>
+    <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+  </div>
+  <div class="topic-body">
+    <h3>Definition</h3>
+    <div class="def">A Smart Contract is a self-executing program stored on the blockchain that automatically enforces and executes the terms of an agreement when predefined conditions are met. Coined by Nick Szabo in 1994, popularized by Ethereum.</div>
+
+    <h3>Key Properties</h3>
+    <div class="g3">
+      <div class="card"><div class="card-lbl">Autonomous</div><div class="c-desc">Executes automatically without intermediary</div></div>
+      <div class="card"><div class="card-lbl">Immutable</div><div class="c-desc">Once deployed, code cannot be changed</div></div>
+      <div class="card"><div class="card-lbl">Transparent</div><div class="c-desc">Anyone can read the contract code on-chain</div></div>
+      <div class="card"><div class="card-lbl">Deterministic</div><div class="c-desc">Same inputs always produce same outputs</div></div>
+      <div class="card"><div class="card-lbl">Trustless</div><div class="c-desc">No need to trust counterparty — trust the code</div></div>
+      <div class="card"><div class="card-lbl">Decentralized</div><div class="c-desc">Executed by every network node</div></div>
+    </div>
+
+    <h3>Smart Contract Lifecycle</h3>
+    <div class="flow">
+      <div class="fs">Write<br><small>Solidity</small></div><div class="fa">→</div>
+      <div class="fs">Compile<br><small>→ Bytecode + ABI</small></div><div class="fa">→</div>
+      <div class="fs">Deploy<br><small>Send tx to chain</small></div><div class="fa">→</div>
+      <div class="fs">Get Address<br><small>Contract lives here</small></div><div class="fa">→</div>
+      <div class="fs">Interact<br><small>Call functions</small></div>
+    </div>
+
+    <h3>How They Work</h3>
+    <ul>
+      <li>Written in <strong>Solidity</strong> (or Vyper), compiled to <strong>EVM bytecode</strong></li>
+      <li>Deployed via a special transaction (to address = null) with bytecode as data</li>
+      <li>Assigned a unique <strong>contract address</strong> on deployment</li>
+      <li>An <strong>ABI (Application Binary Interface)</strong> describes how to call functions</li>
+      <li>External accounts call functions by sending transactions to the contract address</li>
+      <li>Can hold ETH, call other contracts, emit events</li>
+    </ul>
+
+    <h3>Real-World Analogy</h3>
+    <p>Think of a vending machine: you insert coins (conditions met), the machine automatically gives you the product (contract executes) — no cashier needed. The rules are baked into the machine's mechanism (code).</p>
+
+    <h3>Use Cases</h3>
+    <ul>
+      <li><strong>Token issuance</strong> (ERC-20, ERC-721)</li>
+      <li><strong>Decentralized exchanges</strong> (automated market makers)</li>
+      <li><strong>Lending protocols</strong> (Aave, Compound)</li>
+      <li><strong>Escrow</strong> (auto-release on delivery confirmation)</li>
+      <li><strong>Voting systems</strong> (transparent, tamper-proof)</li>
+      <li><strong>Insurance</strong> (parametric, oracle-triggered payouts)</li>
+    </ul>
+
+    <div class="tip">Key contrast: Smart contracts eliminate intermediaries (lawyers, brokers, banks). Emphasize "code is law" — the contract executes exactly as written. Mention ABI as the interface for external interaction.</div>
+  </div>
+</div>
+
+<!-- EVM -->
+<div class="topic eth" id="evm">
+  <div class="topic-hdr" onclick="openTopic(this)">
+    <span class="t-num">2.3</span>
+    <span class="t-title">Ethereum Virtual Machine (EVM)</span>
+    <span class="t-badge">Architecture</span>
+    <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+  </div>
+  <div class="topic-body">
+    <h3>What is the EVM?</h3>
+    <div class="def">The Ethereum Virtual Machine (EVM) is a Turing-complete, sandboxed runtime environment that executes smart contract bytecode. It runs identically on every Ethereum node, ensuring deterministic execution across the entire network.</div>
+
+    <h3>EVM Architecture</h3>
+    <div class="g2">
+      <div class="card"><div class="card-lbl">Stack</div><div class="c-desc">256-bit words, max 1024 depth. Primary computation area. LIFO structure.</div></div>
+      <div class="card"><div class="card-lbl">Memory</div><div class="c-desc">Temporary byte-array. Exists only during execution. Costs gas to expand.</div></div>
+      <div class="card"><div class="card-lbl">Storage</div><div class="c-desc">Persistent key-value store (256-bit → 256-bit). Survives between calls. Most expensive.</div></div>
+      <div class="card"><div class="card-lbl">Calldata</div><div class="c-desc">Read-only. Input data sent with transaction. Cheaper than memory.</div></div>
+      <div class="card"><div class="card-lbl">Code</div><div class="c-desc">Immutable bytecode of the contract. Read during execution.</div></div>
+      <div class="card"><div class="card-lbl">Program Counter</div><div class="c-desc">Tracks current instruction position in bytecode.</div></div>
+    </div>
+
+    <h3>EVM Execution Flow</h3>
+    <div class="flow">
+      <div class="fs">Solidity Code</div><div class="fa">→</div>
+      <div class="fs">Compiler<br>(solc)</div><div class="fa">→</div>
+      <div class="fs">EVM Bytecode<br>(hex)</div><div class="fa">→</div>
+      <div class="fs">EVM executes<br>on all nodes</div><div class="fa">→</div>
+      <div class="fs">State change<br>committed</div>
+    </div>
+
+    <h3>Key EVM Properties</h3>
+    <ul>
+      <li><strong>Turing-complete:</strong> Can compute any computable function (with gas limit preventing infinite loops)</li>
+      <li><strong>Deterministic:</strong> Same bytecode + same state = same result on every node</li>
+      <li><strong>Sandboxed:</strong> No access to filesystem, network, or other processes</li>
+      <li><strong>256-bit word size:</strong> Native handling of 256-bit integers and cryptographic hashes</li>
+      <li><strong>Big-endian:</strong> Data stored in big-endian format</li>
+    </ul>
+
+    <h3>EVM Opcodes (Examples)</h3>
+    <table>
+      <tr><th>Opcode</th><th>Operation</th><th>Gas Cost</th></tr>
+      <tr><td>ADD</td><td>Add top 2 stack values</td><td>3</td></tr>
+      <tr><td>SLOAD</td><td>Load from storage</td><td>200</td></tr>
+      <tr><td>SSTORE</td><td>Save to storage</td><td>20,000</td></tr>
+      <tr><td>CALL</td><td>Call another contract</td><td>700+</td></tr>
+      <tr><td>SHA3 (KECCAK256)</td><td>Hash 32 bytes</td><td>30 + 6/word</td></tr>
+      <tr><td>CREATE</td><td>Deploy new contract</td><td>32,000</td></tr>
+    </table>
+
+    <h3>EVM-Compatible Chains</h3>
+    <p>Many blockchains implement EVM compatibility: Polygon, BNB Chain, Avalanche (C-Chain), Arbitrum, Optimism. Solidity contracts work on all of them.</p>
+
+    <div class="tip">Remember: EVM is like the CPU of Ethereum. Emphasize sandboxing (security), determinism (consensus), and gas as the anti-infinite-loop mechanism. The 256-bit word size matches SHA-256 hash size — intentional design.</div>
+  </div>
+</div>
+
+<!-- ETHEREUM HIGH LEVEL DESIGN -->
+<div class="topic eth" id="ethdesign">
+  <div class="topic-hdr" onclick="openTopic(this)">
+    <span class="t-num">2.4</span>
+    <span class="t-title">Ethereum High-Level Design</span>
+    <span class="t-badge">Architecture</span>
+    <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+  </div>
+  <div class="topic-body">
+    <h3>Ethereum's Vision</h3>
+    <div class="def">Ethereum is designed as a "world computer" — a decentralized, programmable blockchain platform. Unlike Bitcoin (digital cash), Ethereum is a general-purpose programmable settlement layer for arbitrary decentralized applications.</div>
+
+    <h3>Core Components</h3>
+    <div class="g2">
+      <div class="card"><div class="card-lbl">P2P Network</div><div class="c-desc">Nodes communicate via devp2p protocol. Full nodes store entire blockchain.</div></div>
+      <div class="card"><div class="card-lbl">Consensus Layer</div><div class="c-desc">Proof of Stake (since "The Merge" Sept 2022). Validators stake 32 ETH to propose/attest blocks.</div></div>
+      <div class="card"><div class="card-lbl">Execution Layer</div><div class="c-desc">EVM processes transactions, updates world state. Previously called "Eth1".</div></div>
+      <div class="card"><div class="card-lbl">World State</div><div class="c-desc">Global mapping of all addresses → account states. Stored as Patricia Merkle Trie.</div></div>
+      <div class="card"><div class="card-lbl">Transaction Pool</div><div class="c-desc">Mempool of pending transactions waiting to be included in a block.</div></div>
+      <div class="card"><div class="card-lbl">JSON-RPC API</div><div class="c-desc">Interface for DApps/wallets to interact with nodes (eth_sendTransaction, eth_call…)</div></div>
+    </div>
+
+    <h3>Block Structure</h3>
+    <table>
+      <tr><th>Field</th><th>Description</th></tr>
+      <tr><td>parentHash</td><td>Hash of previous block — chains blocks together</td></tr>
+      <tr><td>stateRoot</td><td>Root hash of the world state trie after all txs</td></tr>
+      <tr><td>transactionsRoot</td><td>Root hash of the transactions trie</td></tr>
+      <tr><td>receiptsRoot</td><td>Root hash of the receipts trie (logs, gas used, status)</td></tr>
+      <tr><td>gasLimit</td><td>Maximum gas allowed in this block (~30M gas)</td></tr>
+      <tr><td>gasUsed</td><td>Actual gas consumed by all transactions</td></tr>
+      <tr><td>timestamp</td><td>Block creation time (Unix timestamp)</td></tr>
+      <tr><td>miner/validator</td><td>Address receiving block reward</td></tr>
+      <tr><td>extraData</td><td>Up to 32 bytes arbitrary data</td></tr>
+      <tr><td>nonce</td><td>PoW nonce (now 0 post-Merge)</td></tr>
+    </table>
+
+    <h3>Ethereum Network Layers</h3>
+    <ul>
+      <li><strong>Layer 0:</strong> Physical network, internet infrastructure</li>
+      <li><strong>Layer 1 (Ethereum mainnet):</strong> Core blockchain, consensus, settlement</li>
+      <li><strong>Layer 2 (Rollups):</strong> Optimistic (Arbitrum, Optimism) and ZK Rollups (zkSync, Starknet) for scaling</li>
+      <li><strong>Application Layer:</strong> DApps, DeFi protocols, NFTs</li>
+    </ul>
+
+    <h3>Post-Merge Architecture (2022)</h3>
+    <ul>
+      <li><strong>Execution Client:</strong> Geth, Nethermind, Besu — handles EVM, mempool, state</li>
+      <li><strong>Consensus Client:</strong> Prysm, Lighthouse, Teku — handles PoS, attestations, finality</li>
+      <li>Both clients communicate via <strong>Engine API</strong></li>
+    </ul>
+
+    <div class="tip">Draw the layered diagram: P2P → Consensus → Execution (EVM) → World State → DApps. Mention "The Merge" (Sept 2022) as the switch from PoW to PoS. Block time dropped from ~13s (PoW) to exactly 12s (PoS).</div>
+  </div>
+</div>
+
+<!-- ADDRESSES & ACCOUNTS -->
+<div class="topic eth" id="addresses">
+  <div class="topic-hdr" onclick="openTopic(this)">
+    <span class="t-num">2.5</span>
+    <span class="t-title">Ethereum Addresses & Accounts</span>
+    <span class="t-badge">Core</span>
+    <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+  </div>
+  <div class="topic-body">
+    <h3>Ethereum Addresses</h3>
+    <div class="def">An Ethereum address is a 20-byte (160-bit) identifier derived from a public key. Represented as a 42-character hexadecimal string prefixed with "0x". Example: <span class="mono">0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045</span></div>
+
+    <h3>Address Generation</h3>
+    <div class="flow">
+      <div class="fs">Private Key<br>(256-bit random)</div><div class="fa">→</div>
+      <div class="fs">ECDSA<br>(secp256k1)</div><div class="fa">→</div>
+      <div class="fs">Public Key<br>(512-bit)</div><div class="fa">→</div>
+      <div class="fs">Keccak-256<br>Hash</div><div class="fa">→</div>
+      <div class="fs">Last 20 bytes<br>= Address</div>
+    </div>
+
+    <h3>Two Types of Accounts</h3>
+    <div class="g2">
+      <div class="card">
+        <div class="card-lbl">EOA — Externally Owned Account</div>
+        <div class="c-desc">
+          • Controlled by a private key<br>
+          • Can initiate transactions<br>
+          • No code (codeHash = empty)<br>
+          • Used by humans and bots<br>
+          • Example: MetaMask wallet
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-lbl">CA — Contract Account</div>
+        <div class="c-desc">
+          • Controlled by smart contract code<br>
+          • Cannot initiate transactions (only respond)<br>
+          • Has associated bytecode<br>
+          • Has its own storage<br>
+          • Created by deployment transaction
+        </div>
+      </div>
+    </div>
+
+    <h3>Account State (4 Fields)</h3>
+    <table>
+      <tr><th>Field</th><th>Type</th><th>Description</th></tr>
+      <tr><td>nonce</td><td>uint64</td><td>Number of transactions sent (EOA) or contracts created (CA)</td></tr>
+      <tr><td>balance</td><td>uint256</td><td>Amount of Wei held by this account (1 ETH = 10¹⁸ Wei)</td></tr>
+      <tr><td>storageRoot</td><td>bytes32</td><td>Root hash of the account's storage trie (Merkle Patricia)</td></tr>
+      <tr><td>codeHash</td><td>bytes32</td><td>Hash of the EVM bytecode. For EOAs: hash of empty string</td></tr>
+    </table>
+
+    <h3>EIP-55: Checksum Addresses</h3>
+    <p>Ethereum uses a checksum encoding (mixed upper/lowercase hex) to detect typos in addresses. A checksum address like <span class="mono">0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045</span> is validated by re-hashing and checking case.</p>
+
+    <h3>Key Differences: EOA vs CA</h3>
+    <table>
+      <tr><th>Property</th><th>EOA</th><th>Contract Account</th></tr>
+      <tr><td>Created by</td><td>Generating a private key</td><td>Deployment transaction</td></tr>
+      <tr><td>Initiates txs</td><td>Yes</td><td>No (only internal calls)</td></tr>
+      <tr><td>Has code</td><td>No</td><td>Yes</td></tr>
+      <tr><td>Has storage</td><td>No</td><td>Yes</td></tr>
+      <tr><td>Gas for creation</td><td>Free</td><td>32,000 gas + code size</td></tr>
+    </table>
+
+    <div class="tip">Always explain both account types. The 4 state fields (nonce, balance, storageRoot, codeHash) are a common exam question. Address derivation: private key → ECDSA → public key → Keccak-256 → last 20 bytes.</div>
+  </div>
+</div>
+
+<!-- TRANSACTIONS -->
+<div class="topic eth" id="transactions">
+  <div class="topic-hdr" onclick="openTopic(this)">
+    <span class="t-num">2.6</span>
+    <span class="t-title">Transactions</span>
+    <span class="t-badge">Core</span>
+    <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+  </div>
+  <div class="topic-body">
+    <h3>What is a Transaction?</h3>
+    <div class="def">A transaction is a cryptographically signed instruction from an EOA that causes a state change on the Ethereum blockchain. Every state change in Ethereum is the result of one or more transactions.</div>
+
+    <h3>Transaction Fields</h3>
+    <table>
+      <tr><th>Field</th><th>Description</th></tr>
+      <tr><td>nonce</td><td>Sequence number of sender's transactions (prevents replay)</td></tr>
+      <tr><td>to</td><td>Recipient address (null = contract deployment)</td></tr>
+      <tr><td>value</td><td>Amount of ETH to transfer (in Wei)</td></tr>
+      <tr><td>data</td><td>Function call data (ABI-encoded) for contract interaction; or contract bytecode for deployment</td></tr>
+      <tr><td>gasLimit</td><td>Max gas sender will pay</td></tr>
+      <tr><td>maxFeePerGas</td><td>Max total fee per gas unit (EIP-1559)</td></tr>
+      <tr><td>maxPriorityFeePerGas</td><td>Max tip to validator (EIP-1559)</td></tr>
+      <tr><td>v, r, s</td><td>ECDSA signature components (proves sender identity)</td></tr>
+      <tr><td>chainId</td><td>Prevents replay across different chains (EIP-155)</td></tr>
+    </table>
+
+    <h3>Transaction Types</h3>
+    <div class="g3">
+      <div class="card">
+        <div class="card-lbl">ETH Transfer</div>
+        <div class="c-desc">to = recipient address, value > 0, data = empty. Cost: 21,000 gas flat.</div>
+      </div>
+      <div class="card">
+        <div class="card-lbl">Contract Interaction</div>
+        <div class="c-desc">to = contract address, data = function selector + args. Executes smart contract function.</div>
+      </div>
+      <div class="card">
+        <div class="card-lbl">Contract Deployment</div>
+        <div class="c-desc">to = null (0x0), data = bytecode. Creates new contract at deterministic address.</div>
+      </div>
+    </div>
+
+    <h3>Transaction Lifecycle</h3>
+    <div class="flow">
+      <div class="fs">Create & Sign<br>(user wallet)</div><div class="fa">→</div>
+      <div class="fs">Broadcast<br>to mempool</div><div class="fa">→</div>
+      <div class="fs">Validator picks<br>(by gas price)</div><div class="fa">→</div>
+      <div class="fs">EVM executes</div><div class="fa">→</div>
+      <div class="fs">State updated,<br>block included</div>
+    </div>
+
+    <h3>Transaction Receipt</h3>
+    <p>After inclusion, a <strong>receipt</strong> is generated containing:</p>
+    <ul>
+      <li><strong>transactionHash</strong> — unique identifier</li>
+      <li><strong>status</strong> — 1 (success) or 0 (failure/revert)</li>
+      <li><strong>gasUsed</strong> — actual gas consumed</li>
+      <li><strong>logs</strong> — events emitted by the contract</li>
+      <li><strong>contractAddress</strong> — if deployment, address of new contract</li>
+    </ul>
+
+    <h3>Internal Transactions (Message Calls)</h3>
+    <p>When a smart contract calls another contract, it generates an internal transaction (not broadcast to mempool, not separately signed). These appear in block explorers like Etherscan as "internal txns."</p>
+
+    <div class="tip">Distinguish 3 transaction types clearly. Explain nonce's role in replay protection and ordering. Mention that failed transactions still consume gas (execution happened, just reverted). Receipts provide transaction proof.</div>
+  </div>
+</div>
+
+<!-- CURRENCY & GAS -->
+<div class="topic eth" id="currency">
+  <div class="topic-hdr" onclick="openTopic(this)">
+    <span class="t-num">2.7</span>
+    <span class="t-title">Currency (Ether) & Gas</span>
+    <span class="t-badge">Economics</span>
+    <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+  </div>
+  <div class="topic-body">
+    <h3>Ether (ETH) — Ethereum's Currency</h3>
+    <div class="def">Ether (ETH) is the native cryptocurrency of Ethereum. It is used to pay for computation (gas fees), as collateral in DeFi, for staking in Proof of Stake, and as a store of value / medium of exchange.</div>
+
+    <h3>Ether Denominations</h3>
+    <table>
+      <tr><th>Unit</th><th>Wei Value</th><th>Common Use</th></tr>
+      <tr><td>Wei</td><td>1</td><td>Base unit (smallest)</td></tr>
+      <tr><td>Kwei (Babbage)</td><td>10³</td><td>Rarely used</td></tr>
+      <tr><td>Mwei (Lovelace)</td><td>10⁶</td><td>Rarely used</td></tr>
+      <tr><td>Gwei (Shannon)</td><td>10⁹</td><td>Gas prices quoted in Gwei</td></tr>
+      <tr><td>Microether (Szabo)</td><td>10¹²</td><td>Rarely used</td></tr>
+      <tr><td>Milliether (Finney)</td><td>10¹⁵</td><td>Rarely used</td></tr>
+      <tr><td>Ether</td><td>10¹⁸</td><td>Main unit (1 ETH)</td></tr>
+    </table>
+
+    <h3>Gas — The Computation Fuel</h3>
+    <div class="def">Gas is the unit measuring computational effort. Every EVM opcode has a fixed gas cost. Gas prevents infinite loops and compensates validators for processing transactions.</div>
+
+    <h3>EIP-1559 Gas Model (London Fork, 2021)</h3>
+    <div class="formula">
+Total Fee  =  Gas Used × (Base Fee + Priority Fee)
+
+Max Fee Per Gas   = Base Fee + Max Priority Fee  [user sets this cap]
+Base Fee          = Burned (removed from supply)
+Priority Fee      = Tip paid to validator
+Refund            = (Max Fee - Base Fee - Priority Fee) × Gas Used
+    </div>
+
+    <h3>Gas Parameters</h3>
+    <table>
+      <tr><th>Parameter</th><th>Description</th></tr>
+      <tr><td>Gas Price</td><td>ETH per gas unit (in Gwei). Pre-EIP1559 single field.</td></tr>
+      <tr><td>Base Fee</td><td>Protocol-set minimum. Algorithmically adjusted each block. BURNED.</td></tr>
+      <tr><td>Priority Fee (Tip)</td><td>Optional incentive for validators to prioritize your tx</td></tr>
+      <tr><td>Gas Limit (tx)</td><td>Max gas sender will spend on this tx. Unused gas refunded.</td></tr>
+      <tr><td>Gas Limit (block)</td><td>Max gas per block ~30M. Controls throughput.</td></tr>
+      <tr><td>Gas Used</td><td>Actual gas consumed. Failed txs still consume gas.</td></tr>
+    </table>
+
+    <h3>Calculation Example</h3>
+    <div class="formula">
+Simple ETH transfer: 21,000 gas
+Base Fee = 20 Gwei, Priority Fee = 2 Gwei, Gas Limit = 21,000
+
+Actual Cost = 21,000 × (20 + 2) Gwei
+            = 21,000 × 22 × 10⁻⁹ ETH
+            = 0.000462 ETH ≈ $1.62 (at $3,500/ETH)
+    </div>
+
+    <h3>Why Base Fee is Burned (EIP-1559)</h3>
+    <ul>
+      <li>Creates deflationary pressure on ETH supply</li>
+      <li>Reduces miner/validator manipulation of fee market</li>
+      <li>Makes fee estimation predictable (base fee adjusts ±12.5% per block)</li>
+      <li>Since EIP-1559: billions of ETH burned, ETH became deflationary</li>
+    </ul>
+
+    <div class="tip">Memorize: 1 ETH = 10¹⁸ Wei; gas prices in Gwei = 10⁹ Wei. EIP-1559 = Base Fee (burned) + Tip (validator). Simple transfer = 21,000 gas. Show the formula with a numeric example.</div>
+  </div>
+</div>
+
+<!-- TOKENS -->
+<div class="topic eth" id="tokens">
+  <div class="topic-hdr" onclick="openTopic(this)">
+    <span class="t-num">2.8</span>
+    <span class="t-title">Tokens (ERC Standards)</span>
+    <span class="t-badge">Standards</span>
+    <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+  </div>
+  <div class="topic-body">
+    <h3>What are Tokens?</h3>
+    <div class="def">Tokens are digital assets created and managed by smart contracts on Ethereum. Unlike ETH (native currency), tokens exist purely as contract state. They are created through ERC (Ethereum Request for Comments) standards to ensure interoperability.</div>
+
+    <h3>ERC-20 — Fungible Tokens</h3>
+    <p>The most widely adopted token standard. All units are identical and interchangeable.</p>
+    <div class="code"><span class="kw">interface</span> <span class="ty">IERC20</span> {
+  <span class="kw">function</span> <span class="fn">totalSupply</span>() <span class="kw">external view returns</span> (<span class="ty">uint256</span>);
+  <span class="kw">function</span> <span class="fn">balanceOf</span>(<span class="ty">address</span> account) <span class="kw">external view returns</span> (<span class="ty">uint256</span>);
+  <span class="kw">function</span> <span class="fn">transfer</span>(<span class="ty">address</span> to, <span class="ty">uint256</span> amount) <span class="kw">external returns</span> (<span class="ty">bool</span>);
+  <span class="kw">function</span> <span class="fn">approve</span>(<span class="ty">address</span> spender, <span class="ty">uint256</span> amount) <span class="kw">external returns</span> (<span class="ty">bool</span>);
+  <span class="kw">function</span> <span class="fn">transferFrom</span>(<span class="ty">address</span> from, <span class="ty">address</span> to, <span class="ty">uint256</span>) <span class="kw">external returns</span> (<span class="ty">bool</span>);
+  <span class="kw">function</span> <span class="fn">allowance</span>(<span class="ty">address</span> owner, <span class="ty">address</span> spender) <span class="kw">external view returns</span> (<span class="ty">uint256</span>);
+}</code></div>
+
+    <h3>ERC-721 — Non-Fungible Tokens (NFTs)</h3>
+    <p>Each token has a unique <span class="mono">tokenId</span>. Tokens are NOT interchangeable.</p>
+    <ul>
+      <li>Key functions: <span class="mono">ownerOf(tokenId)</span>, <span class="mono">transferFrom()</span>, <span class="mono">tokenURI(tokenId)</span></li>
+      <li>Use cases: Digital art, collectibles, gaming items, domain names (ENS)</li>
+    </ul>
+
+    <h3>ERC-1155 — Multi-Token Standard</h3>
+    <p>One contract manages both fungible and non-fungible tokens. Batch transfers save gas.</p>
+    <ul>
+      <li><span class="mono">balanceOf(address, id)</span> — check balance of specific token type</li>
+      <li><span class="mono">safeBatchTransferFrom()</span> — send multiple token types in one tx</li>
+      <li>Perfect for gaming (gold coins + unique sword in one contract)</li>
+    </ul>
+
+    <h3>Token Comparison</h3>
+    <table>
+      <tr><th>Standard</th><th>Fungible?</th><th>Unique ID?</th><th>Batch Transfer</th><th>Examples</th></tr>
+      <tr><td>ERC-20</td><td>Yes</td><td>No</td><td>No</td><td>USDT, LINK, UNI</td></tr>
+      <tr><td>ERC-721</td><td>No (NFT)</td><td>Yes</td><td>No</td><td>CryptoPunks, BAYC</td></tr>
+      <tr><td>ERC-1155</td><td>Both</td><td>Both</td><td>Yes</td><td>Enjin, gaming items</td></tr>
+    </table>
+
+    <h3>Token Classification by Purpose</h3>
+    <table>
+      <tr><th>Type</th><th>Description</th><th>Example</th></tr>
+      <tr><td>Utility Token</td><td>Access to product/service</td><td>BAT, FIL</td></tr>
+      <tr><td>Security Token</td><td>Investment contract (Howey Test)</td><td>tZERO</td></tr>
+      <tr><td>Governance Token</td><td>Voting in DAO/protocol</td><td>UNI, COMP</td></tr>
+      <tr><td>Stablecoin</td><td>Pegged to fiat value</td><td>USDC, DAI</td></tr>
+      <tr><td>NFT</td><td>Unique digital asset</td><td>Art, land in Decentraland</td></tr>
+    </table>
+
+    <div class="tip">Know the 6 ERC-20 mandatory functions by name. Distinguish fungible (ERC-20) from non-fungible (ERC-721). ERC-1155 = hybrid, gas-efficient. Security tokens must comply with SEC regulations via the Howey Test.</div>
+  </div>
+</div>
+
+<!-- DAO -->
+<div class="topic eth" id="dao">
+  <div class="topic-hdr" onclick="openTopic(this)">
+    <span class="t-num">2.9</span>
+    <span class="t-title">Decentralized Autonomous Organizations (DAOs)</span>
+    <span class="t-badge">Governance</span>
+    <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+  </div>
+  <div class="topic-body">
+    <h3>What is a DAO?</h3>
+    <div class="def">A Decentralized Autonomous Organization (DAO) is an organization governed by smart contracts and community votes rather than a central authority. Rules are encoded in smart contracts on the blockchain; decisions are made collectively by token holders.</div>
+
+    <h3>DAO Characteristics</h3>
+    <ul>
+      <li><strong>Decentralized:</strong> No CEO, no board — governance is distributed</li>
+      <li><strong>Autonomous:</strong> Rules enforced by smart contracts, not humans</li>
+      <li><strong>Transparent:</strong> All proposals, votes, and treasury actions are on-chain</li>
+      <li><strong>Token-based governance:</strong> Governance tokens = voting rights</li>
+      <li><strong>Trustless:</strong> No need to trust the "leadership" — trust the code</li>
+    </ul>
+
+    <h3>DAO Governance Flow</h3>
+    <div class="flow">
+      <div class="fs">Member submits<br>Proposal</div><div class="fa">→</div>
+      <div class="fs">Discussion<br>period</div><div class="fa">→</div>
+      <div class="fs">Token holders<br>vote on-chain</div><div class="fa">→</div>
+      <div class="fs">Timelock<br>(delay)</div><div class="fa">→</div>
+      <div class="fs">Smart contract<br>executes result</div>
+    </div>
+
+    <h3>Components of a DAO</h3>
+    <div class="g2">
+      <div class="card"><div class="card-lbl">Treasury</div><div class="c-desc">Smart contract holding DAO funds. Controlled by governance votes. Example: Uniswap DAO holds $6B+ in treasury.</div></div>
+      <div class="card"><div class="card-lbl">Governance Token</div><div class="c-desc">ERC-20 tokens representing voting power. 1 token = 1 vote (typically). Can be delegated.</div></div>
+      <div class="card"><div class="card-lbl">Governor Contract</div><div class="c-desc">Smart contract managing proposals, votes, quorum requirements, and execution.</div></div>
+      <div class="card"><div class="card-lbl">Timelock</div><div class="c-desc">Mandatory delay between vote passing and execution. Allows users to exit if they disagree.</div></div>
+    </div>
+
+    <h3>Famous DAOs</h3>
+    <table>
+      <tr><th>DAO</th><th>Purpose</th><th>Token</th></tr>
+      <tr><td>MakerDAO</td><td>Governs DAI stablecoin</td><td>MKR</td></tr>
+      <tr><td>Compound</td><td>DeFi lending protocol</td><td>COMP</td></tr>
+      <tr><td>Uniswap</td><td>Decentralized exchange</td><td>UNI</td></tr>
+      <tr><td>Aave</td><td>DeFi lending</td><td>AAVE</td></tr>
+      <tr><td>ENS DAO</td><td>Ethereum Name Service</td><td>ENS</td></tr>
+    </table>
+
+    <h3>The DAO Hack (2016) — Historical Lesson</h3>
+    <p>The original "The DAO" raised $150M in ETH. A reentrancy vulnerability allowed an attacker to drain ~$60M. This led to Ethereum's controversial hard fork creating Ethereum (ETH) and Ethereum Classic (ETC), splitting the community over the principle of "code is law."</p>
+
+    <div class="tip">Explain DAO governance flow clearly. The DAO Hack is a crucial historical event — it demonstrates smart contract vulnerabilities and Ethereum's governance crisis. Mention that it led to the development of security-first coding practices in Solidity.</div>
+  </div>
+</div>
+
+<!-- BTC VS ETH -->
+<div class="topic eth" id="btcveth">
+  <div class="topic-hdr" onclick="openTopic(this)">
+    <span class="t-num">2.10</span>
+    <span class="t-title">Bitcoin vs Ethereum — Comparison</span>
+    <span class="t-badge">Comparison</span>
+    <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+  </div>
+  <div class="topic-body">
+    <h3>Philosophical Difference</h3>
+    <div class="g2">
+      <div class="card"><div class="card-lbl">Bitcoin</div><div class="card-val" style="font-size:.9rem">Digital Gold</div><div class="c-desc">"Do one thing and do it perfectly" — secure, predictable digital value transfer. Conservative, change-averse design.</div></div>
+      <div class="card"><div class="card-lbl">Ethereum</div><div class="card-val hl" style="font-size:.9rem">World Computer</div><div class="c-desc">"Programmable settlement layer" — general-purpose platform for any decentralized application.</div></div>
+    </div>
+
+    <h3>Technical Comparison</h3>
+    <table>
+      <tr><th>Aspect</th><th>Bitcoin</th><th>Ethereum</th></tr>
+      <tr><td>Launch Year</td><td>2009</td><td>2015</td></tr>
+      <tr><td>Creator</td><td>Satoshi Nakamoto</td><td>Vitalik Buterin</td></tr>
+      <tr><td>Consensus</td><td>Proof of Work (SHA-256)</td><td>Proof of Stake (since Sept 2022)</td></tr>
+      <tr><td>Block Time</td><td>~10 minutes</td><td>~12 seconds</td></tr>
+      <tr><td>Supply Cap</td><td>21 million BTC</td><td>No hard cap (issuance ~0.5%/yr)</td></tr>
+      <tr><td>Scripting</td><td>Bitcoin Script (NOT Turing-complete)</td><td>Solidity / EVM (Turing-complete)</td></tr>
+      <tr><td>State Model</td><td>UTXO (Unspent Transaction Output)</td><td>Account-based (balance model)</td></tr>
+      <tr><td>Smart Contracts</td><td>Very limited (multisig, timelocks)</td><td>Full Turing-complete contracts</td></tr>
+      <tr><td>Block Size</td><td>~1 MB (SegWit: ~4 MB)</td><td>Gas limit based (~30M gas)</td></tr>
+      <tr><td>Fee Model</td><td>Satoshi/byte (competitive bidding)</td><td>EIP-1559 (Base Fee + Tip)</td></tr>
+      <tr><td>DApps</td><td>Not supported</td><td>Core use case</td></tr>
+      <tr><td>Native Token</td><td>BTC</td><td>ETH (Ether)</td></tr>
+      <tr><td>Energy Use</td><td>High (PoW mining)</td><td>Low (PoS, 99.95% reduction)</td></tr>
+    </table>
+
+    <h3>UTXO vs Account Model</h3>
+    <div class="g2">
+      <div class="card">
+        <div class="card-lbl">Bitcoin UTXO Model</div>
+        <div class="c-desc">• No concept of "accounts" — only unspent coins<br>• Every tx consumes old UTXOs, creates new ones<br>• Privacy: new address per transaction<br>• Parallel processing: independent UTXOs<br>• Balance = sum of your UTXOs</div>
+      </div>
+      <div class="card">
+        <div class="card-lbl">Ethereum Account Model</div>
+        <div class="c-desc">• Persistent accounts with balances<br>• Simple: balance just decrements/increments<br>• Easier for smart contract state management<br>• Sequential nonces prevent replay/double spend<br>• World state stored as global mapping</div>
+      </div>
+    </div>
+
+    <div class="tip">The UTXO vs Account model is a guaranteed exam comparison. The Turing-completeness of EVM vs Bitcoin Script is key. Mention Ethereum's Merge to PoS as a significant differentiator from Bitcoin's continuing PoW.</div>
+  </div>
+</div>
+
+<!-- TRIE -->
+<div class="topic eth" id="trie">
+  <div class="topic-hdr" onclick="openTopic(this)">
+    <span class="t-num">2.11</span>
+    <span class="t-title">Tries — Modified Merkle Patricia Trie</span>
+    <span class="t-badge">Data Structure</span>
+    <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+  </div>
+  <div class="topic-body">
+    <h3>Why Tries in Ethereum?</h3>
+    <div class="def">Ethereum uses a Modified Merkle Patricia Trie (MPT) to store and authenticate all state data. It combines a Merkle Tree (for cryptographic proofs) with a Patricia Trie (for efficient key-value storage).</div>
+
+    <h3>Building Blocks</h3>
+    <h4>1. Merkle Tree</h4>
+    <ul>
+      <li>Binary tree where leaves = data hashes, internal nodes = hash of children</li>
+      <li>Root hash = cryptographic fingerprint of ALL data</li>
+      <li>Any data change → different root hash</li>
+      <li>Merkle Proof: prove item membership with O(log n) hashes</li>
+    </ul>
+
+    <h4>2. Patricia (Radix) Trie</h4>
+    <ul>
+      <li>Compressed trie: shared prefixes merged into single edges</li>
+      <li>O(m) lookup where m = key length (independent of dataset size)</li>
+      <li>Space-efficient for sparse datasets</li>
+    </ul>
+
+    <h4>3. Modified Merkle Patricia Trie (MPT)</h4>
+    <ul>
+      <li>Combines both: Patricia for efficient storage, Merkle for cryptographic authentication</li>
+      <li>Keys are 32-byte hashes (256-bit), nibble-encoded (hex digits 0-f)</li>
+    </ul>
+
+    <h3>MPT Node Types</h3>
+    <table>
+      <tr><th>Node Type</th><th>Structure</th><th>Purpose</th></tr>
+      <tr><td>Null Node</td><td>Empty</td><td>Represents empty state</td></tr>
+      <tr><td>Leaf Node</td><td>[encodedPath, value]</td><td>End of path — stores actual value</td></tr>
+      <tr><td>Extension Node</td><td>[encodedPath, nextNode]</td><td>Shared prefix optimization</td></tr>
+      <tr><td>Branch Node</td><td>17-element array (16 children + value)</td><td>Branching point for hex digits 0-f</td></tr>
+    </table>
+
+    <h3>Three Tries Per Block</h3>
+    <div class="g3">
+      <div class="card">
+        <div class="card-lbl">stateRoot</div>
+        <div class="c-desc">World State Trie<br>address → {nonce, balance, storageRoot, codeHash}<br>Updated after every transaction</div>
+      </div>
+      <div class="card">
+        <div class="card-lbl">transactionsRoot</div>
+        <div class="c-desc">Transactions Trie<br>tx index → transaction data<br>Immutable per block</div>
+      </div>
+      <div class="card">
+        <div class="card-lbl">receiptsRoot</div>
+        <div class="c-desc">Receipts Trie<br>tx index → {status, gasUsed, logs}<br>Immutable per block</div>
+      </div>
+    </div>
+    <p>Each contract also has its own <strong>storageRoot</strong> — a separate MPT for the contract's persistent variables.</p>
+
+    <h3>Key Properties</h3>
+    <ul>
+      <li><strong>Deterministic:</strong> Same data → same root hash regardless of insertion order</li>
+      <li><strong>Authenticated:</strong> Any tampering changes the root hash (detected immediately)</li>
+      <li><strong>Efficient proofs:</strong> Light clients verify state with O(log n) proof without full node</li>
+      <li><strong>Versioned:</strong> Each block has its own stateRoot — historical states accessible</li>
+    </ul>
+
+    <h3>HP (Hex-Prefix) Encoding</h3>
+    <div class="formula">
+Prefix nibble distinguishes node types:
+0x00 → extension, even-length path
+0x1  → extension, odd-length path
+0x20 → leaf, even-length path
+0x3  → leaf, odd-length path
+    </div>
+
+    <div class="tip">Draw the hierarchy: Block Header → stateRoot → MPT → Account State → storageRoot → MPT. Know all 4 node types. The 3 tries (state, transactions, receipts) in each block header is a key concept.</div>
+  </div>
+</div>
+
+<!-- SOLIDITY -->
+<div class="topic eth" id="solidity">
+  <div class="topic-hdr" onclick="openTopic(this)">
+    <span class="t-num">2.12</span>
+    <span class="t-title">Solidity — Writing Smart Contracts</span>
+    <span class="t-badge">Programming</span>
+    <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+  </div>
+  <div class="topic-body">
+    <h3>What is Solidity?</h3>
+    <div class="def">Solidity is a statically-typed, contract-oriented, high-level programming language designed for writing smart contracts on Ethereum. It compiles to EVM bytecode. Syntax is influenced by JavaScript, Python, and C++.</div>
+
+    <h3>Basic Contract Structure</h3>
+    <div class="code"><span class="cm">// SPDX-License-Identifier: MIT</span>
+<span class="kw">pragma solidity</span> ^<span class="num">0.8.0</span>;
+
+<span class="kw">contract</span> <span class="ty">SimpleStorage</span> {
+    <span class="cm">// State variable — stored permanently on blockchain</span>
+    <span class="ty">uint256</span> <span class="kw">public</span> storedNumber;
+    <span class="ty">address</span> <span class="kw">public</span> owner;
+
+    <span class="cm">// Event — logged to transaction receipt</span>
+    <span class="kw">event</span> <span class="ty">NumberStored</span>(<span class="ty">uint256</span> newValue, <span class="ty">address</span> setter);
+
+    <span class="cm">// Constructor — runs once on deployment</span>
+    <span class="kw">constructor</span>() {
+        owner = <span class="kw">msg.sender</span>;
+    }
+
+    <span class="cm">// Modifier — reusable access control</span>
+    <span class="kw">modifier</span> <span class="fn">onlyOwner</span>() {
+        <span class="kw">require</span>(msg.sender == owner, <span class="str">"Not owner"</span>);
+        _;
+    }
+
+    <span class="cm">// Write function — costs gas</span>
+    <span class="kw">function</span> <span class="fn">store</span>(<span class="ty">uint256</span> num) <span class="kw">public onlyOwner</span> {
+        storedNumber = num;
+        <span class="kw">emit</span> <span class="fn">NumberStored</span>(num, msg.sender);
+    }
+
+    <span class="cm">// Read function — free (view = no state change)</span>
+    <span class="kw">function</span> <span class="fn">retrieve</span>() <span class="kw">public view returns</span> (<span class="ty">uint256</span>) {
+        <span class="kw">return</span> storedNumber;
+    }
+}</div>
+
+    <h3>Data Types</h3>
+    <table>
+      <tr><th>Type</th><th>Description</th><th>Example</th></tr>
+      <tr><td>uint256 / int256</td><td>Unsigned/signed integer (8 to 256 bits)</td><td>uint256 balance = 100;</td></tr>
+      <tr><td>bool</td><td>Boolean true/false</td><td>bool isActive = true;</td></tr>
+      <tr><td>address</td><td>20-byte Ethereum address</td><td>address owner;</td></tr>
+      <tr><td>bytes32</td><td>Fixed-size byte array</td><td>bytes32 hash;</td></tr>
+      <tr><td>string</td><td>Dynamic UTF-8 string</td><td>string name = "Alice";</td></tr>
+      <tr><td>mapping</td><td>Hash map (key → value)</td><td>mapping(address ⇒ uint256) balances;</td></tr>
+      <tr><td>struct</td><td>Custom data type</td><td>struct Person {string name; uint age;}</td></tr>
+      <tr><td>array</td><td>Fixed or dynamic array</td><td>uint[] numbers;</td></tr>
+      <tr><td>enum</td><td>Named constants</td><td>enum State {Active, Inactive}</td></tr>
+    </table>
+
+    <h3>Function Visibility</h3>
+    <table>
+      <tr><th>Visibility</th><th>Same Contract</th><th>Derived Contract</th><th>External</th></tr>
+      <tr><td>public</td><td>✓</td><td>✓</td><td>✓</td></tr>
+      <tr><td>private</td><td>✓</td><td>✗</td><td>✗</td></tr>
+      <tr><td>internal</td><td>✓</td><td>✓</td><td>✗</td></tr>
+      <tr><td>external</td><td>✗ (via this)</td><td>✗</td><td>✓</td></tr>
+    </table>
+
+    <h3>State Mutability</h3>
+    <ul>
+      <li><span class="mono">view</span> — reads state, no modification. Free to call externally.</li>
+      <li><span class="mono">pure</span> — doesn't read or modify state. Pure computation.</li>
+      <li><span class="mono">payable</span> — can receive ETH with function call.</li>
+      <li>(default) — can read and modify state. Costs gas.</li>
+    </ul>
+
+    <h3>ERC-20 Token — Complete Example</h3>
+    <div class="code"><span class="kw">contract</span> <span class="ty">MyToken</span> {
+    <span class="ty">string</span> <span class="kw">public</span> name = <span class="str">"MyToken"</span>;
+    <span class="ty">string</span> <span class="kw">public</span> symbol = <span class="str">"MTK"</span>;
+    <span class="ty">uint256</span> <span class="kw">public</span> totalSupply = <span class="num">1000000</span> * <span class="num">10</span>**<span class="num">18</span>;
+    <span class="kw">mapping</span>(<span class="ty">address</span> => <span class="ty">uint256</span>) <span class="kw">public</span> balanceOf;
+    <span class="kw">mapping</span>(<span class="ty">address</span> => <span class="kw">mapping</span>(<span class="ty">address</span> => <span class="ty">uint256</span>)) <span class="kw">public</span> allowance;
+
+    <span class="kw">event</span> <span class="ty">Transfer</span>(<span class="ty">address indexed</span> from, <span class="ty">address indexed</span> to, <span class="ty">uint256</span> value);
+
+    <span class="kw">constructor</span>() { balanceOf[msg.sender] = totalSupply; }
+
+    <span class="kw">function</span> <span class="fn">transfer</span>(<span class="ty">address</span> to, <span class="ty">uint256</span> amount) <span class="kw">public returns</span> (<span class="ty">bool</span>) {
+        <span class="kw">require</span>(balanceOf[msg.sender] >= amount, <span class="str">"Insufficient balance"</span>);
+        balanceOf[msg.sender] -= amount;
+        balanceOf[to] += amount;
+        <span class="kw">emit</span> <span class="fn">Transfer</span>(msg.sender, to, amount);
+        <span class="kw">return</span> <span class="kw">true</span>;
+    }
+}</div>
+
+    <div class="tip">Know the basic contract skeleton: pragma → contract → state variables → events → constructor → modifiers → functions. Function visibility and view/pure/payable are frequently tested. Write the ERC-20 transfer function from memory.</div>
+  </div>
+</div>
+
+<!-- REMIX IDE -->
+<div class="topic eth" id="remix">
+  <div class="topic-hdr" onclick="openTopic(this)">
+    <span class="t-num">2.13</span>
+    <span class="t-title">Remix IDE & TestNet</span>
+    <span class="t-badge">Tools</span>
+    <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+  </div>
+  <div class="topic-body">
+    <h3>Remix IDE</h3>
+    <div class="def">Remix IDE (remix.ethereum.org) is a browser-based integrated development environment for writing, compiling, testing, and deploying Solidity smart contracts without any local installation.</div>
+
+    <h3>Remix Key Panels</h3>
+    <div class="g2">
+      <div class="card"><div class="card-lbl">File Explorer</div><div class="c-desc">Manage .sol files, workspaces. Import from GitHub or local filesystem.</div></div>
+      <div class="card"><div class="card-lbl">Solidity Compiler</div><div class="c-desc">Select compiler version, compile contract. Shows ABI and bytecode output. Check for errors/warnings.</div></div>
+      <div class="card"><div class="card-lbl">Deploy & Run</div><div class="c-desc">Choose environment, deploy contract, call functions, send ETH to payable functions. View transaction logs.</div></div>
+      <div class="card"><div class="card-lbl">Debugger</div><div class="c-desc">Step through EVM execution instruction-by-instruction. Inspect stack, memory, storage at each step.</div></div>
+    </div>
+
+    <h3>Deployment Environments</h3>
+    <table>
+      <tr><th>Environment</th><th>Description</th><th>Use Case</th></tr>
+      <tr><td>Remix VM (Shanghai)</td><td>In-browser JavaScript EVM simulation</td><td>Quick testing, no gas cost</td></tr>
+      <tr><td>Injected Provider (MetaMask)</td><td>MetaMask connects to selected network</td><td>TestNet or Mainnet deploy</td></tr>
+      <tr><td>Hardhat Provider</td><td>Connect to local Hardhat node</td><td>Local dev with advanced tooling</td></tr>
+      <tr><td>WalletConnect</td><td>Connect any WalletConnect wallet</td><td>Mobile wallet interaction</td></tr>
+    </table>
+
+    <h3>TestNets — Ethereum Test Networks</h3>
+    <div class="def">TestNets are public blockchain networks that mimic Ethereum mainnet but use test ETH (free). Used for development and testing without real financial risk.</div>
+
+    <table>
+      <tr><th>TestNet</th><th>Consensus</th><th>Faucet ETH</th><th>Status</th></tr>
+      <tr><td>Sepolia</td><td>Proof of Stake</td><td>Yes (free)</td><td>Active — main testnet</td></tr>
+      <tr><td>Goerli</td><td>Proof of Stake</td><td>Yes</td><td>Deprecated 2024</td></tr>
+      <tr><td>Ropsten</td><td>PoW (historical)</td><td>—</td><td>Deprecated</td></tr>
+      <tr><td>Holesky</td><td>Proof of Stake</td><td>Yes</td><td>Active — staking testnet</td></tr>
+    </table>
+
+    <h3>Step-by-Step: Deploy on Sepolia via Remix</h3>
+    <ol>
+      <li>Write your contract in Remix editor</li>
+      <li>Compile: Solidity Compiler → select version → Compile</li>
+      <li>Get test ETH: Go to sepoliafaucet.com, enter MetaMask address</li>
+      <li>Deploy: Deploy & Run → Environment: Injected Provider (MetaMask) → MetaMask pops up asking network (select Sepolia) → Deploy</li>
+      <li>Confirm transaction in MetaMask → wait for confirmation</li>
+      <li>Contract appears in "Deployed Contracts" panel — interact with functions</li>
+      <li>Verify on Sepolia Etherscan: search by contract address</li>
+    </ol>
+
+    <h3>Sample Exercise — Voting Contract</h3>
+    <div class="code"><span class="kw">contract</span> <span class="ty">SimpleVoting</span> {
+    <span class="kw">mapping</span>(<span class="ty">string</span> => <span class="ty">uint256</span>) <span class="kw">public</span> votes;
+    <span class="kw">mapping</span>(<span class="ty">address</span> => <span class="ty">bool</span>) <span class="kw">public</span> hasVoted;
+
+    <span class="kw">function</span> <span class="fn">vote</span>(<span class="ty">string</span> <span class="kw">memory</span> candidate) <span class="kw">public</span> {
+        <span class="kw">require</span>(!hasVoted[msg.sender], <span class="str">"Already voted"</span>);
+        votes[candidate]++;
+        hasVoted[msg.sender] = <span class="kw">true</span>;
+    }
+
+    <span class="kw">function</span> <span class="fn">getVotes</span>(<span class="ty">string</span> <span class="kw">memory</span> candidate) <span class="kw">public view returns</span> (<span class="ty">uint256</span>) {
+        <span class="kw">return</span> votes[candidate];
+    }
+}</div>
+
+    <div class="tip">Remix is the go-to exam answer for "how to write/test smart contracts." Know the 4 panels. Sepolia is the current active testnet (Goerli is deprecated — examiners may still ask about Ropsten/Goerli historically). Faucets provide free test ETH.</div>
+  </div>
+</div>
+
+<!-- ISSUES IN SOLIDITY -->
+<div class="topic eth" id="issues">
+  <div class="topic-hdr" onclick="openTopic(this)">
+    <span class="t-num">2.14</span>
+    <span class="t-title">Issues in Solidity Programming (Security Vulnerabilities)</span>
+    <span class="t-badge">Security</span>
+    <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+  </div>
+  <div class="topic-body">
+    <h3>Why Security is Critical</h3>
+    <p>Smart contracts are immutable once deployed and can hold millions in value. A bug is permanent. The DAO hack ($60M), Parity Wallet bug ($280M frozen), and Poly Network hack ($600M) show the catastrophic consequences.</p>
+
+    <h3>1. Reentrancy Attack</h3>
+    <p>Most famous vulnerability. An attacker's contract re-calls the vulnerable contract before the first call finishes.</p>
+    <div class="code"><span class="cm">// VULNERABLE — The DAO hack pattern</span>
+<span class="kw">function</span> <span class="fn">withdraw</span>() <span class="kw">public</span> {
+    <span class="ty">uint</span> amount = balances[msg.sender];
+    (bool success,) = msg.sender.<span class="fn">call</span>{value: amount}(<span class="str">""</span>); <span class="cm">// External call FIRST</span>
+    balances[msg.sender] = <span class="num">0</span>; <span class="cm">// State updated AFTER → EXPLOITABLE</span>
+}
+
+<span class="cm">// FIXED — Checks-Effects-Interactions pattern</span>
+<span class="kw">function</span> <span class="fn">withdraw</span>() <span class="kw">public</span> {
+    <span class="ty">uint</span> amount = balances[msg.sender];
+    balances[msg.sender] = <span class="num">0</span>; <span class="cm">// Effects FIRST</span>
+    (bool success,) = msg.sender.<span class="fn">call</span>{value: amount}(<span class="str">""</span>); <span class="cm">// Interaction LAST</span>
+    <span class="kw">require</span>(success);
+}</div>
+    <p><strong>Fix:</strong> Checks-Effects-Interactions pattern. Or use <span class="mono">ReentrancyGuard</span> mutex.</p>
+
+    <h3>2. Integer Overflow / Underflow</h3>
+    <p>Before Solidity 0.8.0, arithmetic silently wrapped around.</p>
+    <div class="code"><span class="cm">// uint8 max = 255. 255 + 1 = 0 in pre-0.8</span>
+<span class="ty">uint8</span> x = <span class="num">255</span>; x += <span class="num">1</span>; <span class="cm">// x = 0 — OVERFLOW</span>
+<span class="cm">// Fix: Solidity 0.8+ reverts automatically. Or use SafeMath.</span></div>
+
+    <h3>3. Access Control Issues</h3>
+    <p>Missing <span class="mono">onlyOwner</span> or incorrect visibility allows unauthorized function calls.</p>
+    <div class="code"><span class="cm">// Missing access control — anyone can call!</span>
+<span class="kw">function</span> <span class="fn">setOwner</span>(<span class="ty">address</span> newOwner) <span class="kw">public</span> { owner = newOwner; }
+<span class="cm">// Fix: add require(msg.sender == owner) or onlyOwner modifier</span></div>
+
+    <h3>4. Timestamp Dependence</h3>
+    <p>Miners (now validators) can manipulate <span class="mono">block.timestamp</span> by ±15 seconds. Using it for randomness or time-critical logic is unsafe.</p>
+
+    <h3>5. Unchecked Return Values</h3>
+    <div class="code"><span class="cm">// Dangerous: ignores if transfer failed</span>
+token.<span class="fn">transfer</span>(recipient, amount);
+<span class="cm">// Safe: check return value</span>
+<span class="kw">require</span>(token.<span class="fn">transfer</span>(recipient, amount), <span class="str">"Transfer failed"</span>);</div>
+
+    <h3>6. Front-Running (MEV)</h3>
+    <p>Transactions are visible in the mempool before mining. Bots can insert their transaction ahead of yours (paying higher gas). Affects DEX trades, NFT mints.</p>
+
+    <h3>7. Delegatecall Injection</h3>
+    <p><span class="mono">delegatecall</span> executes external code in the calling contract's storage context. If the target is malicious or upgradeable to something malicious, it can corrupt your storage. Caused the Parity Multisig hack.</p>
+
+    <h3>8. Gas Limit DoS</h3>
+    <p>Loops over unbounded arrays can exceed block gas limit, causing permanent denial of service.</p>
+    <div class="code"><span class="cm">// DANGEROUS — array could grow to thousands of items</span>
+<span class="kw">for</span> (<span class="ty">uint</span> i = <span class="num">0</span>; i < users.length; i++) { <span class="fn">pay</span>(users[i]); }
+<span class="cm">// Fix: Use pull-payment pattern or paginate</span></div>
+
+    <h3>9. tx.origin Phishing</h3>
+    <div class="code"><span class="cm">// VULNERABLE — use msg.sender, not tx.origin</span>
+<span class="kw">require</span>(tx.origin == owner); <span class="cm">// tx.origin = original EOA (can be tricked)</span>
+<span class="kw">require</span>(msg.sender == owner); <span class="cm">// msg.sender = direct caller (correct)</span></div>
+
+    <h3>10. Uninitialized Storage Pointers</h3>
+    <p>In older Solidity, local storage variables point to storage slot 0 by default — can corrupt state.</p>
+
+    <h3>11. Hardcoded Addresses / Magic Numbers</h3>
+    <p>Hardcoded addresses break on different networks (mainnet vs testnet). Use constructor parameters or constants.</p>
+
+    <h3>12. Lack of Event Emission</h3>
+    <p>Without events, DApp frontends cannot track state changes off-chain. All important state changes should emit events.</p>
+
+    <h3>Vulnerability Summary</h3>
+    <table>
+      <tr><th>#</th><th>Vulnerability</th><th>Fix</th></tr>
+      <tr><td>1</td><td>Reentrancy</td><td>Checks-Effects-Interactions, ReentrancyGuard</td></tr>
+      <tr><td>2</td><td>Integer Overflow/Underflow</td><td>Solidity ≥0.8.0 or SafeMath</td></tr>
+      <tr><td>3</td><td>Access Control</td><td>onlyOwner modifier, OpenZeppelin Ownable</td></tr>
+      <tr><td>4</td><td>Timestamp Dependence</td><td>Use block.number or Chainlink VRF</td></tr>
+      <tr><td>5</td><td>Unchecked Return Values</td><td>require() on external calls</td></tr>
+      <tr><td>6</td><td>Front-Running</td><td>Commit-reveal scheme, slippage limits</td></tr>
+      <tr><td>7</td><td>Delegatecall Injection</td><td>Validate target contracts carefully</td></tr>
+      <tr><td>8</td><td>Gas Limit DoS</td><td>Avoid unbounded loops, pull payments</td></tr>
+      <tr><td>9</td><td>tx.origin Phishing</td><td>Use msg.sender always</td></tr>
+      <tr><td>10</td><td>Uninitialized Storage</td><td>Initialize all variables explicitly</td></tr>
+      <tr><td>11</td><td>Hardcoded Values</td><td>Use constructor params or constants</td></tr>
+      <tr><td>12</td><td>Missing Events</td><td>Emit events for all state changes</td></tr>
+    </table>
+
+    <div class="tip">The syllabus says "(12)" — they want all 12. Reentrancy is #1 most important (The DAO hack). Always show vulnerable code vs fixed code for reentrancy. Checks-Effects-Interactions is the golden pattern.</div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     UNIT: HYPERLEDGER
+══════════════════════════════════════════════ -->
+<div class="sec-ban" id="hyperledger-section">
+  <span class="sec-num hl">Blockchain 3.0</span>
+  <h2 class="sec-title">Hyperledger Fabric</h2>
+  <div class="sec-line"></div>
+</div>
+
+<!-- FABRIC ARCHITECTURE -->
+<div class="topic hl" id="hlfabric">
+  <div class="topic-hdr" onclick="openTopic(this)">
+    <span class="t-num">3.1</span>
+    <span class="t-title">Hyperledger Fabric — Architecture</span>
+    <span class="t-badge">Architecture</span>
+    <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+  </div>
+  <div class="topic-body">
+    <h3>What is Hyperledger Fabric?</h3>
+    <div class="def hl">Hyperledger Fabric is a permissioned, enterprise-grade blockchain framework hosted by the Linux Foundation. Unlike public blockchains, it is designed for business use cases where participants are known, authenticated, and have defined roles. It uses a modular architecture.</div>
+
+    <h3>Core Architecture Components</h3>
+    <div class="g2">
+      <div class="card">
+        <div class="card-lbl">Peers</div>
+        <div class="c-desc">Node that maintains the ledger and executes chaincode. Two roles: Endorsing Peer (simulates tx) and Committing Peer (validates and commits all txs).</div>
+      </div>
+      <div class="card">
+        <div class="card-lbl">Ordering Service</div>
+        <div class="c-desc">Orders transactions into blocks. Uses Raft consensus. Does NOT validate txs — only sequences them. Broadcast to committing peers.</div>
+      </div>
+      <div class="card">
+        <div class="card-lbl">Ledger</div>
+        <div class="c-desc">Two parts: (1) Blockchain = immutable transaction log. (2) World State = current state DB (LevelDB or CouchDB). Each channel has its own ledger.</div>
+      </div>
+      <div class="card">
+        <div class="card-lbl">Chaincode</div>
+        <div class="c-desc">Smart contracts in Fabric. Written in Go, Java, or Node.js. Runs in Docker containers. Must be installed and instantiated per channel.</div>
+      </div>
+      <div class="card">
+        <div class="card-lbl">Fabric CA</div>
+        <div class="c-desc">Certificate Authority that issues X.509 certificates to participants. Manages identity enrollment and revocation.</div>
+      </div>
+      <div class="card">
+        <div class="card-lbl">MSP</div>
+        <div class="c-desc">Membership Service Provider. Maps certificates to organizational roles. Defines who is a member and what they can do.</div>
+      </div>
+    </div>
+
+    <h3>Execute-Order-Validate (EOV) Model</h3>
+    <div class="def hl">Fabric uses EOV — unique among blockchains. Most blockchains use Order-Execute (all nodes run all txs). Fabric separates: Execute (endorsers simulate), Order (orderer sequences), Validate (all peers validate before commit). This enables parallelism and privacy.</div>
+
+    <div class="flow">
+      <div class="fs">Client App</div><div class="fa">→</div>
+      <div class="fs">Endorsing Peers<br><small>Simulate chaincode</small></div><div class="fa">→</div>
+      <div class="fs">Client assembles<br>tx + endorsements</div><div class="fa">→</div>
+      <div class="fs">Ordering Service<br><small>Sequences → Block</small></div><div class="fa">→</div>
+      <div class="fs">Committing Peers<br><small>Validate + Commit</small></div>
+    </div>
+
+    <h3>Fabric vs Ethereum Comparison</h3>
+    <table>
+      <tr><th>Feature</th><th>Hyperledger Fabric</th><th>Ethereum</th></tr>
+      <tr><td>Type</td><td>Permissioned</td><td>Permissionless (public)</td></tr>
+      <tr><td>Participants</td><td>Known, authenticated</td><td>Anonymous</td></tr>
+      <tr><td>Consensus</td><td>Raft (CFT)</td><td>Proof of Stake</td></tr>
+      <tr><td>Smart Contracts</td><td>Chaincode (Go/Java/JS)</td><td>Solidity (EVM)</td></tr>
+      <tr><td>Transaction Model</td><td>Execute-Order-Validate</td><td>Order-Execute</td></tr>
+      <tr><td>Privacy</td><td>Channels + Private Data</td><td>Limited (public chain)</td></tr>
+      <tr><td>Native Token</td><td>None</td><td>ETH</td></tr>
+      <tr><td>Throughput</td><td>Thousands TPS</td><td>~15 TPS (L1)</td></tr>
+    </table>
+
+    <h3>Fabric Ledger Structure</h3>
+    <ul>
+      <li><strong>Blockchain (transaction log):</strong> Immutable sequence of blocks containing transaction data</li>
+      <li><strong>World State:</strong> LevelDB (default) for simple key-value or CouchDB for rich JSON queries</li>
+      <li>Every state change is recorded as a transaction; world state reflects latest values</li>
+    </ul>
+
+    <div class="tip">EOV model is the defining feature of Fabric. Contrast with Ethereum's Order-Execute. Know all 6 components. Permissioned vs permissionless is always asked. Chaincode runs in Docker containers (not EVM).</div>
+  </div>
+</div>
+
+<!-- IDENTITIES & POLICIES -->
+<div class="topic hl" id="identity">
+  <div class="topic-hdr" onclick="openTopic(this)">
+    <span class="t-num">3.2</span>
+    <span class="t-title">Identities & Policies</span>
+    <span class="t-badge">Security</span>
+    <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+  </div>
+  <div class="topic-body">
+    <h3>Identity in Hyperledger Fabric</h3>
+    <div class="def hl">In Fabric, identity is based on X.509 digital certificates issued by a trusted Certificate Authority (CA). Every participant — users, peers, orderers, admins — has a unique certificate that proves their identity and organizational membership.</div>
+
+    <h3>X.509 Certificate Contents</h3>
+    <ul>
+      <li><strong>Subject:</strong> Identity details (CN, OU, O, C — name, org unit, org, country)</li>
+      <li><strong>Issuer:</strong> CA that signed the certificate</li>
+      <li><strong>Public Key:</strong> Used to verify signatures made by this identity</li>
+      <li><strong>Validity Period:</strong> Not Before / Not After dates</li>
+      <li><strong>Extensions:</strong> Fabric-specific OUs (client, peer, orderer, admin)</li>
+      <li><strong>Signature:</strong> CA's digital signature validating the certificate</li>
+    </ul>
+
+    <h3>Principal (Identity) Types</h3>
+    <table>
+      <tr><th>Node OU</th><th>Role</th></tr>
+      <tr><td>client</td><td>End users submitting transactions</td></tr>
+      <tr><td>peer</td><td>Peer nodes hosting ledger and chaincode</td></tr>
+      <tr><td>orderer</td><td>Ordering service nodes</td></tr>
+      <tr><td>admin</td><td>Administrative identities (channel/network management)</td></tr>
+    </table>
+
+    <h3>Fabric CA (Certificate Authority)</h3>
+    <ul>
+      <li>Custom CA built for Hyperledger Fabric</li>
+      <li><strong>Enrollment:</strong> New identity registers with CA → gets signed certificate</li>
+      <li><strong>Re-enrollment:</strong> Renew expiring certificate</li>
+      <li><strong>Revocation:</strong> CRL (Certificate Revocation List) marks compromised certs invalid</li>
+      <li>Each organization operates its own CA (or uses an intermediate CA)</li>
+    </ul>
+
+    <h3>Policies in Fabric</h3>
+    <div class="def hl">Policies define the rules that govern who can do what in the network. They specify conditions that must be satisfied for proposals, transactions, chaincode invocations, and channel modifications.</div>
+
+    <h3>Policy Types</h3>
+    <div class="g2">
+      <div class="card">
+        <div class="card-lbl">Signature Policy</div>
+        <div class="c-desc">Boolean expression over MSP identities.<br><span class="mono">AND('Org1MSP.peer', 'Org2MSP.peer')</span><br><span class="mono">OR('Org1MSP.member', 'Org2MSP.member')</span><br>Most flexible type.</div>
+      </div>
+      <div class="card">
+        <div class="card-lbl">ImplicitMeta Policy</div>
+        <div class="c-desc">Aggregates sub-policies across orgs. Common values:<br><span class="mono">ANY Readers</span> — any org's Reader policy<br><span class="mono">ALL Writers</span> — all orgs' Writer policies<br><span class="mono">MAJORITY Admins</span> — majority of orgs</div>
+      </div>
+    </div>
+
+    <h3>Policy Roles</h3>
+    <table>
+      <tr><th>Role</th><th>What They Can Do</th></tr>
+      <tr><td>Readers</td><td>Query ledger (read-only)</td></tr>
+      <tr><td>Writers</td><td>Submit transactions (propose state changes)</td></tr>
+      <tr><td>Admins</td><td>Manage channel config, install chaincode</td></tr>
+      <tr><td>Endorsement</td><td>Defines which orgs must endorse a specific chaincode</td></tr>
+      <tr><td>LifecycleEndorsement</td><td>Who must approve chaincode lifecycle (install, approve, commit)</td></tr>
+    </table>
+
+    <h3>Endorsement Policy Example</h3>
+    <div class="formula">
+<span style="color:#a8d8b0">// Both Org1 and Org2 peers must endorse</span>
+AND('Org1MSP.peer', 'Org2MSP.peer')
+
+<span style="color:#a8d8b0">// At least 2 out of 3 orgs must endorse</span>
+OutOf(2, 'Org1MSP.peer', 'Org2MSP.peer', 'Org3MSP.peer')
+
+<span style="color:#a8d8b0">// Org1 must endorse, PLUS either Org2 or Org3</span>
+AND('Org1MSP.peer', OR('Org2MSP.peer', 'Org3MSP.peer'))
+    </div>
+
+    <div class="tip">X.509 + CA → MSP → Policy is the identity chain in Fabric. Know the 4 Node OUs. Endorsement policies control which organizations must sign a transaction — critical for business logic trust.</div>
+  </div>
+</div>
+
+<!-- MSP -->
+<div class="topic hl" id="msp">
+  <div class="topic-hdr" onclick="openTopic(this)">
+    <span class="t-num">3.3</span>
+    <span class="t-title">Membership Service Provider (MSP) & Access Control</span>
+    <span class="t-badge">Membership</span>
+    <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+  </div>
+  <div class="topic-body">
+    <h3>MSP Definition</h3>
+    <div class="def hl">The Membership Service Provider (MSP) is a component that defines the cryptographic rules determining which identities are valid members of an organization and what roles they have. It abstracts all cryptographic mechanisms for identity verification.</div>
+
+    <h3>MSP Folder Structure</h3>
+    <div class="code">MSP/
+├── cacerts/          <span class="cm"># Root CA certificates</span>
+├── intermediatecerts/ <span class="cm"># Intermediate CA certs (optional)</span>
+├── admincerts/       <span class="cm"># Admin identity certs</span>
+├── keystore/         <span class="cm"># Private key (local MSP only)</span>
+├── signcerts/        <span class="cm"># This identity's certificate</span>
+├── tlscacerts/       <span class="cm"># TLS root CA certs</span>
+├── crls/             <span class="cm"># Certificate Revocation Lists</span>
+└── config.yaml       <span class="cm"># Node OU configuration</span></div>
+
+    <h3>MSP Types by Scope</h3>
+    <table>
+      <tr><th>MSP Type</th><th>Scope</th><th>Purpose</th><th>Location</th></tr>
+      <tr><td>Local MSP</td><td>Node-level (peer/orderer)</td><td>Defines identity of this node. Contains private key.</td><td>Node filesystem</td></tr>
+      <tr><td>Channel MSP</td><td>Channel-level</td><td>Defines valid members of all orgs in this channel. No private keys.</td><td>Channel config block</td></tr>
+      <tr><td>Network MSP</td><td>Orderer system channel</td><td>Defines who can create channels, manage ordering service.</td><td>System channel genesis block</td></tr>
+    </table>
+
+    <h3>Access Control in Fabric</h3>
+    <p>Fabric uses Access Control Lists (ACLs) to map resources to policies. Resources include:</p>
+    <ul>
+      <li><span class="mono">peer/Propose</span> — who can submit proposals</li>
+      <li><span class="mono">event/Block</span> — who can receive block events</li>
+      <li><span class="mono">lscc/GetInstantiatedChaincodes</span> — who can list chaincodes</li>
+      <li><span class="mono">qscc/GetBlockByNumber</span> — who can query blocks</li>
+    </ul>
+
+    <h3>How MSP Works in Transaction Flow</h3>
+    <div class="flow">
+      <div class="fs">Client signs tx<br>with private key</div><div class="fa">→</div>
+      <div class="fs">Endorsing peer<br>receives proposal</div><div class="fa">→</div>
+      <div class="fs">Extract cert from<br>proposal signature</div><div class="fa">→</div>
+      <div class="fs">Validate cert against<br>Channel MSP</div><div class="fa">→</div>
+      <div class="fs">Check org membership<br>+ role (OU)</div><div class="fa">→</div>
+      <div class="fs">Apply access<br>control policy</div>
+    </div>
+
+    <h3>Chaincode Lifecycle and MSP</h3>
+    <p>The Fabric v2.x chaincode lifecycle requires multiple organizations to approve chaincode before it can be committed to a channel. This uses the <span class="mono">LifecycleEndorsement</span> policy — typically MAJORITY of channel organizations must approve.</p>
+
+    <ol>
+      <li>Package chaincode (org admin)</li>
+      <li>Install on peers (each org's admin installs on their peers)</li>
+      <li>Approve chaincode definition (each org votes)</li>
+      <li>Commit chaincode definition (once enough orgs approved)</li>
+      <li>Invoke/Query chaincode (any authorized client)</li>
+    </ol>
+
+    <div class="tip">Local MSP (has private key) vs Channel MSP (no private keys, used for verification) is key. The access control flow: certificate → MSP validation → policy check → allow/deny. Draw this for exam answers.</div>
+  </div>
+</div>
+
+<!-- CHANNELS -->
+<div class="topic hl" id="channels">
+  <div class="topic-hdr" onclick="openTopic(this)">
+    <span class="t-num">3.4</span>
+    <span class="t-title">Channels</span>
+    <span class="t-badge">Privacy</span>
+    <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+  </div>
+  <div class="topic-body">
+    <h3>What is a Channel?</h3>
+    <div class="def hl">A Channel is a private communication subnet between a specific subset of network participants. Each channel maintains its own independent ledger, chaincode, and membership. Transactions on one channel are invisible to other channels.</div>
+
+    <h3>Why Channels?</h3>
+    <p>In enterprise supply chains, different parties need different levels of data access. A bank shouldn't see another bank's customer data. A supplier shouldn't see competitors' pricing. Channels provide <strong>data isolation at the network level</strong>.</p>
+
+    <h3>Channel Components</h3>
+    <table>
+      <tr><th>Component</th><th>Description</th></tr>
+      <tr><td>Channel Ledger</td><td>Completely independent blockchain + world state. One per channel.</td></tr>
+      <tr><td>Channel MSP</td><td>Defines which orgs/identities are members of this channel</td></tr>
+      <tr><td>Channel Chaincode</td><td>Smart contracts deployed specifically for this channel's business logic</td></tr>
+      <tr><td>Channel Config Block</td><td>Genesis block containing all channel configuration (policies, MSPs, orderer info)</td></tr>
+      <tr><td>Anchor Peers</td><td>One per org, used for cross-org gossip communication within the channel</td></tr>
+    </table>
+
+    <h3>Channel Types</h3>
+    <div class="g2">
+      <div class="card">
+        <div class="card-lbl">System Channel (Orderer Channel)</div>
+        <div class="c-desc">Created at network genesis. Managed by ordering service. Contains ordering service configuration. Used to create new application channels. Usually invisible to application clients.</div>
+      </div>
+      <div class="card">
+        <div class="card-lbl">Application Channel</div>
+        <div class="c-desc">Created by organizations. Contains business ledger + chaincode. Multiple organizations share one ledger for their specific business flow. This is where real transactions happen.</div>
+      </div>
+    </div>
+
+    <h3>Supply Chain Example with Channels</h3>
+    <div class="highlight-box">
+      <p><strong>Org A</strong> (Manufacturer), <strong>Org B</strong> (Supplier 1), <strong>Org C</strong> (Supplier 2), <strong>Org D</strong> (Retailer)</p>
+      <ul>
+        <li><strong>Channel 1:</strong> A + B — private pricing, contract terms between A and Supplier 1</li>
+        <li><strong>Channel 2:</strong> A + C — private pricing, contract terms between A and Supplier 2</li>
+        <li><strong>Channel 3:</strong> A + D — delivery schedules, product specifications</li>
+        <li><strong>Channel 4:</strong> A + B + C + D — shared logistics tracking (non-sensitive)</li>
+      </ul>
+      <p>Supplier 1 (Org B) cannot see Supplier 2's (Org C) pricing or contracts.</p>
+    </div>
+
+    <h3>Channel Creation Process</h3>
+    <ol>
+      <li>Create <span class="mono">configtx.yaml</span> — defines orgs, policies, orderer settings</li>
+      <li>Run <span class="mono">configtxgen</span> to create channel genesis block</li>
+      <li>Submit channel creation transaction to ordering service</li>
+      <li>Each org runs <span class="mono">peer channel join</span> to join channel</li>
+      <li>Set anchor peers for cross-org gossip</li>
+      <li>Install and approve chaincode on channel</li>
+    </ol>
+
+    <h3>Gossip Protocol</h3>
+    <ul>
+      <li>Peers use <strong>Gossip</strong> (epidemic broadcast) to disseminate blocks within a channel</li>
+      <li><strong>Leader peer</strong> receives blocks from orderer, gossips to others in same org</li>
+      <li><strong>Anchor peer</strong> connects different orgs' peers for cross-org gossip</li>
+      <li>Gossip is channel-scoped — no cross-channel leakage</li>
+    </ul>
+
+    <h3>Channels vs Private Data Collections</h3>
+    <table>
+      <tr><th>Feature</th><th>Channels</th><th>Private Data Collections (PDC)</th></tr>
+      <tr><td>Isolation</td><td>Full ledger isolation</td><td>Subset of data within same channel</td></tr>
+      <tr><td>Complexity</td><td>Higher (separate ledger)</td><td>Lower (same ledger, private data)</td></tr>
+      <tr><td>Chaincode</td><td>Separate per channel</td><td>Same chaincode, different data access</td></tr>
+      <tr><td>Use case</td><td>Completely different business flows</td><td>Sensitive subset of shared workflow</td></tr>
+    </table>
+
+    <div class="tip">Channel = separate ledger + separate chaincode + separate membership. Draw the multi-channel diagram with 3-4 orgs. Anchor peers enable cross-org discovery within a channel. Distinguish channels from Private Data Collections for partial marks.</div>
+  </div>
+</div>
+
+<!-- TRANSACTION VALIDATION -->
+<div class="topic hl" id="txvalidation">
+  <div class="topic-hdr" onclick="openTopic(this)">
+    <span class="t-num">3.5</span>
+    <span class="t-title">Transaction Validation (Full Lifecycle)</span>
+    <span class="t-badge">Protocol</span>
+    <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+  </div>
+  <div class="topic-body">
+    <h3>Overview: Execute-Order-Validate</h3>
+    <div class="def hl">Fabric's EOV model separates transaction processing into three phases executed by different actors, enabling parallelism, privacy, and modular consensus. This is the fundamental distinction from Ethereum's Order-Execute model.</div>
+
+    <h3>Phase 1: EXECUTE (Endorsement)</h3>
+    <p><strong>Actor: Endorsing Peers</strong></p>
+    <ol>
+      <li>Client application creates a <strong>Transaction Proposal</strong> containing: channel ID, chaincode name, function + arguments, nonce, client identity (signed with private key).</li>
+      <li>Proposal sent to required endorsing peers per the <strong>Endorsement Policy</strong>.</li>
+      <li>Each endorsing peer <strong>simulates chaincode execution</strong> against its current ledger state. Nothing is written yet.</li>
+      <li>Simulation produces a <strong>Read-Write Set (RW Set)</strong>:
+        <ul>
+          <li><strong>Read Set:</strong> Keys read + their version numbers at time of simulation</li>
+          <li><strong>Write Set:</strong> Keys and new values that would be written</li>
+        </ul>
+      </li>
+      <li>Endorsing peer signs the RW Set with its private key → returns <strong>Proposal Response (Endorsement)</strong> to client.</li>
+      <li>If chaincode throws an error → endorsement fails → client informed.</li>
+    </ol>
+
+    <h3>Phase 2: ORDER</h3>
+    <p><strong>Actor: Ordering Service (Raft)</strong></p>
+    <ol>
+      <li>Client collects sufficient endorsements (satisfying the policy).</li>
+      <li>Client assembles a <strong>Transaction Message</strong>: original proposal + all endorsements + RW Set.</li>
+      <li>Transaction broadcast to the <strong>Ordering Service</strong>.</li>
+      <li>Orderer checks the transaction is well-formed and the submitter is authorized — but does NOT check endorsements or MVCC conflicts.</li>
+      <li>Orderer sequences transactions from all clients and cuts them into <strong>Blocks</strong> based on: max transaction count, max block size (bytes), or timeout.</li>
+      <li>Blocks are delivered to all <strong>Committing Peers</strong> on the channel.</li>
+    </ol>
+
+    <h3>Phase 3: VALIDATE (Commit)</h3>
+    <p><strong>Actor: All Committing Peers</strong></p>
+    <ol>
+      <li><strong>Endorsement Policy Validation:</strong> Does this transaction have the correct signatures satisfying the policy? (AND/OR/N-of-M)</li>
+      <li><strong>MVCC (Multi-Version Concurrency Control) Check:</strong> For each key in the Read Set — has that key's version changed since simulation? If yes → <strong>phantom read → transaction marked INVALID</strong>.</li>
+      <li>Valid transactions: Write Set applied to World State database.</li>
+      <li>Invalid transactions: Marked with invalid flag, NOT applied to world state, but remain in the blockchain log for auditability.</li>
+      <li>Block appended to the blockchain.</li>
+      <li>Events emitted — client apps notified of commit status.</li>
+    </ol>
+
+    <h3>Read-Write Set Illustration</h3>
+    <div class="formula">
+Chaincode: transfer(Alice, Bob, 50)
+
+Read Set:  { Alice.balance: v3,  Bob.balance: v7 }
+           (versions at simulation time)
+
+Write Set: { Alice.balance: 150, Bob.balance: 250 }
+           (new values to be written)
+
+MVCC Check at commit:
+  - Is Alice.balance still at version v3? → YES → valid
+  - Is Bob.balance still at version v7? → NO (another tx changed it) → INVALID
+    </div>
+
+    <h3>Why MVCC?</h3>
+    <p>If two transactions both read Alice's balance and both try to deduct from it, MVCC ensures only the first one commits — the second is rejected as a phantom read. This prevents double-spending without locking.</p>
+
+    <h3>Full Flow Diagram</h3>
+    <div class="flow">
+      <div class="fs">1. Client<br>creates proposal</div><div class="fa">→</div>
+      <div class="fs">2. Endorsers<br>simulate + sign</div><div class="fa">→</div>
+      <div class="fs">3. Client assembles<br>tx + endorsements</div><div class="fa">→</div>
+      <div class="fs">4. Orderer<br>sequences → block</div><div class="fa">→</div>
+      <div class="fs">5. Committers<br>validate</div><div class="fa">→</div>
+      <div class="fs">6. World state<br>updated</div>
+    </div>
+
+    <div class="tip">MVCC is the hardest part — explain it with an example (two transactions both read the same key, first commits and changes the version, second is rejected). Emphasize that invalid txs still appear in the blockchain log — important for audit.</div>
+  </div>
+</div>
+
+<!-- HYPERLEDGER CHAINCODE -->
+<div class="topic hl" id="hlchaincode">
+  <div class="topic-hdr" onclick="openTopic(this)">
+    <span class="t-num">3.6</span>
+    <span class="t-title">Writing Smart Contracts — Hyperledger Fabric Chaincode</span>
+    <span class="t-badge">Programming</span>
+    <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+  </div>
+  <div class="topic-body">
+    <h3>What is Chaincode?</h3>
+    <div class="def hl">Chaincode is Hyperledger Fabric's smart contract. It encodes business logic for reading and updating the ledger. Written in Go, Java, or Node.js. Runs in isolated Docker containers on peer nodes. Invoked by submitted transactions.</div>
+
+    <h3>Chaincode vs Solidity Comparison</h3>
+    <table>
+      <tr><th>Feature</th><th>Fabric Chaincode</th><th>Ethereum Solidity</th></tr>
+      <tr><td>Language</td><td>Go, Java, Node.js</td><td>Solidity, Vyper</td></tr>
+      <tr><td>Runtime</td><td>Docker container</td><td>EVM</td></tr>
+      <tr><td>State storage</td><td>LevelDB / CouchDB (key-value)</td><td>EVM Storage (MPT)</td></tr>
+      <tr><td>Invocation</td><td>Transaction proposal → endorsement → commit</td><td>Direct tx to contract</td></tr>
+      <tr><td>Deploy process</td><td>Package → Install → Approve → Commit</td><td>Single deploy tx</td></tr>
+      <tr><td>Privacy</td><td>Channels + Private Data</td><td>Limited</td></tr>
+    </table>
+
+    <h3>Basic Chaincode Structure (Go)</h3>
+    <div class="code"><span class="kw">package</span> main
+
+<span class="kw">import</span> (
+    <span class="str">"encoding/json"</span>
+    <span class="str">"fmt"</span>
+    <span class="str">"github.com/hyperledger/fabric-contract-api-go/contractapi"</span>
+)
+
+<span class="cm">// Asset struct — stored as JSON in state DB</span>
+<span class="kw">type</span> <span class="ty">Asset</span> <span class="kw">struct</span> {
+    ID    <span class="ty">string</span> `json:<span class="str">"id"</span>`
+    Owner <span class="ty">string</span> `json:<span class="str">"owner"</span>`
+    Value <span class="ty">int</span>    `json:<span class="str">"value"</span>`
+}
+
+<span class="cm">// SmartContract provides asset management functions</span>
+<span class="kw">type</span> <span class="ty">SmartContract</span> <span class="kw">struct</span> {
+    contractapi.Contract
+}
+
+<span class="cm">// CreateAsset adds a new asset to the ledger</span>
+<span class="kw">func</span> (s *<span class="ty">SmartContract</span>) <span class="fn">CreateAsset</span>(ctx contractapi.TransactionContextInterface,
+    id <span class="ty">string</span>, owner <span class="ty">string</span>, value <span class="ty">int</span>) error {
+
+    asset := <span class="ty">Asset</span>{ID: id, Owner: owner, Value: value}
+    assetJSON, _ := json.<span class="fn">Marshal</span>(asset)
+    <span class="kw">return</span> ctx.GetStub().<span class="fn">PutState</span>(id, assetJSON) <span class="cm">// Write to ledger</span>
+}
+
+<span class="cm">// ReadAsset retrieves an asset from the ledger</span>
+<span class="kw">func</span> (s *<span class="ty">SmartContract</span>) <span class="fn">ReadAsset</span>(ctx contractapi.TransactionContextInterface,
+    id <span class="ty">string</span>) (*<span class="ty">Asset</span>, error) {
+
+    assetJSON, err := ctx.GetStub().<span class="fn">GetState</span>(id) <span class="cm">// Read from ledger</span>
+    <span class="kw">if</span> err != nil || assetJSON == nil {
+        <span class="kw">return</span> nil, fmt.<span class="fn">Errorf</span>(<span class="str">"asset %s not found"</span>, id)
+    }
+    <span class="kw">var</span> asset <span class="ty">Asset</span>
+    json.<span class="fn">Unmarshal</span>(assetJSON, &asset)
+    <span class="kw">return</span> &asset, nil
+}
+
+<span class="cm">// TransferAsset changes ownership of an asset</span>
+<span class="kw">func</span> (s *<span class="ty">SmartContract</span>) <span class="fn">TransferAsset</span>(ctx contractapi.TransactionContextInterface,
+    id <span class="ty">string</span>, newOwner <span class="ty">string</span>) error {
+
+    asset, err := s.<span class="fn">ReadAsset</span>(ctx, id)
+    <span class="kw">if</span> err != nil { <span class="kw">return</span> err }
+    asset.Owner = newOwner
+    assetJSON, _ := json.<span class="fn">Marshal</span>(asset)
+    <span class="kw">return</span> ctx.GetStub().<span class="fn">PutState</span>(id, assetJSON)
+}
+
+<span class="kw">func</span> <span class="fn">main</span>() {
+    chaincode, _ := contractapi.NewChaincode(&<span class="ty">SmartContract</span>{})
+    chaincode.<span class="fn">Start</span>()
+}</div>
+
+    <h3>Key Chaincode API Methods</h3>
+    <table>
+      <tr><th>Method</th><th>Purpose</th></tr>
+      <tr><td>GetStub().PutState(key, value)</td><td>Write a key-value pair to world state</td></tr>
+      <tr><td>GetStub().GetState(key)</td><td>Read a value from world state</td></tr>
+      <tr><td>GetStub().DelState(key)</td><td>Delete a key from world state</td></tr>
+      <tr><td>GetStub().GetTxID()</td><td>Get current transaction ID</td></tr>
+      <tr><td>GetStub().GetCreator()</td><td>Get identity of transaction submitter</td></tr>
+      <tr><td>GetStub().SetEvent(name, payload)</td><td>Emit an event to subscribing clients</td></tr>
+      <tr><td>GetStub().GetStateByRange(start, end)</td><td>Range query on keys</td></tr>
+      <tr><td>GetStub().GetQueryResult(query)</td><td>Rich JSON query (CouchDB only)</td></tr>
+    </table>
+
+    <h3>Chaincode Deployment Commands</h3>
+    <div class="code"><span class="cm"># 1. Package the chaincode</span>
+peer lifecycle chaincode package asset.tar.gz \
+  --path ./asset-transfer --lang golang --label asset_1.0
+
+<span class="cm"># 2. Install on peer</span>
+peer lifecycle chaincode install asset.tar.gz
+
+<span class="cm"># 3. Approve for org</span>
+peer lifecycle chaincode approveformyorg \
+  --channelID mychannel --name asset --version 1.0 --sequence 1
+
+<span class="cm"># 4. Commit to channel (after required orgs approve)</span>
+peer lifecycle chaincode commit \
+  --channelID mychannel --name asset --version 1.0 --sequence 1
+
+<span class="cm"># 5. Invoke</span>
+peer chaincode invoke -C mychannel -n asset \
+  -c '{"function":"CreateAsset","Args":["a1","Alice","100"]}'</div>
+
+    <div class="tip">PutState = write, GetState = read — these two API calls are the core of all chaincode. Know the 5-step deployment lifecycle (package → install → approve → commit → invoke). The Go structure: struct + SmartContract + functions implementing ContractInterface.</div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════════
+     UNIT: APPLICATIONS
+══════════════════════════════════════════════ -->
+<div class="sec-ban" id="applications-section">
+  <span class="sec-num app">Applications</span>
+  <h2 class="sec-title">Real-World Use Cases</h2>
+  <div class="sec-line"></div>
+</div>
+
+<!-- KYC -->
+<div class="topic app" id="kyc">
+  <div class="topic-hdr" onclick="openTopic(this)">
+    <span class="t-num">5.1</span>
+    <span class="t-title">Know Your Customer (KYC) on Blockchain</span>
+    <span class="t-badge">Finance</span>
+    <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+  </div>
+  <div class="topic-body">
+    <h3>What is KYC?</h3>
+    <div class="def app">KYC (Know Your Customer) is the mandatory process by which financial institutions verify client identities to prevent money laundering, fraud, and terrorist financing. Regulated by AML (Anti-Money Laundering) laws globally.</div>
+
+    <h3>Current KYC Problems</h3>
+    <div class="g2">
+      <div class="card"><div class="card-lbl">Repetition</div><div class="c-desc">Each bank independently verifies the same customer. Opening 5 accounts = 5 full KYC processes.</div></div>
+      <div class="card"><div class="card-lbl">Cost</div><div class="c-desc">$500M–$1.7B per year globally in KYC compliance. Small banks disproportionately burdened.</div></div>
+      <div class="card"><div class="card-lbl">Speed</div><div class="c-desc">Full KYC verification takes days to weeks. Slows customer onboarding significantly.</div></div>
+      <div class="card"><div class="card-lbl">Data Silos</div><div class="c-desc">Banks can't share verified data. Same fraud risk isn't caught cross-institution.</div></div>
+      <div class="card"><div class="card-lbl">Security Risk</div><div class="c-desc">Centralized KYC databases = high-value hack targets. Breaches expose millions of customers.</div></div>
+      <div class="card"><div class="card-lbl">Customer Friction</div><div class="c-desc">Poor UX from repeatedly submitting passport, utility bills across every institution.</div></div>
+    </div>
+
+    <h3>Blockchain KYC Architecture</h3>
+    <ul>
+      <li><strong>One-time verification:</strong> Customer completes KYC once with any participating institution</li>
+      <li><strong>Hash-based privacy:</strong> Actual documents stored off-chain (IPFS or secure storage). Only document hashes stored on-chain.</li>
+      <li><strong>Customer-controlled consent:</strong> Smart contract manages which institutions can access the customer's data</li>
+      <li><strong>Instant verification:</strong> Bank B queries blockchain to instantly confirm Bank A's verified KYC status</li>
+      <li><strong>Immutable audit trail:</strong> Every access, update, and consent is logged permanently</li>
+    </ul>
+
+    <h3>Process Flow</h3>
+    <div class="flow">
+      <div class="fs">Customer submits<br>ID to Bank A</div><div class="fa">→</div>
+      <div class="fs">Bank A verifies,<br>stores hash on-chain</div><div class="fa">→</div>
+      <div class="fs">Customer grants<br>consent to Bank B</div><div class="fa">→</div>
+      <div class="fs">Bank B queries<br>blockchain</div><div class="fa">→</div>
+      <div class="fs">KYC confirmed<br>instantly</div>
+    </div>
+
+    <h3>Advanced Features</h3>
+    <table>
+      <tr><th>Feature</th><th>Description</th></tr>
+      <tr><td>Decentralized Identity (DID)</td><td>W3C standard. Users own and control their identity credentials.</td></tr>
+      <tr><td>Verifiable Credentials (VC)</td><td>Cryptographically signed claims (e.g., "age ≥ 18") from trusted issuers</td></tr>
+      <tr><td>Zero-Knowledge Proofs (ZKP)</td><td>Prove "I am over 18" without revealing exact birthdate. Prove "my income > $50K" without revealing exact amount.</td></tr>
+      <tr><td>Smart Contract Consent</td><td>Automated, time-limited, revocable data sharing permissions</td></tr>
+    </table>
+
+    <h3>Benefits Quantified</h3>
+    <ul>
+      <li>Cost: Up to <strong>50% reduction</strong> in KYC compliance costs</li>
+      <li>Onboarding: Weeks → <strong>Minutes</strong></li>
+      <li>Fraud detection: Cross-institutional blacklist sharing</li>
+      <li>Regulatory: Automated audit trail for regulator inspection</li>
+    </ul>
+
+    <h3>Real Examples</h3>
+    <ul>
+      <li><strong>UAE KYC Blockchain:</strong> Government-mandated shared KYC for UAE banks</li>
+      <li><strong>SWIFT KYC Registry:</strong> Correspondent banking KYC on blockchain</li>
+      <li><strong>R3 Corda:</strong> Banking consortium using Corda for shared KYC</li>
+    </ul>
+
+    <div class="tip">Key structure: Problem (repetition + cost) → Blockchain model (one-time verify, hash on-chain, consent via smart contract) → ZKP for privacy → Benefits (50% cost, minutes not weeks) → Real examples.</div>
+  </div>
+</div>
+
+<!-- FOOD SECURITY -->
+<div class="topic app" id="food">
+  <div class="topic-hdr" onclick="openTopic(this)">
+    <span class="t-num">5.2</span>
+    <span class="t-title">Food Security on Blockchain</span>
+    <span class="t-badge">Supply Chain</span>
+    <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+  </div>
+  <div class="topic-body">
+    <h3>The Food Safety Problem</h3>
+    <ul>
+      <li><strong>Traceability gap:</strong> When E.coli outbreak hits romaine lettuce, it takes <strong>7+ days</strong> to trace contamination source. Meanwhile, more people fall ill.</li>
+      <li><strong>Food fraud:</strong> $49 billion/year — fake organic labels, adulterated olive oil, mislabeled fish.</li>
+      <li><strong>Opacity:</strong> Farm to fork involves 20+ handoffs with no shared data system.</li>
+      <li><strong>Food waste:</strong> 1.3 billion tonnes/year, partly from poor visibility into supply chain</li>
+      <li><strong>Counterfeiting:</strong> Premium items (truffles, premium beef, wine) counterfeited at scale</li>
+    </ul>
+
+    <h3>Blockchain Solution</h3>
+    <table>
+      <tr><th>Actor</th><th>What They Record on Blockchain</th></tr>
+      <tr><td>Farmer</td><td>Crop origin GPS, seed lot, pesticide/fertilizer use, harvest date, farm certifications</td></tr>
+      <tr><td>Processor</td><td>Processing facility ID, temperatures, batch numbers, food safety certifications (HACCP)</td></tr>
+      <tr><td>Logistics/Distributor</td><td>Truck ID, GPS tracking, temperature logs (IoT), timestamps, handoff signatures</td></tr>
+      <tr><td>Retailer</td><td>Store arrival timestamp, storage conditions, shelf placement</td></tr>
+      <tr><td>Consumer</td><td>Scans QR code → sees full provenance journey</td></tr>
+      <tr><td>Regulator</td><td>Reads audit trail for compliance verification</td></tr>
+    </table>
+
+    <h3>Technical Components</h3>
+    <ul>
+      <li><strong>IoT Sensors:</strong> Temperature, humidity, GPS automatically write to blockchain — no manual entry → no falsification</li>
+      <li><strong>QR Codes / RFID / NFC:</strong> Physical items tagged; scanning reads entire history</li>
+      <li><strong>Smart Contract Triggers:</strong> If temperature exceeds threshold, smart contract automatically flags shipment and notifies parties</li>
+      <li><strong>Rapid Recall:</strong> Instead of recalling all romaine nationwide, pinpoint exact batch → targeted recall</li>
+    </ul>
+
+    <h3>IBM Food Trust — Case Study</h3>
+    <div class="highlight-box">
+      <p><strong>Platform:</strong> IBM Food Trust, built on Hyperledger Fabric</p>
+      <p><strong>Key Result:</strong> Walmart traced mangoes from farm to store in <strong>2.2 seconds</strong> vs 7 days previously</p>
+      <p><strong>Scale:</strong> Used by Walmart, Nestlé, Dole, Tyson Foods, Kroger</p>
+      <p><strong>Mandate:</strong> Walmart made blockchain traceability mandatory for all leafy green suppliers from 2019</p>
+    </div>
+
+    <h3>Benefits</h3>
+    <ul>
+      <li><strong>Traceability:</strong> Full immutable audit trail from farm to fork</li>
+      <li><strong>Rapid response:</strong> Contamination traced in seconds → recall accuracy improves → fewer people harmed</li>
+      <li><strong>Anti-fraud:</strong> Cryptographically signed certifications cannot be forged</li>
+      <li><strong>Consumer trust:</strong> QR scan shows verified organic/fair-trade claims</li>
+      <li><strong>Waste reduction:</strong> Targeted recall instead of bulk disposal</li>
+    </ul>
+
+    <h3>Challenges</h3>
+    <ul>
+      <li><strong>Garbage-in, garbage-out:</strong> Blockchain records what's entered — if a farmer lies, blockchain stores the lie. Requires physical audits at entry points.</li>
+      <li><strong>Adoption barriers:</strong> All supply chain actors must participate for end-to-end traceability</li>
+      <li><strong>IoT reliability:</strong> Sensor tampering or connectivity issues in remote farms</li>
+    </ul>
+
+    <div class="tip">Always cite Walmart/IBM Food Trust: 7 days → 2.2 seconds. That's the killer statistic. Mention Hyperledger Fabric as the underlying blockchain. The "garbage in, garbage out" limitation shows critical thinking and earns bonus marks.</div>
+  </div>
+</div>
+
+<!-- MORTGAGE -->
+<div class="topic app" id="mortgage">
+  <div class="topic-hdr" onclick="openTopic(this)">
+    <span class="t-num">5.3</span>
+    <span class="t-title">Mortgage on Blockchain</span>
+    <span class="t-badge">Finance</span>
+    <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+  </div>
+  <div class="topic-body">
+    <h3>Traditional Mortgage Problems</h3>
+    <ul>
+      <li><strong>Slow:</strong> Mortgage approval and closing takes <strong>30–60 days</strong></li>
+      <li><strong>Paper-intensive:</strong> Hundreds of documents (title deed, credit reports, appraisals, insurance) — manual verification</li>
+      <li><strong>Fraud-prone:</strong> Title fraud, document forgery are significant issues ($1B+ per year in US)</li>
+      <li><strong>Multiple intermediaries:</strong> Bank, title company, appraiser, solicitor, regulator — each adds cost and delay</li>
+      <li><strong>Lack of transparency:</strong> Borrower doesn't know status; documents are siloed</li>
+      <li><strong>Expensive:</strong> Closing costs of 2–5% of property value</li>
+    </ul>
+
+    <h3>Blockchain Mortgage Architecture</h3>
+
+    <h3>1. Property Title Tokenization</h3>
+    <ul>
+      <li>Property ownership represented as an NFT (ERC-721) or digital token on blockchain</li>
+      <li>Title transfer = token transfer: instant, immutable, tamper-proof</li>
+      <li>No more title companies needed for transfer verification</li>
+      <li>Historical chain of ownership permanently recorded</li>
+    </ul>
+
+    <h3>2. Smart Contract Mortgage</h3>
+    <div class="flow">
+      <div class="fs">Borrower applies<br>digitally</div><div class="fa">→</div>
+      <div class="fs">KYC/Credit verified<br>(on-chain)</div><div class="fa">→</div>
+      <div class="fs">Valuation &amp;<br>underwriting</div><div class="fa">→</div>
+      <div class="fs">Smart contract<br>loan agreement</div><div class="fa">→</div>
+      <div class="fs">Title NFT transferred<br>to lender as collateral</div><div class="fa">→</div>
+      <div class="fs">Monthly payments<br>auto-deducted</div>
+    </div>
+
+    <h3>Key Smart Contract Functions</h3>
+    <table>
+      <tr><th>Function</th><th>Traditional Process</th><th>Blockchain Version</th></tr>
+      <tr><td>Loan Disbursement</td><td>Manual bank wire, 2–5 days</td><td>Automatic on contract execution, instant</td></tr>
+      <tr><td>Monthly Payment</td><td>Manual payment + manual reconciliation</td><td>Auto-deducted from borrower wallet on due date</td></tr>
+      <tr><td>Title Transfer</td><td>Title company, 30 days, expensive</td><td>NFT transfer on full repayment, instant</td></tr>
+      <tr><td>Default Handling</td><td>Legal process, months of foreclosure</td><td>Smart contract auto-triggers (with legal framework)</td></tr>
+      <tr><td>Escrow</td><td>Third-party escrow company</td><td>Smart contract holds funds, releases on conditions</td></tr>
+    </table>
+
+    <h3>3. Document Management</h3>
+    <ul>
+      <li>All mortgage documents hashed and stored on blockchain (IPFS for actual files)</li>
+      <li>Immutable audit trail: who saw what document, when</li>
+      <li>Automated verification: credit score, income verification via bank API + oracle</li>
+      <li>Shared between all parties (borrower, lender, regulator, appraiser) with appropriate permissions</li>
+    </ul>
+
+    <h3>Benefits</h3>
+    <table>
+      <tr><th>Metric</th><th>Traditional</th><th>Blockchain</th></tr>
+      <tr><td>Processing time</td><td>30–60 days</td><td>Days (or hours)</td></tr>
+      <tr><td>Closing costs</td><td>2–5% of property value</td><td>~0.5% (fewer intermediaries)</td></tr>
+      <tr><td>Title fraud</td><td>Significant risk</td><td>Near zero (immutable records)</td></tr>
+      <tr><td>Document tracking</td><td>Manual, siloed</td><td>Automated, shared ledger</td></tr>
+    </table>
+
+    <h3>Real-World Examples</h3>
+    <ul>
+      <li><strong>Propy:</strong> Conducted first blockchain real estate transaction (Ukraine, 2017)</li>
+      <li><strong>Ubitquity:</strong> Blockchain land registry and mortgage processing platform</li>
+      <li><strong>Sweden Land Registry (Lantmäteriet):</strong> Piloted blockchain property transfers</li>
+      <li><strong>Georgia (country):</strong> National land registry on Bitcoin blockchain</li>
+    </ul>
+
+    <div class="tip">Structure: Problem (30–60 days, fraud) → Solution (title NFT + smart contract mortgage + automated payments) → Benefits table (time + cost reduction) → Real examples. Tokenizing property as NFT is the key conceptual innovation.</div>
+  </div>
+</div>
+
+<!-- TRADE -->
+<div class="topic app" id="trade">
+  <div class="topic-hdr" onclick="openTopic(this)">
+    <span class="t-num">5.4</span>
+    <span class="t-title">Blockchain-Enabled Trade Systems</span>
+    <span class="t-badge">Trade Finance</span>
+    <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+  </div>
+  <div class="topic-body">
+    <h3>Traditional Trade Finance Problems</h3>
+    <ul>
+      <li><strong>Paper-intensive:</strong> Bills of lading, Letters of Credit, invoices, insurance certificates — all physical documents, prone to forgery and loss</li>
+      <li><strong>Slow settlement:</strong> International trade settlements take <strong>7–30 days</strong></li>
+      <li><strong>Multiple parties, no shared view:</strong> Exporter, importer, 2+ banks, shipping company, customs, insurer — all maintain separate systems</li>
+      <li><strong>Fraud:</strong> Double financing (using same invoice at multiple banks), fake documents</li>
+      <li><strong>High cost:</strong> Trade finance processing costs 1–2% of global trade value ($1.6 trillion)</li>
+      <li><strong>SME exclusion:</strong> 40% of trade finance applications from SMEs rejected due to documentation risk</li>
+    </ul>
+
+    <h3>Key Trade Finance Instruments (Digitized)</h3>
+
+    <h3>Letter of Credit (LC) → Smart Contract</h3>
+    <div class="def app">A Letter of Credit is a bank guarantee that payment will be made to the exporter once specified conditions (delivery, inspection) are verified. Traditionally paper-based, taking 5–10 days. On blockchain, a smart contract plays this role.</div>
+
+    <div class="flow">
+      <div class="fs">Importer requests<br>smart contract LC</div><div class="fa">→</div>
+      <div class="fs">Funds locked in<br>smart contract escrow</div><div class="fa">→</div>
+      <div class="fs">Goods shipped,<br>IoT + oracle confirms</div><div class="fa">→</div>
+      <div class="fs">Smart contract<br>auto-releases payment</div><div class="fa">→</div>
+      <div class="fs">Bill of lading<br>token transferred</div>
+    </div>
+
+    <h3>Bill of Lading Tokenization</h3>
+    <ul>
+      <li>Bill of lading = legal document proving cargo ownership and shipping contract</li>
+      <li>On blockchain: represented as NFT. Transfer of cargo title = transfer of NFT</li>
+      <li>Eliminates courier delays and forgery of paper bills of lading</li>
+    </ul>
+
+    <h3>Blockchain Trade Ecosystem Components</h3>
+    <table>
+      <tr><th>Component</th><th>Blockchain Role</th></tr>
+      <tr><td>Smart Contracts</td><td>Automate LC, escrow, payment release when conditions met</td></tr>
+      <tr><td>Digital Identity</td><td>KYC/AML verification for all parties on-chain</td></tr>
+      <tr><td>IoT Integration</td><td>GPS, temperature sensors write shipping data to blockchain</td></tr>
+      <tr><td>Oracles</td><td>Bring external data (customs clearance, port arrival) on-chain</td></tr>
+      <tr><td>Tokenized Documents</td><td>Bills of lading, invoices as digital tokens (NFTs)</td></tr>
+      <tr><td>Shared Ledger</td><td>All parties (banks, shippers, customs) see same verified state</td></tr>
+    </table>
+
+    <h3>Real-World Platforms</h3>
+    <ul>
+      <li><strong>TradeLens (IBM + Maersk):</strong> Hyperledger Fabric. Connected 300+ ports, terminals, customs. Digitized 200+ document types. Reduced transit time documentation by 40%.</li>
+      <li><strong>Contour (formerly Voltron):</strong> R3 Corda. Digital Letters of Credit. Banks: HSBC, BNP Paribas, ING.</li>
+      <li><strong>we.trade:</strong> IBM Blockchain (Hyperledger). SME trade finance for 12 European banks.</li>
+      <li><strong>Marco Polo:</strong> R3 Corda. Open account trade finance for supply chain financing.</li>
+    </ul>
+
+    <h3>Benefits</h3>
+    <table>
+      <tr><th>Metric</th><th>Traditional</th><th>Blockchain</th></tr>
+      <tr><td>Settlement time</td><td>7–30 days</td><td>Hours to 1–2 days</td></tr>
+      <tr><td>Document processing</td><td>Manual, 5–10 days</td><td>Automated, real-time</td></tr>
+      <tr><td>Processing cost</td><td>$100–$200 per LC</td><td>~$20 (80% reduction)</td></tr>
+      <tr><td>Fraud risk</td><td>Significant (paper docs)</td><td>Near zero (crypto signatures)</td></tr>
+      <tr><td>Transparency</td><td>Fragmented</td><td>Single shared view</td></tr>
+    </table>
+
+    <div class="tip">TradeLens on Hyperledger Fabric is the go-to example. Letters of Credit replaced by smart contracts is the core innovation. Show the LC workflow with smart contract. The 80% cost reduction and settlement time reduction are strong statistics.</div>
+  </div>
+</div>
+
+<!-- CROSS BORDER -->
+<div class="topic app" id="crossborder">
+  <div class="topic-hdr" onclick="openTopic(this)">
+    <span class="t-num">5.5</span>
+    <span class="t-title">Cross-Border Payments on Blockchain</span>
+    <span class="t-badge">Payments</span>
+    <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+  </div>
+  <div class="topic-body">
+    <h3>Current System: SWIFT</h3>
+    <div class="def app">SWIFT (Society for Worldwide Interbank Financial Telecommunication) is the global messaging network used by 11,000+ banks for cross-border payment instructions. It sends messages, not money — actual settlement happens via correspondent banking networks.</div>
+
+    <h3>Correspondent Banking Chain</h3>
+    <div class="flow">
+      <div class="fs">Sender's Bank<br>(India)</div><div class="fa">→</div>
+      <div class="fs">Correspondent<br>Bank A (Singapore)</div><div class="fa">→</div>
+      <div class="fs">Correspondent<br>Bank B (UK)</div><div class="fa">→</div>
+      <div class="fs">Recipient's Bank<br>(Germany)</div><div class="fa">→</div>
+      <div class="fs">Recipient<br>receives money</div>
+    </div>
+    <p>Each hop adds: <strong>fees (0.5–1%), delay (1+ days), FX conversion risk</strong></p>
+
+    <h3>Problems with Traditional System</h3>
+    <table>
+      <tr><th>Problem</th><th>Impact</th></tr>
+      <tr><td>Speed</td><td>2–5 business days for settlement</td></tr>
+      <tr><td>Cost</td><td>5–7% average for remittances (World Bank 2023)</td></tr>
+      <tr><td>Transparency</td><td>No real-time tracking — sender doesn't know where money is</td></tr>
+      <tr><td>Correspondent chain</td><td>Each hop adds fees, delay, and FX conversion</td></tr>
+      <tr><td>Nostro/Vostro accounts</td><td>Banks maintain idle capital in accounts worldwide — massive opportunity cost</td></tr>
+      <tr><td>Financial exclusion</td><td>1.7 billion adults globally unbanked</td></tr>
+      <tr><td>Availability</td><td>Only during banking business hours, not 24/7</td></tr>
+    </table>
+
+    <h3>Blockchain Solutions</h3>
+
+    <h3>1. Ripple / XRP (RippleNet)</h3>
+    <ul>
+      <li>XRP acts as a <strong>bridge currency</strong>: Source currency → XRP → Destination currency (in 3–5 seconds)</li>
+      <li>Settlement: <strong>3–5 seconds</strong> vs 2–5 days</li>
+      <li>Cost: <strong>$0.0002 per tx</strong> vs 5% wire fee</li>
+      <li>Partners: Santander, American Express, SBI Holdings Japan</li>
+      <li>RippleNet connects banks directly, eliminating correspondent chain</li>
+    </ul>
+
+    <h3>2. Stellar / XLM</h3>
+    <ul>
+      <li>Designed for <strong>financial inclusion</strong> and micropayments</li>
+      <li>Anyone with a smartphone can send/receive money internationally</li>
+      <li>Used by <strong>IBM World Wire</strong> for bank-to-bank cross-border settlement</li>
+      <li>Transaction finality in ~5 seconds</li>
+      <li>Enables unbanked population to use mobile money wallets</li>
+    </ul>
+
+    <h3>3. Stablecoins for Cross-Border</h3>
+    <ul>
+      <li>USDC, USDT transferred across borders on Ethereum/Tron/Stellar</li>
+      <li>Eliminates FX volatility during transfer (pegged to USD)</li>
+      <li>Recipient converts to local currency at destination</li>
+      <li>Near-instant, near-zero fees</li>
+    </ul>
+
+    <h3>4. CBDCs (Central Bank Digital Currencies)</h3>
+    <ul>
+      <li>Government-issued digital currency on blockchain</li>
+      <li><strong>Project Dunbar (BIS):</strong> Multi-CBDC platform connecting Australia, Malaysia, Singapore, South Africa central banks for instant cross-border interbank settlement</li>
+      <li>Eliminates correspondent banks for central bank settlements</li>
+      <li>mBridge: China, Hong Kong, UAE, Thailand multi-CBDC platform</li>
+    </ul>
+
+    <h3>Comparison: Traditional vs Blockchain</h3>
+    <table>
+      <tr><th>Parameter</th><th>SWIFT/Traditional</th><th>Blockchain (Ripple/Stellar)</th></tr>
+      <tr><td>Speed</td><td>2–5 business days</td><td>3–5 seconds</td></tr>
+      <tr><td>Cost (remittance)</td><td>5–7%</td><td>&lt;0.01%</td></tr>
+      <tr><td>Transparency</td><td>None (message status only)</td><td>Full real-time on-chain tracking</td></tr>
+      <tr><td>Intermediaries</td><td>2–4 correspondent banks</td><td>None (P2P or direct bank-to-bank)</td></tr>
+      <tr><td>Availability</td><td>Business hours only</td><td>24/7/365</td></tr>
+      <tr><td>Access</td><td>Requires bank account</td><td>Smartphone + wallet</td></tr>
+      <tr><td>FX Risk</td><td>Multi-day FX exposure</td><td>Seconds (minimal FX risk)</td></tr>
+    </table>
+
+    <h3>Financial Inclusion Impact</h3>
+    <p>Global remittances to developing countries exceed <strong>$860 billion/year</strong>. A 5% fee reduction saves migrant workers <strong>$43 billion</strong> annually — money that goes directly to families in developing nations. Blockchain payments can reach unbanked populations through mobile wallets without requiring a bank account.</p>
+
+    <div class="tip">Use the full comparison table. Lead with Ripple (3–5 seconds, $0.0002 vs 2–5 days, 5% fee) as the primary example. Mention CBDCs and Project Dunbar for current-events awareness. The financial inclusion angle (1.7B unbanked, $860B remittances) adds depth and compassion to your answer.</div>
+  </div>
+</div>
+
+</div><!-- /content -->
+</main>
+
+<script>
+let openTopics = new Set();
+const total = document.querySelectorAll('.topic').length;
+
+function openTopic(header) {
+  const topic = header.closest('.topic');
+  const id = topic.id;
+  topic.classList.toggle('open');
+  if (topic.classList.contains('open')) {
+    openTopics.add(id);
+  }
+  updateProgress();
+}
+
+function goto(id) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  el.scrollIntoView({behavior:'smooth', block:'start'});
+  // Open if not open
+  if (!el.classList.contains('open')) {
+    el.classList.add('open');
+    openTopics.add(id);
+    updateProgress();
+  }
+}
+
+function updateProgress() {
+  const count = openTopics.size;
+  document.getElementById('prog-text').textContent = `${count} / ${total} topics read`;
+  document.getElementById('prog-fill').style.width = `${(count/total)*100}%`;
+}
+
+// Highlight active sidebar link on scroll
+const sections = document.querySelectorAll('.topic');
+const links = document.querySelectorAll('.sb-link');
+window.addEventListener('scroll', () => {
+  let current = '';
+  sections.forEach(s => {
+    if (s.getBoundingClientRect().top < 120) current = s.id;
+  });
+  links.forEach(l => l.classList.remove('active'));
+  links.forEach(l => {
+    if (l.getAttribute('onclick')?.includes(current)) l.classList.add('active');
+  });
+});
+
+// Auto-open first topic of each section
+window.addEventListener('DOMContentLoaded', () => {
+  ['dist','blockhash','dapps','hlfabric','kyc'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) { el.classList.add('open'); openTopics.add(id); }
+  });
+  updateProgress();
+});
+</script>
+</body>
+</html>
