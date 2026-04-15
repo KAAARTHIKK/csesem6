@@ -1,0 +1,1539 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>ML Lab Exam Guide — 3rd Year CSE</title>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Syne:wght@400;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+:root {
+  --bg: #0d0f14;
+  --bg2: #13161e;
+  --bg3: #1a1e2a;
+  --bg4: #1f2435;
+  --border: #2a2f42;
+  --border2: #353c55;
+  --text: #e8eaf2;
+  --text2: #9ba3bf;
+  --text3: #6b7592;
+  --accent: #6c8fff;
+  --accent2: #4a6ef5;
+  --green: #4ade80;
+  --green-bg: #0d2016;
+  --amber: #fbbf24;
+  --amber-bg: #1f1800;
+  --red: #f87171;
+  --red-bg: #200f0f;
+  --teal: #2dd4bf;
+  --purple: #a78bfa;
+  --font-display: 'Syne', sans-serif;
+  --font-body: 'Inter', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--text);font-family:var(--font-body);font-size:14px;line-height:1.6;min-height:100vh}
+
+/* ── Layout ── */
+.shell{display:flex;height:100vh;overflow:hidden}
+.sidebar{width:260px;flex-shrink:0;background:var(--bg2);border-right:1px solid var(--border);display:flex;flex-direction:column;overflow:hidden}
+.main{flex:1;overflow-y:auto;padding:0}
+
+/* ── Sidebar header ── */
+.sidebar-header{padding:24px 20px 16px;border-bottom:1px solid var(--border)}
+.sidebar-title{font-family:var(--font-display);font-size:15px;font-weight:800;letter-spacing:0.02em;color:var(--text);line-height:1.2}
+.sidebar-sub{font-size:11px;color:var(--text3);margin-top:4px;font-weight:400}
+.badge{display:inline-block;background:var(--accent2);color:#fff;font-size:9px;padding:2px 7px;border-radius:3px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;margin-top:8px}
+
+/* ── Nav items ── */
+.nav-list{flex:1;overflow-y:auto;padding:12px 10px}
+.nav-list::-webkit-scrollbar{width:4px}
+.nav-list::-webkit-scrollbar-track{background:transparent}
+.nav-list::-webkit-scrollbar-thumb{background:var(--border2);border-radius:2px}
+.nav-item{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:8px;cursor:pointer;margin-bottom:2px;transition:background 0.15s;border:1px solid transparent}
+.nav-item:hover{background:var(--bg3)}
+.nav-item.active{background:var(--bg4);border-color:var(--border2)}
+.nav-item .num{width:22px;height:22px;border-radius:5px;background:var(--bg3);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;font-family:var(--font-mono);color:var(--text3);flex-shrink:0;transition:background 0.15s}
+.nav-item.active .num{background:var(--accent2);color:#fff}
+.nav-item .label{font-size:12.5px;color:var(--text2);font-weight:400;line-height:1.3}
+.nav-item.active .label{color:var(--text);font-weight:500}
+
+/* ── Content area ── */
+.content{max-width:860px;margin:0 auto;padding:36px 40px 80px}
+
+/* ── Page header ── */
+.page-header{margin-bottom:36px;padding-bottom:28px;border-bottom:1px solid var(--border)}
+.exp-number{font-family:var(--font-mono);font-size:11px;color:var(--accent);letter-spacing:0.1em;text-transform:uppercase;font-weight:500;margin-bottom:8px}
+.exp-title{font-family:var(--font-display);font-size:32px;font-weight:800;color:var(--text);letter-spacing:-0.02em;line-height:1.1;margin-bottom:10px}
+.exp-tags{display:flex;gap:6px;flex-wrap:wrap}
+.tag{display:inline-flex;align-items:center;gap:4px;font-size:11px;padding:3px 10px;border-radius:4px;font-weight:500;letter-spacing:0.03em}
+.tag-algo{background:#1a2340;color:#6c8fff;border:1px solid #2a3460}
+.tag-lib{background:#1a2820;color:#4ade80;border:1px solid #2a4030}
+.tag-diff{background:#2a1f10;color:#fbbf24;border:1px solid #3a2f10}
+
+/* ── Sections ── */
+.section{margin-bottom:28px}
+.sec-label{font-size:10.5px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:var(--text3);margin-bottom:10px;display:flex;align-items:center;gap:6px}
+.sec-label::before{content:'';display:block;width:3px;height:14px;background:var(--accent2);border-radius:2px}
+
+/* ── Concept box ── */
+.concept-card{background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:18px 20px;font-size:13.5px;line-height:1.8;color:var(--text2)}
+.concept-card b{color:var(--text);font-weight:500}
+.concept-card .formula{font-family:var(--font-mono);font-size:13px;background:var(--bg3);border:1px solid var(--border);padding:10px 14px;border-radius:6px;margin:10px 0;color:var(--teal);display:block}
+
+/* ── Intuition ── */
+.intuition{background:var(--green-bg);border:1px solid #1a4028;border-radius:10px;padding:16px 20px;font-size:13.5px;line-height:1.8;color:#a7f3c8;position:relative;padding-left:44px}
+.intuition::before{content:'💡';position:absolute;left:16px;top:16px;font-size:18px}
+
+/* ── Code block ── */
+.code-wrap{position:relative}
+.code-label{font-family:var(--font-mono);font-size:10px;color:var(--text3);padding:10px 16px 8px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;background:var(--bg2)}
+.code-label span{display:flex;gap:6px}
+.dot{width:10px;height:10px;border-radius:50%}
+.dot-r{background:#ff5f57}.dot-y{background:#febc2e}.dot-g{background:#28c840}
+pre{background:var(--bg2);border:1px solid var(--border);border-radius:10px;overflow-x:auto;padding:0}
+pre code{display:block;padding:16px 18px;font-family:var(--font-mono);font-size:12px;line-height:1.9;color:#c9d1d9;white-space:pre}
+.kw{color:#ff79c6}.fn{color:#50fa7b}.str{color:#f1fa8c}.cm{color:#6272a4;font-style:italic}.num2{color:#bd93f9}.cls{color:#8be9fd}
+
+/* ── Explanation table ── */
+.explain-table{width:100%;border-collapse:collapse;font-size:12.5px;border:1px solid var(--border);border-radius:10px;overflow:hidden}
+.explain-table thead tr{background:var(--bg3)}
+.explain-table th{padding:10px 14px;text-align:left;font-weight:600;font-size:11px;letter-spacing:0.05em;text-transform:uppercase;color:var(--text3);border-bottom:1px solid var(--border)}
+.explain-table td{padding:9px 14px;border-bottom:1px solid var(--border);vertical-align:top}
+.explain-table tr:last-child td{border-bottom:none}
+.explain-table tr:hover td{background:var(--bg3)}
+.explain-table td:first-child{font-family:var(--font-mono);font-size:11px;color:var(--accent);white-space:nowrap;max-width:220px;overflow:hidden;text-overflow:ellipsis}
+.explain-table td:last-child{color:var(--text2);line-height:1.6}
+
+/* ── Dry run ── */
+.dry-run{background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:16px 18px}
+.dry-run pre{background:transparent;border:none;border-radius:0;padding:0}
+.dry-run pre code{padding:0;font-size:12px;color:var(--text2)}
+
+/* ── Mistake cards ── */
+.mistake{display:flex;gap:10px;align-items:flex-start;background:var(--red-bg);border:1px solid #3a1515;border-radius:8px;padding:11px 14px;margin-bottom:7px;font-size:13px;color:#fca5a5;line-height:1.6}
+.mistake-icon{flex-shrink:0;font-size:15px;margin-top:1px}
+
+/* ── Viva cards ── */
+.viva{border:1px solid var(--border);border-radius:8px;margin-bottom:7px;overflow:hidden}
+.viva-q{padding:11px 14px;font-size:13px;font-weight:500;cursor:pointer;display:flex;justify-content:space-between;align-items:center;background:var(--bg2);color:var(--text);transition:background 0.12s;user-select:none}
+.viva-q:hover{background:var(--bg3)}
+.viva-chevron{font-size:10px;color:var(--text3);transition:transform 0.2s}
+.viva.open .viva-chevron{transform:rotate(180deg)}
+.viva-a{padding:12px 14px;font-size:13px;line-height:1.7;color:var(--text2);border-top:1px solid var(--border);background:var(--bg3);display:none}
+.viva.open .viva-a{display:block}
+.viva.open .viva-q{color:var(--accent)}
+
+/* ── Lab record ── */
+.record{background:var(--amber-bg);border:1px solid #3a2800;border-radius:10px;padding:16px 20px}
+.record pre{font-family:var(--font-mono);font-size:12px;line-height:1.9;color:#fde68a;white-space:pre-wrap}
+
+/* ── Output box ── */
+.output-box{background:var(--bg2);border:1px solid var(--border);border-radius:10px;padding:16px 20px;font-size:13.5px;line-height:1.8;color:var(--text2)}
+
+/* ── Comparison table ── */
+.comp-table{width:100%;border-collapse:collapse;font-size:12.5px;border:1px solid var(--border);border-radius:10px;overflow:hidden}
+.comp-table th{background:var(--bg3);padding:10px 14px;text-align:left;font-weight:600;font-size:11px;letter-spacing:0.04em;text-transform:uppercase;color:var(--text3);border-bottom:1px solid var(--border)}
+.comp-table td{padding:9px 14px;border-bottom:1px solid var(--border);color:var(--text2);font-size:13px;vertical-align:top}
+.comp-table tr:last-child td{border-bottom:none}
+.comp-table tr:hover td{background:var(--bg3)}
+.comp-table td:first-child{font-weight:500;color:var(--text)}
+
+/* ── Scrollbar for main ── */
+.main::-webkit-scrollbar{width:5px}
+.main::-webkit-scrollbar-track{background:transparent}
+.main::-webkit-scrollbar-thumb{background:var(--border2);border-radius:3px}
+
+/* ── Responsive ── */
+@media(max-width:768px){
+  .sidebar{width:220px}
+  .content{padding:24px 20px 60px}
+  .exp-title{font-size:24px}
+}
+@media(max-width:580px){
+  .shell{flex-direction:column;height:auto}
+  .sidebar{width:100%;height:auto;border-right:none;border-bottom:1px solid var(--border)}
+  .nav-list{display:flex;flex-wrap:wrap;gap:4px;padding:8px}
+  .nav-item{padding:6px 10px}
+  .main{overflow-y:visible}
+  .shell{overflow:visible}
+}
+</style>
+</head>
+<body>
+
+<!-- BACK BUTTON -->
+<a href="index.html" style="position: fixed; top: 20px; right: 20px; z-index: 1000; background: var(--bg3); border: 1px solid var(--border); padding: 8px 16px; border-radius: 8px; font-family: var(--font-mono); font-size: 11px; color: var(--text); text-decoration: none; transition: all 0.2s; display: flex; align-items: center; gap: 6px;" onmouseover="this.style.borderColor='var(--accent)'; this.style.color='var(--text)';" onmouseout="this.style.borderColor='var(--border)'; this.style.color='var(--text)';">
+  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+  Back to Index
+</a>
+
+<div class="shell">
+
+<!-- Sidebar -->
+<aside class="sidebar">
+  <div class="sidebar-header">
+    <div class="sidebar-title">ML Lab Exam Guide</div>
+    <div class="sidebar-sub">3rd Year CSE · Python + sklearn</div>
+    <div class="badge">9 Experiments</div>
+  </div>
+  <nav class="nav-list" id="nav"></nav>
+</aside>
+
+<!-- Main content -->
+<main class="main">
+  <div class="content" id="content"></div>
+</main>
+
+</div>
+
+<script>
+const EXP = [
+{
+  id:1, title:"Data Preparation",
+  tags:[{l:"NumPy/Pandas",t:"lib"},{l:"scikit-learn",t:"lib"},{l:"Preprocessing",t:"algo"},{l:"Easy",t:"diff"}],
+  concept:`Data preparation is the first and most important step in any ML project. Raw data is messy — it has <b>missing values</b>, <b>wrong formats</b>, <b>outliers</b>, and <b>different scales</b>. Before we feed data to any ML algorithm, we must clean and transform it.
+
+<b>Key steps in order:</b>
+  1. Load data (CSV, dict, etc.)
+  2. Handle missing values (fill or drop)
+  3. Encode categorical data (text → numbers)
+  4. Feature scaling (normalize ranges)
+  5. Train-Test Split
+
+<b>Why this matters:</b> If you skip data preparation, your model will learn from noise and errors instead of real patterns. "Garbage in, garbage out."`,
+  formula:`# StandardScaler formula: z = (x - mean) / std_deviation`,
+  intuition:"Think of it like cooking: you wouldn't cook with unwashed, uncut, rotten vegetables. You clean, peel, chop, and measure ingredients first. Data preparation is exactly that — preparing your ingredients (data) before cooking (training) your model.",
+  code:`import pandas as pd
+import numpy as np
+from sklearn.preprocessing import LabelEncoder, StandardScaler
+from sklearn.model_selection import train_test_split
+from sklearn.impute import SimpleImputer
+
+# Step 1: Load dataset
+data = {
+    'Age':        [25, 30, np.nan, 35, 28],
+    'Salary':     [50000, 60000, 55000, np.nan, 52000],
+    'Department': ['IT', 'HR', 'IT', 'Finance', 'HR'],
+    'Promoted':   ['Yes', 'No', 'Yes', 'Yes', 'No']
+}
+df = pd.DataFrame(data)
+print("Original Data:")
+print(df)
+
+# Step 2: Handle missing values (fill with mean)
+imputer = SimpleImputer(strategy='mean')
+df[['Age','Salary']] = imputer.fit_transform(df[['Age','Salary']])
+
+# Step 3: Encode categorical columns
+le = LabelEncoder()
+df['Department'] = le.fit_transform(df['Department'])
+df['Promoted']   = le.fit_transform(df['Promoted'])
+
+# Step 4: Split into features (X) and target (y)
+X = df[['Age', 'Salary', 'Department']]
+y = df['Promoted']
+
+# Step 5: Feature Scaling
+scaler = StandardScaler()
+X_scaled = scaler.fit_transform(X)
+
+# Step 6: Train-Test Split (80% train, 20% test)
+X_train, X_test, y_train, y_test = train_test_split(
+    X_scaled, y, test_size=0.2, random_state=42
+)
+print("Training set size:", X_train.shape)
+print("Test set size    :", X_test.shape)`,
+  explain:[
+    ["import pandas as pd","pandas handles tabular data (DataFrames like Excel). 'pd' is the standard alias used everywhere."],
+    ["import numpy as np","numpy handles arrays and math. np.nan represents a missing value (Not a Number)."],
+    ["from sklearn.preprocessing import LabelEncoder, StandardScaler","LabelEncoder converts text categories to integers. StandardScaler normalizes numeric features."],
+    ["from sklearn.impute import SimpleImputer","SimpleImputer fills in missing values. strategy='mean' fills with column average."],
+    ["df = pd.DataFrame(data)","Converts Python dictionary to a table (DataFrame). Each key = column name."],
+    ["imputer.fit_transform(df[...])","fit: learns the mean of each column. transform: fills NaN with that mean. Both at once."],
+    ["le.fit_transform(df['Department'])","Converts 'Finance'→0, 'HR'→1, 'IT'→2 (alphabetical). Stores mapping in le.classes_."],
+    ["X = df[['Age','Salary','Department']]","Double [[]] selects multiple columns as a DataFrame (2D). Single [] gives a Series (1D)."],
+    ["scaler.fit_transform(X)","Normalizes each feature: z = (x - mean) / std. Makes all features on same scale."],
+    ["train_test_split(..., test_size=0.2, random_state=42)","Splits 80% train / 20% test. random_state=42 ensures same split every run (reproducible)."],
+  ],
+  output:"Training set shape (4, 3) = 4 samples, 3 features. Test set has 1 sample. All missing values are filled. Text is converted to numbers. Features are scaled to mean=0, std=1 so no feature dominates.",
+  mistakes:[
+    "Calling transform() before fit() — always use fit_transform() on training data, then transform() ONLY on test data (prevents data leakage).",
+    "Scaling the target y — only scale input features X, never the labels.",
+    "Forgetting random_state — results change every run and become unreproducible.",
+    "Applying fit_transform on test data — this causes data leakage. Only use transform() on test/new data.",
+  ],
+  vivas:[
+    ["What is data preprocessing?","The process of cleaning, transforming, and organizing raw data before ML. Includes handling missing values, encoding categories, and scaling features."],
+    ["What is StandardScaler? When to use it?","Transforms features to mean=0, std=1. Use for distance-based algorithms (KNN, SVM, K-Means) or gradient-based (neural networks) where scale matters."],
+    ["Difference between fit_transform and transform?","fit_transform: learns parameters (mean, std) AND applies transformation — use on TRAINING data only. transform: only applies already-learned transformation — use on TEST data."],
+    ["Why split into train and test sets?","To evaluate how well the model generalizes to unseen data. Training and testing on the same data gives misleadingly high accuracy."],
+    ["Label Encoding vs One-Hot Encoding?","Label Encoding: categories → integers (0,1,2) — implies order, good for trees. One-Hot: creates binary columns — no order implied, better for linear models."],
+  ],
+  record:`AIM: To perform data preparation for machine learning.
+
+ALGORITHM:
+1. Load dataset into a DataFrame using pandas
+2. Handle missing values using SimpleImputer (strategy='mean')
+3. Encode categorical variables using LabelEncoder
+4. Separate features X and target y
+5. Apply StandardScaler for feature normalization
+6. Split data: 80% training, 20% testing using train_test_split
+
+RESULT: Data is cleaned, encoded, scaled, and split — ready for ML algorithms.`
+},
+{
+  id:2, title:"Candidate Elimination",
+  tags:[{l:"Version Space",t:"algo"},{l:"No Library",t:"lib"},{l:"Concept Learning",t:"algo"},{l:"Medium",t:"diff"}],
+  concept:`The Candidate Elimination Algorithm learns a concept (a rule) from labeled examples. It maintains two boundaries:
+
+<b>S (Specific Boundary):</b> The most specific hypothesis — starts empty, generalizes on positive (+) examples.
+<b>G (General Boundary):</b> The most general hypothesis — starts as '?...?', specializes on negative (−) examples.
+
+The algorithm finds the <b>VERSION SPACE</b>: all hypotheses consistent with all training data.
+
+<b>Hypothesis format:</b> ['Sunny', 'Warm', '?', 'Strong']
+'?' means "any value is acceptable for this attribute" — it's the generalization symbol.
+
+<b>Key rules:</b>
+  • On positive example: Generalize S (make it cover this example)
+  • On negative example: Specialize G (make it exclude this example)`,
+  formula:`# '?' = wildcard/generalization = accept any value
+# S starts from first positive example
+# G starts as [['?','?','?','?',...]]`,
+  intuition:"Imagine you're learning what makes a 'good pizza'. You start with zero knowledge (S) and infinite possibilities (G). For each 'good pizza' you see, S becomes more general. For each 'bad pizza', G becomes more restricted. After all examples, the overlap between S and G is your learned concept of 'good pizza'.",
+  code:`# Candidate Elimination Algorithm — from scratch
+def candidate_elimination(examples):
+    num_attribs = len(examples[0]) - 1
+
+    # S = most specific (initialized with first positive)
+    # G = most general (all '?')
+    G = [['?'] * num_attribs]
+    S = None
+
+    for example in examples:
+        attrs = example[:-1]    # attributes (all except last)
+        label = example[-1]     # label: '+' or '-'
+
+        if label == '+':
+            # Remove from G any h inconsistent with this +example
+            G = [g for g in G if all(
+                g[i]=='?' or g[i]==attrs[i]
+                for i in range(num_attribs)
+            )]
+            # Initialize or generalize S
+            if S is None:
+                S = list(attrs)    # first positive: copy directly
+            else:
+                for i in range(num_attribs):
+                    if S[i] != attrs[i]:
+                        S[i] = '?'  # generalize where they differ
+
+        elif label == '-':
+            # Remove S if it incorrectly covers this -example
+            # Specialize G to exclude this -example
+            new_G = []
+            for g in G:
+                # If g already excludes this example, keep it
+                if any(g[i]!='?' and g[i]!=attrs[i]
+                       for i in range(num_attribs)):
+                    new_G.append(g)
+                else:
+                    # Specialize: replace each '?' with a specific value
+                    for i in range(num_attribs):
+                        if g[i] == '?':
+                            all_vals = set(e[i] for e in examples)
+                            for val in all_vals:
+                                if val != attrs[i]:
+                                    new_h = list(g)
+                                    new_h[i] = val
+                                    # Only add if more general than S
+                                    if S and all(
+                                        new_h[j]=='?' or
+                                        new_h[j]==S[j] or S[j]=='?'
+                                        for j in range(num_attribs)
+                                    ):
+                                        new_G.append(new_h)
+            G = new_G if new_G else G
+
+        print(f"After '{label}' {attrs}:")
+        print(f"  S = {S}")
+        print(f"  G = {G}\\n")
+
+    return S, G
+
+# Training data: [Sky, AirTemp, Humidity, Wind, Label]
+training = [
+    ['Sunny', 'Warm', 'Normal', 'Strong', '+'],
+    ['Sunny', 'Warm', 'High',   'Strong', '+'],
+    ['Rainy', 'Cold', 'High',   'Strong', '-'],
+    ['Sunny', 'Warm', 'High',   'Strong', '+'],
+]
+
+S, G = candidate_elimination(training)
+print("FINAL S:", S)
+print("FINAL G:", G)`,
+  explain:[
+    ["num_attribs = len(examples[0]) - 1","len(examples[0]) = total columns. -1 excludes the label column. Gives number of input features."],
+    ["G = [['?'] * num_attribs]","G is a LIST of hypotheses. ['?','?','?','?'] = most general: accept any value. We start with one hypothesis in G."],
+    ["attrs = example[:-1]","Python slice: [:-1] means 'all elements except the last'. Gets all attribute values."],
+    ["label = example[-1]","[-1] = last element. Gets the '+' or '-' label."],
+    ["G = [g for g in G if all(...)]","List comprehension that filters G. Keeps only hypotheses g consistent with the + example."],
+    ["if S[i] != attrs[i]: S[i] = '?'","S and example disagree at position i → generalize by replacing with '?' (accept anything)."],
+    ["any(g[i]!='?' and g[i]!=attrs[i] ...)","Checks if g already rejects the negative example (good — keep it). If g[i]!='?' AND g[i]!=attrs[i], they differ — g already excludes this."],
+    ["set(e[i] for e in examples)","Generator expression inside set(): collects all unique values seen for attribute i across all examples."],
+    ["if S and all(new_h[j]=='?' or ...)","Ensures new hypothesis is more general than S (must be in valid version space). Filters out hypotheses that are too specific."],
+  ],
+  dryRun:`DATASET: Sky, AirTemp, Humidity, Wind → Label
+
+Ex1: [Sunny, Warm, Normal, Strong] → +
+  S = None → copy first positive
+  S: [Sunny, Warm, Normal, Strong]
+  G: [?, ?, ?, ?]
+
+Ex2: [Sunny, Warm, High, Strong] → +
+  Compare S with example:
+  Position 2: 'Normal' ≠ 'High' → generalize → '?'
+  S: [Sunny, Warm, ?, Strong]
+  G: [?, ?, ?, ?]  (still covers + example, unchanged)
+
+Ex3: [Rainy, Cold, High, Strong] → -
+  S=[Sunny,Warm,?,Strong] already rejects (Sunny≠Rainy) ✓
+  Specialize G to exclude [Rainy,Cold,High,Strong]:
+  G: [[Sunny,?,?,?], [?,Warm,?,?], [?,?,Normal,?], ...]
+     (replace each '?' with value ≠ negative)
+
+Ex4: [Sunny, Warm, High, Strong] → +
+  S=[Sunny,Warm,?,Strong] covers this ✓ No change to S
+  Filter G: keep hypotheses covering this + example
+  G: [[Sunny,?,?,?], [?,Warm,?,?]] (simplified)
+
+FINAL: S = [Sunny, Warm, ?, Strong]
+       G = [[Sunny,?,?,?], [?,Warm,?,?]]`,
+  output:"S = ['Sunny', 'Warm', '?', 'Strong'] — most specific rule covering all positives. G = boundary hypotheses that exclude all negatives. Version space = all hypotheses between S and G. '?' at position 2 means humidity doesn't matter.",
+  mistakes:[
+    "S generalizes on '+' examples, G specializes on '−' examples — not the other way around.",
+    "'?' means 'accept any value' — it's generalization, not 'unknown'.",
+    "S must be initialized with the FIRST POSITIVE example, not any example.",
+    "G must remain more general than S — always check this when adding specializations.",
+  ],
+  vivas:[
+    ["What is the Version Space?","The set of all hypotheses consistent with all training examples. It is bounded by S (most specific) and G (most general)."],
+    ["What does '?' mean in a hypothesis?","It means 'any value is acceptable for this attribute'. It represents generalization — the hypothesis will accept any value at that position."],
+    ["What happens when S = G?","The algorithm converges to a single hypothesis — the concept has been exactly and uniquely learned from the data."],
+    ["What if S and G become empty or inconsistent?","Training data contains contradictions (same input, different labels). No valid hypothesis exists — version space collapses."],
+    ["Difference between S and G boundaries?","S is the most specific hypothesis — covers only what was explicitly seen. G is the most general — covers as much as possible without covering negative examples."],
+  ],
+  record:`AIM: To implement the Candidate Elimination Algorithm for concept learning.
+
+ALGORITHM:
+1. Initialize: S = first positive example, G = [?, ?, ..., ?]
+2. For each POSITIVE example:
+   a. Remove from G any hypothesis inconsistent with this example
+   b. Generalize S minimally to cover this example (replace differing positions with '?')
+3. For each NEGATIVE example:
+   a. Remove from S if it incorrectly covers the negative example
+   b. Specialize each g in G to exclude the negative example
+4. Output the version space [S, G]
+
+RESULT: S = most specific boundary, G = most general boundary of the learned concept.`
+},
+{
+  id:3, title:"Linear Regression",
+  tags:[{l:"sklearn",t:"lib"},{l:"Supervised",t:"algo"},{l:"Regression",t:"algo"},{l:"Easy",t:"diff"}],
+  concept:`Linear Regression finds the best-fit straight line through data to predict a <b>continuous</b> output value.
+
+<b>Equation:</b> y = mx + b
+  • y = predicted output (e.g., house price, exam score)
+  • x = input feature (e.g., house size, study hours)
+  • m = slope (change in y per unit change in x)
+  • b = intercept (value of y when x = 0)
+
+<b>Goal:</b> Minimize the Mean Squared Error (MSE):
+  MSE = (1/n) × Σ(actual − predicted)²
+
+<b>Multiple Linear Regression:</b> y = b₀ + b₁x₁ + b₂x₂ + ... (multiple input features)`,
+  formula:`y = m*x + b       ← Simple Linear Regression
+R² = 1 - SS_res/SS_tot   ← How well line fits data (0 to 1)`,
+  intuition:"If you plot student study hours vs marks on a graph, you see a trend — more hours ≈ higher marks. Linear regression draws the single best line through all the scattered dots. That line lets you predict: 'if a student studies 6 hours, they'll likely score around X marks'.",
+  code:`import numpy as np
+import matplotlib.pyplot as plt
+from sklearn.linear_model import LinearRegression
+from sklearn.model_selection import train_test_split
+from sklearn.metrics import mean_squared_error, r2_score
+
+# Dataset: Study hours vs Exam score
+hours  = np.array([1,2,3,4,5,6,7,8,9,10]).reshape(-1, 1)
+scores = np.array([35,45,50,60,65,70,75,82,88,95])
+
+# Train-Test Split
+X_train, X_test, y_train, y_test = train_test_split(
+    hours, scores, test_size=0.2, random_state=42
+)
+
+# Create and train the model
+model = LinearRegression()
+model.fit(X_train, y_train)
+
+# Extract learned parameters
+print(f"Slope (m)     = {model.coef_[0]:.2f}")
+print(f"Intercept (b) = {model.intercept_:.2f}")
+print(f"Equation: y = {model.coef_[0]:.2f}x + {model.intercept_:.2f}")
+
+# Predictions and evaluation
+y_pred = model.predict(X_test)
+mse    = mean_squared_error(y_test, y_pred)
+r2     = r2_score(y_test, y_pred)
+print(f"\\nMSE:      {mse:.2f}")
+print(f"R² Score: {r2:.4f}")
+
+# Predict for a new value
+new_hours  = np.array([[7.5]])
+predicted  = model.predict(new_hours)
+print(f"\\nPredicted score for 7.5 hours: {predicted[0]:.2f}")
+
+# Visualization
+plt.figure(figsize=(8, 5))
+plt.scatter(hours, scores, color='blue', label='Actual Data', zorder=5)
+plt.plot(hours, model.predict(hours),
+         color='red', linewidth=2, label='Regression Line')
+plt.xlabel('Study Hours')
+plt.ylabel('Exam Score')
+plt.title('Linear Regression: Hours vs Score')
+plt.legend()
+plt.grid(True, alpha=0.3)
+plt.show()`,
+  explain:[
+    ["hours.reshape(-1, 1)","sklearn requires X to be 2D (matrix shape). -1 means 'auto-calculate this dimension', 1 means 1 column. Converts shape (10,) to (10,1)."],
+    ["model = LinearRegression()","Creates a LinearRegression object. No hyperparameters needed — it uses Ordinary Least Squares (OLS) internally."],
+    ["model.fit(X_train, y_train)","TRAINS the model. Internally uses calculus to find slope m and intercept b that minimize MSE."],
+    ["model.coef_[0]","After fit(), coef_ stores the slope(s) as an array. [0] gets the first (only) slope value. Note the underscore _ — means it was set during fitting."],
+    ["model.intercept_","Stores the y-intercept (b value) after fitting."],
+    ["model.predict(X_test)","Applies the learned equation y = mx + b to X_test values to get predictions."],
+    ["mean_squared_error(y_test, y_pred)","MSE = mean((actual − predicted)²). Lower is better. Units = score². Also try: from sklearn.metrics import mean_absolute_error."],
+    ["r2_score(y_test, y_pred)","R² measures explained variance. R²=1: perfect. R²=0: model no better than predicting the mean. R²<0: model is worse than mean."],
+    ["np.array([[7.5]])","New input must also be 2D for predict(). [[7.5]] is shape (1,1). np.array([7.5]) would fail."],
+    ["plt.scatter(...) / plt.plot(...)","scatter: individual dots for each data point. plot: draws the continuous regression line."],
+  ],
+  output:"Slope ≈ 6.5 means each additional study hour increases score by ~6.5 marks. R² close to 1 (e.g., 0.98) means the model explains 98% of score variation — excellent fit. MSE gives average squared prediction error.",
+  mistakes:[
+    "Forgetting reshape(-1,1) for X — sklearn LinearRegression always needs X to be 2D.",
+    "Confusing coef_ (slope, array) and intercept_ (y-intercept, scalar).",
+    "Forgetting to reshape new input for prediction: use np.array([[value]]) not np.array([value]).",
+    "Using R² alone — also check MSE and plot residuals to detect non-linearity or outliers.",
+  ],
+  vivas:[
+    ["What does R² score mean?","R² (coefficient of determination) measures how much variance in y is explained by the model. R²=1: perfect fit. R²=0: model predicts only the mean. Can be negative for very poor models."],
+    ["Difference between MSE, MAE, RMSE?","MSE = mean of squared errors (penalizes large errors more). MAE = mean of absolute errors (equal penalty). RMSE = √MSE (same units as target, easier to interpret)."],
+    ["What assumptions does linear regression make?","1. Linear relationship between X and y. 2. Independence of errors. 3. Homoscedasticity (constant variance of errors). 4. Normality of errors."],
+    ["When does linear regression fail?","When relationship is nonlinear, when there are extreme outliers, when features are highly correlated (multicollinearity), or when the target has bounded range."],
+    ["What is Ordinary Least Squares (OLS)?","The mathematical method used to find the best line: it minimizes the sum of squared vertical distances from each data point to the line."],
+  ],
+  record:`AIM: To implement Linear Regression for data fitting using scikit-learn.
+
+ALGORITHM:
+1. Load/create dataset with input features X and continuous target y
+2. Reshape X to 2D if needed: X.reshape(-1, 1)
+3. Split into training (80%) and test (20%) sets
+4. Create LinearRegression() model
+5. Train: model.fit(X_train, y_train)
+6. Extract slope: model.coef_[0], intercept: model.intercept_
+7. Predict: model.predict(X_test)
+8. Evaluate: MSE and R² score
+9. Plot scatter points and regression line
+
+RESULT: Equation y = mx + b. R² score close to 1 indicates good fit.`
+},
+{
+  id:4, title:"Perceptron",
+  tags:[{l:"Neural Networks",t:"algo"},{l:"sklearn",t:"lib"},{l:"Binary Classification",t:"algo"},{l:"Medium",t:"diff"}],
+  concept:`The Perceptron is the simplest neural network — a single artificial neuron that learns to separate two classes.
+
+<b>How it works:</b>
+  1. Each input xᵢ gets a weight wᵢ
+  2. Compute: net = w₁x₁ + w₂x₂ + ... + bias
+  3. Apply step function: output = 1 if net ≥ threshold, else 0
+  4. If wrong: update weights using learning rule
+
+<b>Perceptron Learning Rule:</b>
+  w = w + α × (actual − predicted) × x
+  bias = bias + α × (actual − predicted)
+
+<b>Key limitation:</b> Only works on LINEARLY SEPARABLE data.
+The perceptron CANNOT solve XOR — it requires a multi-layer network.`,
+  formula:`w_new = w_old + lr × (y - y_hat) × x
+# Only updates when prediction is WRONG (error ≠ 0)`,
+  intuition:"A perceptron is like a student making a yes/no decision based on weighted factors. To decide 'go to gym': energy (weight 0.7) + free time (weight 0.5) + motivation (weight 0.8). If total exceeds threshold → go. After each wrong decision, you adjust your weights to do better next time.",
+  code:`import numpy as np
+from sklearn.linear_model import Perceptron
+from sklearn.datasets import make_classification
+from sklearn.model_selection import train_test_split
+from sklearn.metrics import accuracy_score, confusion_matrix
+
+# Step 1: Create binary classification dataset
+X, y = make_classification(
+    n_samples=100,   # 100 data points
+    n_features=2,    # 2 features (for easy 2D visualization)
+    n_redundant=0,   # no redundant/useless features
+    n_classes=2,     # binary: class 0 or class 1
+    random_state=42
+)
+
+# Step 2: Split data
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.2, random_state=42
+)
+
+# Step 3: Train sklearn Perceptron
+clf = Perceptron(
+    max_iter=1000,   # max epochs (passes through data)
+    eta0=0.1,        # learning rate α
+    random_state=42
+)
+clf.fit(X_train, y_train)
+
+# Step 4: Evaluate
+y_pred = clf.predict(X_test)
+acc = accuracy_score(y_test, y_pred)
+cm  = confusion_matrix(y_test, y_pred)
+print(f"Accuracy: {acc*100:.2f}%")
+print("Confusion Matrix:")
+print(cm)
+
+# Step 5: Manual Perceptron — AND Gate (dry run)
+print("\\n--- Manual Perceptron: AND Gate ---")
+X_and = np.array([[0,0],[0,1],[1,0],[1,1]])
+y_and = np.array([0, 0, 0, 1])   # AND truth table
+
+weights   = np.array([0.0, 0.0])
+bias      = 0.0
+lr        = 0.1
+threshold = 0.5
+
+for epoch in range(1, 11):
+    errors = 0
+    for xi, yi in zip(X_and, y_and):
+        net   = np.dot(weights, xi) + bias  # weighted sum
+        y_hat = 1 if net >= threshold else 0
+        error = yi - y_hat
+        weights += lr * error * xi          # update weights
+        bias    += lr * error               # update bias
+        errors  += abs(error)
+    print(f"Epoch {epoch:2d}: w={weights}, b={bias:.2f}, errors={errors}")
+    if errors == 0:
+        print("Converged!")
+        break`,
+  explain:[
+    ["make_classification(n_samples=100, n_features=2, ...)","Generates a synthetic binary classification dataset. n_features=2 makes it plottable in 2D. n_redundant=0: no noisy features."],
+    ["Perceptron(max_iter=1000, eta0=0.1, random_state=42)","max_iter: max epochs (full passes through data). eta0: learning rate (step size for weight updates). random_state: reproducibility."],
+    ["clf.fit(X_train, y_train)","Trains the perceptron using the learning rule: update weights only when a prediction is wrong."],
+    ["accuracy_score(y_test, y_pred)","Calculates: correct_predictions / total_predictions. Returns 0.0–1.0 (multiply by 100 for percentage)."],
+    ["confusion_matrix(y_test, y_pred)","Returns [[TN, FP], [FN, TP]]. Rows = actual class, Columns = predicted class. Diagonal = correct predictions."],
+    ["net = np.dot(weights, xi) + bias","np.dot(a, b) computes dot product: w₁x₁ + w₂x₂. Adds bias. This is the 'activation' or net input."],
+    ["y_hat = 1 if net >= threshold else 0","Step activation function. Threshold = 0.5. If net ≥ 0.5 → predict 1 (positive class), else predict 0."],
+    ["error = yi - y_hat","Error: if correct → error=0, no update. If predicted 0 but should be 1 → error=+1. If predicted 1 but should be 0 → error=-1."],
+    ["weights += lr * error * xi","Perceptron Learning Rule. Positive error: increase weights. Negative error: decrease weights. Proportional to input xi."],
+    ["if errors == 0: break","If zero errors in a full epoch, algorithm has converged — no more updates needed."],
+  ],
+  dryRun:`AND Gate Perceptron
+Initial: w=[0,0], bias=0, lr=0.1, threshold=0.5
+
+EPOCH 1:
+  [0,0]→y=0: net=0+0+0=0.0 < 0.5 → y_hat=0  error=0  no update
+  [0,1]→y=0: net=0+0+0=0.0 < 0.5 → y_hat=0  error=0  no update
+  [1,0]→y=0: net=0+0+0=0.0 < 0.5 → y_hat=0  error=0  no update
+  [1,1]→y=1: net=0+0+0=0.0 < 0.5 → y_hat=0  error=1  UPDATE!
+    w += 0.1×1×[1,1] = [0.1, 0.1]
+    b += 0.1×1 = 0.1
+  End of epoch: w=[0.1,0.1], b=0.1, errors=1
+
+EPOCH 2:
+  [1,1]→y=1: net=0.1+0.1+0.1=0.3 < 0.5 → y_hat=0, error=1
+    w=[0.2,0.2], b=0.2
+  
+... continues until epoch ~5:
+  w=[0.4,0.4], b=-0.3
+  [0,0]: net=-0.3 < 0.5 → 0 ✓
+  [0,1]: net=0.4-0.3=0.1 < 0.5 → 0 ✓
+  [1,0]: net=0.4-0.3=0.1 < 0.5 → 0 ✓
+  [1,1]: net=0.8-0.3=0.5 ≥ 0.5 → 1 ✓
+  errors=0 → CONVERGED!`,
+  output:"Accuracy ~90% on generated data. Confusion matrix shows how many of each class were correctly/incorrectly labeled. For AND gate: weights converge to ~[0.4, 0.4] with bias ~-0.3, correctly classifying all 4 inputs after ~5 epochs.",
+  mistakes:[
+    "Perceptron ONLY works on linearly separable data — XOR cannot be solved and the perceptron will never converge on it.",
+    "Forgetting to set max_iter high enough — perceptron stops before converging and raises a ConvergenceWarning.",
+    "Confusing eta0 (learning rate) with max_iter — eta0 controls step size, max_iter controls total attempts.",
+    "Not understanding confusion matrix: row=actual, column=predicted. Diagonal=correct. Off-diagonal=errors.",
+  ],
+  vivas:[
+    ["What is the Perceptron Learning Rule?","w = w + lr × (actual − predicted) × x. Bias is updated similarly. Weights update ONLY when prediction is wrong (error ≠ 0)."],
+    ["What is linear separability?","Data is linearly separable if a straight line (or hyperplane in higher dimensions) can perfectly separate the two classes. Perceptron only works on linearly separable data."],
+    ["Why can't Perceptron solve XOR?","XOR is not linearly separable — no single straight line can separate its classes. You need at least one hidden layer (MLP) to solve XOR."],
+    ["What is an epoch?","One complete pass through the entire training dataset. Training usually runs for multiple epochs until convergence (zero errors) or max_iter is reached."],
+    ["Perceptron vs Logistic Regression?","Perceptron: step activation (0/1 output), updates only on errors, no probability output. Logistic Regression: sigmoid activation, outputs probabilities, updates on all examples via gradient descent."],
+  ],
+  record:`AIM: To implement the Perceptron algorithm for binary classification.
+
+ALGORITHM:
+1. Initialize weights w = [0,0,...] and bias = 0
+2. For each epoch (repeat until no errors or max epochs):
+   For each training example (xi, yi):
+     a. Compute net = Σ(wi × xi) + bias
+     b. Apply step function: y_hat = 1 if net ≥ threshold else 0
+     c. error = yi − y_hat
+     d. w = w + lr × error × xi
+     e. bias = bias + lr × error
+3. Stop when all predictions are correct (errors = 0)
+
+RESULT: Learned weight vector that linearly separates the two classes.`
+},
+{
+  id:5, title:"K-Means Clustering",
+  tags:[{l:"sklearn",t:"lib"},{l:"Unsupervised",t:"algo"},{l:"Clustering",t:"algo"},{l:"Medium",t:"diff"}],
+  concept:`K-Means is an <b>UNSUPERVISED</b> learning algorithm — it finds groups in data WITHOUT any labels.
+
+<b>Algorithm steps:</b>
+  1. Choose K (number of clusters)
+  2. Randomly place K centroids in the data space
+  3. Assign each point to the nearest centroid (Euclidean distance)
+  4. Recalculate each centroid = mean of all points in its cluster
+  5. Repeat steps 3–4 until centroids stop moving (convergence)
+
+<b>Distance formula:</b> d = √[(x₁−x₂)² + (y₁−y₂)²]
+
+<b>How to choose K:</b> Use the <b>Elbow Method</b> — plot WCSS vs K and find the "elbow" point.
+WCSS = Within-Cluster Sum of Squares (lower = tighter clusters)`,
+  formula:`Centroid = (1/n) × Σ xᵢ  for all points in cluster
+WCSS = Σ Σ ||xᵢ - centroid_k||²`,
+  intuition:"Imagine 100 students' marks plotted as dots. K-Means finds groups — 'weak', 'average', 'strong' — without being told. It's like an alien sorting humans into groups just by how close they stand to each other. After sorting, the 'center' of each group is the centroid.",
+  code:`import numpy as np
+import matplotlib.pyplot as plt
+from sklearn.cluster import KMeans
+from sklearn.datasets import make_blobs
+from sklearn.metrics import silhouette_score
+from sklearn.preprocessing import StandardScaler
+
+# Generate clustered sample data
+X, _ = make_blobs(
+    n_samples=150,    # 150 data points
+    centers=3,        # 3 natural clusters
+    cluster_std=0.8,  # spread of each cluster
+    random_state=42
+)
+X = StandardScaler().fit_transform(X)  # scale features
+
+# Apply K-Means with K=3
+kmeans = KMeans(
+    n_clusters=3,    # K = number of clusters to find
+    n_init=10,       # run 10 times, keep best result
+    max_iter=300,    # max iterations per run
+    random_state=42
+)
+kmeans.fit(X)
+
+# Extract results
+labels    = kmeans.labels_           # cluster assignment (0,1,2) per point
+centroids = kmeans.cluster_centers_  # [K×features] centroid coordinates
+inertia   = kmeans.inertia_          # WCSS value
+
+print(f"Cluster labels (first 10): {labels[:10]}")
+print(f"Inertia (WCSS): {inertia:.2f}")
+print(f"Silhouette Score: {silhouette_score(X, labels):.4f}")
+
+# Elbow Method: find optimal K
+wcss = []
+for k in range(1, 8):
+    km = KMeans(n_clusters=k, n_init=10, random_state=42)
+    km.fit(X)
+    wcss.append(km.inertia_)
+
+# Visualize
+fig, axes = plt.subplots(1, 2, figsize=(12, 5))
+
+# Plot 1: Cluster assignments
+axes[0].scatter(X[:,0], X[:,1], c=labels, cmap='viridis', alpha=0.7)
+axes[0].scatter(centroids[:,0], centroids[:,1],
+                s=300, c='red', marker='*', zorder=5, label='Centroids')
+axes[0].set_title('K-Means Clustering (K=3)')
+axes[0].legend()
+
+# Plot 2: Elbow curve
+axes[1].plot(range(1,8), wcss, 'bo-', linewidth=2)
+axes[1].axvline(x=3, color='red', linestyle='--', label='Optimal K=3')
+axes[1].set_xlabel('Number of Clusters K')
+axes[1].set_ylabel('WCSS')
+axes[1].set_title('Elbow Method for Optimal K')
+axes[1].legend()
+plt.tight_layout()
+plt.show()`,
+  explain:[
+    ["make_blobs(n_samples=150, centers=3, cluster_std=0.8)","Generates synthetic clustered data. centers=3 creates 3 actual groups. cluster_std controls how spread each cluster is."],
+    ["StandardScaler().fit_transform(X)","Scales features to mean=0, std=1. K-Means uses Euclidean distance — ALWAYS scale before K-Means!"],
+    ["KMeans(n_clusters=3, n_init=10, max_iter=300)","n_clusters=K. n_init=10: runs algorithm 10 times with different random starts, keeps the best result (lowest WCSS)."],
+    ["kmeans.fit(X)","Trains K-Means. No labels needed — this is UNSUPERVISED. Just pass X."],
+    ["kmeans.labels_","Array of integers (0 to K-1): the cluster assigned to each data point."],
+    ["kmeans.cluster_centers_","2D array of shape [K, n_features]: the (x,y) coordinates of each centroid after convergence."],
+    ["kmeans.inertia_","WCSS = sum of squared distances from each point to its centroid. Lower = tighter/better clusters."],
+    ["silhouette_score(X, labels)","Measures cluster quality: how similar a point is to its own cluster vs others. Range: -1 to 1. Above 0.5 = good clustering."],
+    ["X[:,0], X[:,1]","NumPy indexing: [:,0] = all rows, column 0 (x-axis). [:,1] = all rows, column 1 (y-axis)."],
+    ["for k in range(1,8): ... wcss.append(km.inertia_)","Tests K from 1 to 7, stores WCSS for each. Plotting this gives the Elbow curve."],
+  ],
+  dryRun:`POINTS: A(1,1), B(1.5,2), C(3,4), D(5,7), E(3.5,5), F(4.5,5)
+K=2, Initial centroids: C1=(1,1), C2=(5,7)
+
+ITERATION 1 — Assign points:
+  A(1,1):   d(C1)=0.0, d(C2)=7.2 → Cluster 1
+  B(1.5,2): d(C1)=1.1, d(C2)=6.1 → Cluster 1
+  C(3,4):   d(C1)=3.6, d(C2)=3.6 → tie → Cluster 1 (or 2)
+  D(5,7):   d(C1)=7.2, d(C2)=0.0 → Cluster 2
+  E(3.5,5): d(C1)=4.6, d(C2)=2.1 → Cluster 2
+  F(4.5,5): d(C1)=5.3, d(C2)=2.2 → Cluster 2
+
+ITERATION 1 — Update centroids:
+  C1 = mean(A,B,C) = ((1+1.5+3)/3, (1+2+4)/3) = (1.83, 2.33)
+  C2 = mean(D,E,F) = ((5+3.5+4.5)/3, (7+5+5)/3) = (4.33, 5.67)
+
+ITERATION 2 — Reassign with new centroids:
+  C may move to Cluster 2 now (closer to new C2)
+  Continue until centroids don't move → Converged!`,
+  output:"labels array assigns 0,1,2 to each point. Centroids show cluster centers. WCSS (Inertia) decreases as K increases. Elbow curve: sharp bend at K=3 shows optimal value. Silhouette > 0.5 confirms good separation.",
+  mistakes:[
+    "K-Means requires K in advance — always use Elbow Method or Silhouette Score to find optimal K.",
+    "Not scaling features — K-Means uses Euclidean distance, so StandardScaler is essential before fitting.",
+    "K-Means can get stuck in local minima — use n_init>1 to try multiple random starts and pick the best.",
+    "K-Means fails for non-spherical clusters — use DBSCAN for arbitrary shapes.",
+  ],
+  vivas:[
+    ["What is WCSS (Inertia)?","Within-Cluster Sum of Squares — sum of squared distances from each point to its cluster centroid. Measures cluster tightness. Lower is better."],
+    ["What is the Elbow Method?","Plot WCSS vs K. The point where the curve 'elbows' (sharp bend/inflection) indicates the optimal K — adding more clusters beyond this gives diminishing improvement."],
+    ["What is the Silhouette Score?","Measures how similar a point is to its own cluster vs other clusters. Range: -1 to 1. Values above 0.5 indicate good clustering. 1 = perfect, 0 = overlapping clusters."],
+    ["Limitations of K-Means?","Requires K in advance, sensitive to outliers and initial centroids, assumes spherical clusters of similar size, may converge to local minima."],
+    ["Supervised vs Unsupervised learning?","Supervised: labeled data, learns mapping X→y (classification/regression). Unsupervised: no labels, finds hidden patterns/structure (clustering/dimensionality reduction)."],
+  ],
+  record:`AIM: To implement K-Means Clustering and find optimal K using the Elbow Method.
+
+ALGORITHM:
+1. Scale features using StandardScaler
+2. Choose K and randomly initialize K centroids
+3. Assign each point to nearest centroid (Euclidean distance)
+4. Recalculate centroid = mean of all points in cluster
+5. Repeat steps 3–4 until centroids do not move (converge)
+6. Elbow Method: plot WCSS vs K=1 to 7, find the elbow point
+7. Compute Silhouette Score to validate cluster quality
+
+RESULT: K clusters with centroids identified. Optimal K found from elbow curve.`
+},
+{
+  id:6, title:"Comparing Regression Models",
+  tags:[{l:"sklearn",t:"lib"},{l:"Regularization",t:"algo"},{l:"OLS/Ridge/Lasso",t:"algo"},{l:"Medium",t:"diff"}],
+  concept:`Three regression methods that differ in how they handle overfitting via regularization:
+
+<b>OLS (Ordinary Least Squares / Plain Linear Regression):</b>
+  Loss = MSE only. No penalty. Can overfit with many features.
+
+<b>Ridge Regression (L2 Regularization):</b>
+  Loss = MSE + λ×Σw²
+  Shrinks all weights toward zero but never exactly zero.
+  Good when all features contribute a little.
+
+<b>Lasso Regression (L1 Regularization):</b>
+  Loss = MSE + λ×Σ|w|
+  Can shrink weights TO exactly zero → automatic feature selection.
+  Good when only a few features actually matter.
+
+<b>λ (alpha):</b> Regularization strength. Higher α = more penalty = simpler model.`,
+  formula:`Ridge: w* = argmin{ MSE + α × Σ wᵢ² }
+Lasso: w* = argmin{ MSE + α × Σ |wᵢ| }`,
+  intuition:"OLS = student who memorizes everything (risks overfitting). Ridge = 'balance all topics, don't specialize too much'. Lasso = 'pick ONLY the most important topics and completely ignore the rest'. Ridge keeps all features small; Lasso drops irrelevant ones to exactly zero.",
+  code:`import numpy as np
+import matplotlib.pyplot as plt
+from sklearn.linear_model import LinearRegression, Ridge, Lasso
+from sklearn.model_selection import train_test_split
+from sklearn.metrics import mean_squared_error, r2_score
+from sklearn.preprocessing import StandardScaler
+from sklearn.datasets import load_diabetes
+
+# Load diabetes dataset (442 samples, 10 features)
+data = load_diabetes()
+X, y = data.data, data.target
+feature_names = data.feature_names
+
+# Scale features (REQUIRED for Ridge and Lasso)
+scaler   = StandardScaler()
+X_scaled = scaler.fit_transform(X)
+
+# Split data
+X_train, X_test, y_train, y_test = train_test_split(
+    X_scaled, y, test_size=0.2, random_state=42
+)
+
+# Define all three models
+models = {
+    'OLS (Linear)': LinearRegression(),
+    'Ridge (L2)':   Ridge(alpha=1.0),     # L2 penalty
+    'Lasso (L1)':   Lasso(alpha=0.1)      # L1 penalty
+}
+
+print(f"{'Algorithm':<20}{'MSE':>10}{'R²':>10}{'Non-zero coef':>15}")
+print("-" * 57)
+
+results      = {}
+coefficients = {}
+for name, model in models.items():
+    model.fit(X_train, y_train)
+    y_pred = model.predict(X_test)
+    mse    = mean_squared_error(y_test, y_pred)
+    r2     = r2_score(y_test, y_pred)
+    nnz    = np.sum(model.coef_ != 0)    # count non-zero weights
+    results[name]      = {'mse': mse, 'r2': r2, 'nnz': nnz}
+    coefficients[name] = model.coef_
+    print(f"{name:<20}{mse:>10.2f}{r2:>10.4f}{nnz:>15}")
+
+# Plot coefficients for each model
+fig, axes = plt.subplots(1, 3, figsize=(15, 4))
+for i, (name, coefs) in enumerate(coefficients.items()):
+    colors = ['steelblue' if c != 0 else 'red' for c in coefs]
+    axes[i].bar(feature_names, coefs, color=colors)
+    axes[i].set_title(name)
+    axes[i].axhline(0, color='black', linewidth=0.5)
+    axes[i].tick_params(axis='x', rotation=45)
+    axes[i].set_ylabel('Coefficient value')
+plt.suptitle('Comparison: OLS vs Ridge vs Lasso Coefficients')
+plt.tight_layout()
+plt.show()`,
+  explain:[
+    ["load_diabetes()","Built-in sklearn dataset. 442 patients, 10 medical features, target = disease progression score. Good for regression practice."],
+    ["scaler.fit_transform(X)","Ridge and Lasso penalize large weights — scaling ensures all features are on the same scale so the penalty is fair. ALWAYS scale before Ridge/Lasso."],
+    ["Ridge(alpha=1.0)","alpha = λ = regularization strength. alpha=1.0 is moderate penalty. Try alpha=0.01 (weak) and alpha=100 (strong) to see the effect."],
+    ["Lasso(alpha=0.1)","Lasso needs smaller alpha than Ridge because L1 penalty is stronger. Even alpha=0.1 can zero out several features."],
+    ["np.sum(model.coef_ != 0)","Counts non-zero coefficients. For Lasso, some will be exactly 0.0 (feature elimination). OLS and Ridge: all non-zero."],
+    ["'steelblue' if c != 0 else 'red'","List comprehension for bar colors. Blue = feature kept by model. Red = feature zeroed out by Lasso."],
+    ["fig, axes = plt.subplots(1, 3, figsize=(15,4))","Creates 1 row of 3 subplots. figsize=(width, height) in inches. axes is an array of 3 Axes objects."],
+    ["axes[i].bar(feature_names, coefs, color=colors)","Bar chart: x = feature names, height = coefficient values. Positive = feature increases prediction; negative = decreases."],
+  ],
+  output:"OLS: highest R², all features used, may overfit. Ridge: slightly lower R², all weights shrunk but non-zero. Lasso: some coefficients exactly 0 (automatic feature selection). Compare NNZ (non-zero coefficients) to see Lasso's sparsity.",
+  mistakes:[
+    "Not scaling before Ridge/Lasso — regularization penalty is scale-dependent; unscaled features give unfair penalties.",
+    "Choosing alpha randomly — use RidgeCV or LassoCV with cross-validation to find optimal alpha automatically.",
+    "Thinking Ridge/Lasso always outperform OLS — with clean data and few features, OLS can be equally good.",
+    "Confusing L1 and L2: L1=Lasso=sparse (zeros out features), L2=Ridge=small weights (shrinks but keeps all).",
+  ],
+  vivas:[
+    ["What is regularization?","Adding a penalty term to the loss function to prevent overfitting. It shrinks model coefficients, making the model simpler and more generalizable."],
+    ["Why does Lasso produce sparse (zero) coefficients?","The L1 penalty ||w||₁ creates a diamond-shaped constraint region whose corners touch coordinate axes — this pushes solutions to exact zeros. L2's circular constraint doesn't do this."],
+    ["When to prefer Ridge over Lasso?","When you believe most features are relevant (no irrelevant features to eliminate). Ridge keeps all features with small weights, which is better when many features contribute a little."],
+    ["Effect of increasing alpha?","Higher alpha = stronger regularization = more coefficient shrinkage = simpler model = higher bias but lower variance. Too high = underfitting."],
+    ["What is the bias-variance tradeoff?","Bias = error from wrong assumptions (underfitting). Variance = sensitivity to training data noise (overfitting). Regularization increases bias but reduces variance to find a balance."],
+  ],
+  record:`AIM: To compare OLS, Ridge, and Lasso Regression models.
+
+ALGORITHM:
+1. Load dataset and apply StandardScaler (mandatory for Ridge/Lasso)
+2. Train three models:
+   - LinearRegression() — no penalty
+   - Ridge(alpha=1.0) — L2 penalty (shrinks all weights)
+   - Lasso(alpha=0.1) — L1 penalty (zeros out irrelevant features)
+3. Evaluate each: MSE, R², and count of non-zero coefficients
+4. Plot coefficient bar charts to visualize regularization effect
+
+COMPARISON:
+  OLS:   Loss = MSE only | All features | May overfit
+  Ridge: Loss = MSE + α×Σw² | All features small | Stable
+  Lasso: Loss = MSE + α×Σ|w| | Sparse (some=0) | Feature selection
+
+RESULT: Lasso provides automatic feature selection; Ridge stabilizes coefficients.`
+},
+{
+  id:7, title:"Comparing Classifiers",
+  tags:[{l:"sklearn",t:"lib"},{l:"Decision Tree",t:"algo"},{l:"SVM / Naïve Bayes",t:"algo"},{l:"Medium",t:"diff"}],
+  concept:`Three popular classification algorithms compared on the Iris dataset:
+
+<b>Decision Tree:</b>
+  Recursively splits data using yes/no questions on features.
+  Selects best split by Information Gain or Gini impurity.
+  Pros: Interpretable, no scaling needed. Cons: Overfits easily without depth limit.
+
+<b>SVM (Support Vector Machine):</b>
+  Finds the hyperplane with MAXIMUM margin between classes.
+  RBF kernel maps data to higher dimensions for nonlinear separation.
+  Pros: Excellent with high-dimensional data. Cons: Slow on large data, needs scaling.
+
+<b>Naïve Bayes:</b>
+  Applies Bayes' theorem: P(class|x) ∝ P(class) × Π P(xᵢ|class)
+  "Naïve" = assumes all features are independent.
+  Pros: Very fast, works with few samples. Cons: Independence assumption often wrong.`,
+  formula:`Bayes: P(C|x) ∝ P(C) × P(x₁|C) × P(x₂|C) × ... × P(xₙ|C)
+Information Gain = Entropy(parent) - Σ weighted Entropy(children)`,
+  intuition:"Decision Tree = 20 Questions game. SVM = draw the widest possible road between two countries. Naïve Bayes = doctor diagnosing: 'fever AND cough AND fatigue → flu probability 85%' (assumes each symptom is independent, which is simplistic but often works well in practice).",
+  code:`import numpy as np
+from sklearn.datasets import load_iris
+from sklearn.model_selection import train_test_split, cross_val_score
+from sklearn.tree import DecisionTreeClassifier
+from sklearn.svm import SVC
+from sklearn.naive_bayes import GaussianNB
+from sklearn.metrics import accuracy_score, confusion_matrix
+from sklearn.preprocessing import StandardScaler
+import matplotlib.pyplot as plt
+import seaborn as sns
+
+# Load Iris dataset (classic 3-class problem)
+iris = load_iris()
+X, y = iris.data, iris.target
+class_names = iris.target_names   # ['setosa','versicolor','virginica']
+
+# Scale features (important for SVM)
+scaler   = StandardScaler()
+X_scaled = scaler.fit_transform(X)
+
+X_train, X_test, y_train, y_test = train_test_split(
+    X_scaled, y, test_size=0.3, random_state=42
+)
+
+# Define classifiers
+classifiers = {
+    'Decision Tree': DecisionTreeClassifier(max_depth=4, random_state=42),
+    'SVM (RBF)':     SVC(kernel='rbf', C=1.0, gamma='scale', random_state=42),
+    'Naive Bayes':   GaussianNB()
+}
+
+print(f"{'Algorithm':<20} {'Accuracy':>10} {'CV Mean±Std':>18}")
+print("-" * 52)
+
+results = {}
+for name, clf in classifiers.items():
+    clf.fit(X_train, y_train)
+    y_pred    = clf.predict(X_test)
+    acc       = accuracy_score(y_test, y_pred)
+    cv_scores = cross_val_score(clf, X_scaled, y, cv=5)
+    results[name] = {'acc': acc, 'cv': cv_scores, 'pred': y_pred}
+    print(f"{name:<20} {acc*100:>9.2f}%  "
+          f"{cv_scores.mean()*100:.2f}±{cv_scores.std()*100:.2f}%")
+
+# Plot confusion matrices
+fig, axes = plt.subplots(1, 3, figsize=(15, 4))
+for i, (name, res) in enumerate(results.items()):
+    cm = confusion_matrix(y_test, res['pred'])
+    sns.heatmap(cm, annot=True, fmt='d', ax=axes[i],
+                xticklabels=class_names, yticklabels=class_names,
+                cmap='Blues')
+    axes[i].set_title(f"{name}\\nAcc={res['acc']*100:.1f}%")
+    axes[i].set_xlabel('Predicted')
+    axes[i].set_ylabel('Actual')
+plt.tight_layout()
+plt.show()`,
+  explain:[
+    ["load_iris()","Classic dataset: 150 iris flowers, 4 features (sepal/petal length/width), 3 classes. Standard benchmark for classification."],
+    ["DecisionTreeClassifier(max_depth=4)","max_depth limits tree growth. Without it, tree memorizes training data completely (overfitting). max_depth=4 allows 4 levels of splits."],
+    ["SVC(kernel='rbf', C=1.0, gamma='scale')","kernel='rbf': maps data to infinite dimensions, handles nonlinear boundaries. C: margin penalty (higher C = less regularization). gamma='scale': auto kernel width."],
+    ["GaussianNB()","Gaussian Naïve Bayes: assumes each feature follows a Normal (Gaussian) distribution. No hyperparameters. Extremely fast to train."],
+    ["cross_val_score(clf, X_scaled, y, cv=5)","5-fold cross-validation: splits data into 5 folds, trains on 4 and tests on 1, repeats 5 times. Returns array of 5 accuracy scores."],
+    ["cv_scores.mean(), cv_scores.std()","mean = average accuracy across 5 folds. std = stability — low std means consistent performance across different subsets."],
+    ["sns.heatmap(cm, annot=True, fmt='d')","seaborn heatmap. annot=True shows values. fmt='d' = integer format. cmap='Blues' = blue colormap."],
+    ["axes[i].set_xlabel('Predicted')","Confusion matrix convention: columns = predicted class, rows = actual class. Diagonal = correct predictions."],
+  ],
+  output:"All three achieve ~95-98% on Iris. Decision Tree: ~97% with max_depth=4. SVM: ~98%, most robust. Naïve Bayes: ~95%, fastest. CV scores more reliable than single-split accuracy. Confusion matrix shows which classes get confused.",
+  mistakes:[
+    "Not scaling before SVM — SVM is distance/kernel based and very sensitive to feature magnitudes.",
+    "Decision Tree without max_depth — gets 100% training accuracy but terrible generalization (overfitting).",
+    "Reporting only accuracy — for imbalanced datasets, also report precision, recall, and F1 score.",
+    "Using fit_transform on X_scaled then passing to cross_val_score — this causes data leakage. Use Pipeline instead for proper CV.",
+  ],
+  vivas:[
+    ["What is the kernel trick in SVM?","A kernel function (like RBF) computes dot products in a high-dimensional feature space without explicitly computing the transformation. Enables nonlinear classification efficiently."],
+    ["State Bayes' theorem.","P(A|B) = P(B|A)×P(A) / P(B). In Naïve Bayes: P(class|features) ∝ P(class) × product of P(each feature|class)."],
+    ["What is a support vector?","Training points closest to the decision boundary (hyperplane). The margin is defined by these points. Moving other points doesn't change the boundary."],
+    ["What is Information Gain in Decision Trees?","Measures how much a feature split reduces entropy (uncertainty/impurity). ID3 algorithm selects the feature with highest Information Gain at each split."],
+    ["When to choose Naïve Bayes over SVM?","When training data is small (NB works well with few samples), when real-time prediction is needed (NB is extremely fast), or for text classification (word frequencies are roughly independent)."],
+  ],
+  record:`AIM: To compare Decision Tree, SVM, and Naïve Bayes classifiers on Iris dataset.
+
+ALGORITHMS:
+  Decision Tree: Recursive binary splitting using Information Gain/Gini. max_depth=4.
+  SVM:          Find max-margin hyperplane. RBF kernel for nonlinear separation. C=1.0.
+  Naïve Bayes:  P(class|x) ∝ P(class) × ΠP(xi|class), assumes feature independence.
+
+EVALUATION METRICS:
+  - Accuracy: correct / total
+  - 5-fold Cross-Validation Mean ± Std
+  - Confusion Matrix (3×3 for 3 classes)
+
+RESULT: All three achieve ~95-98% on Iris.
+        SVM most robust; Naïve Bayes fastest; Decision Tree most interpretable.`
+},
+{
+  id:8, title:"Hierarchical Clustering",
+  tags:[{l:"scipy",t:"lib"},{l:"Unsupervised",t:"algo"},{l:"Dendrogram",t:"algo"},{l:"Medium",t:"diff"}],
+  concept:`Hierarchical Clustering builds a tree of clusters (a <b>Dendrogram</b>). Unlike K-Means, <b>no need to specify K in advance</b>!
+
+<b>Two approaches:</b>
+  • <b>Agglomerative (bottom-up):</b> Start: each point = its own cluster. Repeatedly merge closest clusters until one cluster remains. (MOST COMMON)
+  • <b>Divisive (top-down):</b> Start: all points in one cluster. Split recursively until each point is alone.
+
+<b>Linkage methods (how to measure cluster distance):</b>
+  • Single: minimum distance between any two points across clusters
+  • Complete: maximum distance between any two points across clusters
+  • Average: average distance between all pairs across clusters
+  • Ward: minimize the increase in total within-cluster variance (best for compact clusters)
+
+<b>How to choose K from dendrogram:</b> Draw a horizontal line at the largest gap. The number of vertical lines it crosses = K.`,
+  formula:`Ward linkage: ΔV = n_A×n_B/(n_A+n_B) × ||μ_A - μ_B||²
+(merge clusters A and B that minimally increase total variance)`,
+  intuition:"Agglomerative is like a family tree in reverse. Start with all individuals as separate — then keep merging based on similarity. Music listeners: Metal+Rock merge first (closest), then Jazz+Classical merge, then all genres merge at the root. The dendrogram shows you where meaningful cuts are.",
+  code:`import numpy as np
+import matplotlib.pyplot as plt
+from sklearn.datasets import make_blobs
+from sklearn.preprocessing import StandardScaler
+from sklearn.cluster import AgglomerativeClustering
+from sklearn.metrics import silhouette_score
+from scipy.cluster.hierarchy import dendrogram, linkage
+
+# Generate sample data
+np.random.seed(42)
+X, _ = make_blobs(n_samples=30, centers=3,
+                   cluster_std=0.5, random_state=42)
+X = StandardScaler().fit_transform(X)
+
+# --- Part 1: scipy — for dendrogram visualization ---
+Z = linkage(X, method='ward')
+# Z shape: (n-1, 4) where each row = [cluster1, cluster2, distance, n_points]
+
+plt.figure(figsize=(14, 5))
+plt.subplot(1, 2, 1)
+dendrogram(
+    Z,
+    leaf_rotation=90,       # rotate x-axis labels 90°
+    leaf_font_size=8,       # size of sample labels
+    color_threshold=2.5     # color branches below this merge distance
+)
+plt.title('Hierarchical Clustering Dendrogram (Ward)')
+plt.xlabel('Sample Index')
+plt.ylabel('Merge Distance')
+plt.axhline(y=2.5, color='red', linestyle='--', label='Cut → K=3')
+plt.legend()
+
+# --- Part 2: Compare linkage methods ---
+print(f"{'Linkage':<12}{'Silhouette':>12}")
+print("-" * 26)
+for method in ['ward', 'complete', 'average', 'single']:
+    agg    = AgglomerativeClustering(n_clusters=3, linkage=method)
+    labels = agg.fit_predict(X)
+    sil    = silhouette_score(X, labels)
+    print(f"{method:<12}{sil:>12.4f}")
+
+# Final model: Ward linkage
+agg    = AgglomerativeClustering(n_clusters=3, linkage='ward')
+labels = agg.fit_predict(X)
+
+plt.subplot(1, 2, 2)
+plt.scatter(X[:,0], X[:,1], c=labels, cmap='Set1', s=60, alpha=0.8)
+plt.title('Agglomerative Clustering (Ward, K=3)')
+plt.xlabel('Feature 1')
+plt.ylabel('Feature 2')
+plt.tight_layout()
+plt.show()`,
+  explain:[
+    ["from scipy.cluster.hierarchy import dendrogram, linkage","scipy library. linkage() computes the merge sequence. dendrogram() visualizes it as a tree. sklearn's AgglomerativeClustering doesn't plot dendrograms."],
+    ["Z = linkage(X, method='ward')","Computes linkage matrix Z. Each row: [cluster1_id, cluster2_id, merge_distance, n_points]. Encodes the entire merge history."],
+    ["dendrogram(Z, leaf_rotation=90, color_threshold=2.5)","Plots the tree. leaf_rotation=90 prevents label overlap. color_threshold=2.5 colors branches by cluster (branches below 2.5 height get different colors)."],
+    ["plt.axhline(y=2.5, color='red', linestyle='--')","Horizontal dashed line at height 2.5. Count how many vertical lines it crosses = number of clusters at that cut level."],
+    ["AgglomerativeClustering(n_clusters=3, linkage='ward')","sklearn implementation. n_clusters=3 cuts the dendrogram to produce exactly 3 clusters. linkage specifies the merge criterion."],
+    ["agg.fit_predict(X)","Combines fit() + predict(): trains and returns cluster labels in one call. More convenient than separate fit() then labels_."],
+    ["silhouette_score(X, labels)","Used to compare linkage methods: higher silhouette = better-separated clusters. Ward typically gives highest score."],
+  ],
+  dryRun:`POINTS: A,B,C,D,E with distance matrix:
+     A    B    C    D    E
+A:   0   1.2  4.5  5.0  4.8
+B: 1.2    0   3.8  4.4  4.1
+C: 4.5  3.8    0   1.5  2.0
+D: 5.0  4.4  1.5    0   1.8
+E: 4.8  4.1  2.0  1.8    0
+
+STEP 1: Min distance = A-B (1.2) → MERGE → Cluster {A,B}
+  Distances updated: {A,B}-C = min(4.5,3.8)=3.8 (single linkage)
+
+STEP 2: Min distance = D-E (1.8) → MERGE → Cluster {D,E}
+
+STEP 3: Min = C to {D,E} = 1.5 → MERGE → Cluster {C,D,E}
+
+STEP 4: {A,B} and {C,D,E} → MERGE → {A,B,C,D,E}
+
+DENDROGRAM (heights = merge distances):
+  {A,B} merge at 1.2
+  {D,E} merge at 1.8
+  {C,D,E} form at ~1.5
+  All merge at ~4.0
+
+Cut at height 2.5 → 2 clusters: {A,B} and {C,D,E}
+Cut at height 1.7 → 3 clusters: {A,B}, {C}, {D,E}`,
+  output:"Dendrogram shows merge hierarchy. Silhouette comparison: Ward > Complete > Average > Single for compact clusters. Ward clustering gives best-separated, most balanced groups on typical data.",
+  mistakes:[
+    "Agglomerative is bottom-up (merge). Divisive is top-down (split). Agglomerative is almost always used.",
+    "Not standardizing features before clustering — Euclidean distance is sensitive to scale.",
+    "Misreading the dendrogram: the Y-axis is the MERGE DISTANCE, not the number of points or cluster index.",
+    "Ward linkage requires Euclidean distance — don't use Ward with custom non-Euclidean distance metrics.",
+  ],
+  vivas:[
+    ["What is a dendrogram?","A tree diagram showing the hierarchical arrangement of clusters. The y-axis shows the dissimilarity (distance) at which clusters were merged."],
+    ["How do you determine K from a dendrogram?","Find the level with the largest vertical gap (longest branch without a horizontal cut). Draw a horizontal line through this gap — the number of branches it crosses = optimal K."],
+    ["Difference between single and complete linkage?","Single linkage: distance = min between any two points across clusters — creates elongated 'chain' clusters. Complete linkage: distance = max between points — creates compact, spherical clusters."],
+    ["Advantages over K-Means?","No need to specify K in advance. Provides full clustering hierarchy. Deterministic (no random initialization). Visualizable via dendrogram."],
+    ["What is Ward linkage?","Merges the two clusters whose merger minimizes the increase in total within-cluster variance (WCSS). Usually gives the most compact and balanced clusters."],
+  ],
+  record:`AIM: To implement Hierarchical Clustering using Agglomerative method.
+
+ALGORITHM (Agglomerative — Bottom-Up):
+1. Start: each of N points is its own cluster
+2. Compute pairwise distances between all clusters
+3. Merge the two closest clusters (using chosen linkage method)
+4. Update distance matrix for the new merged cluster
+5. Repeat steps 2-4 until only 1 cluster remains
+6. Visualize as dendrogram; cut at appropriate height for K clusters
+
+LINKAGE METHODS (by cluster quality):
+  Ward > Complete > Average > Single
+
+RESULT: Dendrogram visualizes full hierarchy.
+        Ward linkage gives highest Silhouette Score.`
+},
+{
+  id:9, title:"Reinforcement Learning",
+  tags:[{l:"NumPy",t:"lib"},{l:"Q-Learning",t:"algo"},{l:"RL / Agent",t:"algo"},{l:"Hard",t:"diff"}],
+  concept:`Reinforcement Learning (RL): an agent learns by <b>trial and error</b>, receiving rewards for good actions.
+
+<b>Key components:</b>
+  • <b>Agent:</b> the learner (robot, game player, etc.)
+  • <b>Environment:</b> what the agent interacts with
+  • <b>State (s):</b> current situation the agent observes
+  • <b>Action (a):</b> what the agent does
+  • <b>Reward (r):</b> feedback signal (+good, -bad)
+  • <b>Q-value Q(s,a):</b> expected future cumulative reward for action a in state s
+  • <b>Policy π:</b> mapping from states to actions
+
+<b>Q-Learning update (Bellman equation):</b>
+Q(s,a) ← Q(s,a) + α × [r + γ × max Q(s',a') − Q(s,a)]
+
+<b>ε-greedy strategy:</b> With probability ε → explore (random). With probability 1-ε → exploit (best known action).`,
+  formula:`Q(s,a) ← Q(s,a) + α × [r + γ × max_a'(Q(s',a')) - Q(s,a)]
+         └────────┘   └──────────────────────────────────┘
+         old value         α × TD error (temporal difference)`,
+  intuition:"RL is like training a dog. You don't tell it HOW to sit — you give treats (reward +1) when it does right and say 'no' (reward -1) when wrong. Over time the dog builds a mental table of 'what actions lead to more treats in each situation'. Q-Learning builds exactly that table: Q[state][action] = expected future reward.",
+  code:`import numpy as np
+import random
+import matplotlib.pyplot as plt
+
+# ─── Environment: 4×4 Grid World ───────────────────────────────
+# Agent starts at (0,0), goal at (3,3)
+# Walls at (1,1) and (2,2)
+# Rewards: +10 at goal, -1 per step, -5 if tries to enter wall
+class GridWorld:
+    def __init__(self):
+        self.size  = 4
+        self.walls = {(1,1), (2,2)}
+        self.goal  = (3, 3)
+        self.reset()
+
+    def reset(self):
+        self.state = (0, 0)     # start position
+        return self.state
+
+    def step(self, action):
+        # Actions: 0=Up(-1,0), 1=Down(+1,0), 2=Left(0,-1), 3=Right(0,+1)
+        dr, dc = [(-1,0),(1,0),(0,-1),(0,1)][action]
+        r, c   = self.state
+        nr, nc = r+dr, c+dc
+
+        # Stay in bounds and avoid walls
+        if 0<=nr<self.size and 0<=nc<self.size and (nr,nc) not in self.walls:
+            self.state = (nr, nc)
+
+        if self.state == self.goal:
+            return self.state, +10, True   # goal: big reward, episode ends
+        elif (nr,nc) in self.walls:
+            return self.state, -5,  False  # wall: penalty
+        else:
+            return self.state, -1,  False  # step: small penalty
+
+# ─── Q-Learning Setup ───────────────────────────────────────────
+n_states   = 16           # 4×4 = 16 states
+n_actions  = 4            # up, down, left, right
+alpha      = 0.1          # learning rate
+gamma      = 0.95         # discount factor (future reward importance)
+epsilon    = 1.0          # exploration rate (start high = explore a lot)
+eps_decay  = 0.995        # multiply epsilon each episode
+eps_min    = 0.01         # minimum exploration (always explore 1%)
+n_episodes = 1000
+
+Q = np.zeros((n_states, n_actions))   # Q-table: all zeros initially
+
+def state_idx(s):
+    return s[0] * 4 + s[1]           # (row,col) → integer index 0–15
+
+env     = GridWorld()
+rewards = []                           # track total reward per episode
+
+for ep in range(n_episodes):
+    state        = env.reset()
+    total_reward = 0
+
+    for step in range(100):           # max 100 steps per episode
+        s = state_idx(state)
+
+        # ε-greedy action selection
+        if random.random() < epsilon:
+            action = random.randint(0, 3)  # EXPLORE: random action
+        else:
+            action = np.argmax(Q[s])       # EXPLOIT: best known action
+
+        next_state, reward, done = env.step(action)
+        ns = state_idx(next_state)
+
+        # Q-Learning Update (Bellman equation)
+        Q[s, action] += alpha * (
+            reward + gamma * np.max(Q[ns]) - Q[s, action]
+        )
+
+        state        = next_state
+        total_reward += reward
+        if done:
+            break
+
+    epsilon = max(eps_min, epsilon * eps_decay)  # decay exploration
+    rewards.append(total_reward)
+
+# Results
+print("Q-table (states 0–3, actions: Up/Down/Left/Right):")
+print(np.round(Q[:4], 2))
+print(f"Avg reward last 100 eps: {np.mean(rewards[-100:]):.2f}")
+
+# Learning curve
+plt.figure(figsize=(10, 4))
+plt.plot(rewards, alpha=0.3, color='royalblue', label='Episode reward')
+mov_avg = np.convolve(rewards, np.ones(50)/50, mode='valid')
+plt.plot(range(49, n_episodes), mov_avg, color='red',
+         linewidth=2.5, label='Moving avg (50 eps)')
+plt.axhline(0, color='gray', linewidth=0.5, linestyle='--')
+plt.xlabel('Episode')
+plt.ylabel('Total Reward')
+plt.title('Q-Learning: Agent Learning Curve')
+plt.legend()
+plt.grid(True, alpha=0.3)
+plt.show()`,
+  explain:[
+    ["class GridWorld:","Defines the RL environment. __init__ sets grid size, walls, goal. Every RL environment needs reset() and step() methods."],
+    ["def step(self, action):","Standard RL interface. Takes an action, computes new state and reward, returns (next_state, reward, done). done=True ends the episode."],
+    ["Q = np.zeros((n_states, n_actions))","The Q-table: 16 rows (one per grid cell), 4 columns (one per action). Q[s][a] = expected future reward. Starts as all zeros."],
+    ["def state_idx(s): return s[0]*4+s[1]","Converts 2D grid position (row,col) to a single integer index. Example: (2,3) → 2×4+3 = 11."],
+    ["if random.random() < epsilon:","random.random() returns float between 0 and 1. If less than epsilon → explore (random). Otherwise → exploit (best Q-value). This is ε-greedy strategy."],
+    ["action = np.argmax(Q[s])","argmax returns INDEX of maximum value in Q[s]. This is the action with highest expected future reward — the 'best' known action."],
+    ["Q[s, action] += alpha * (reward + gamma * np.max(Q[ns]) - Q[s, action])","The Bellman equation update. TD error = (target − current) = (reward + γ×maxQ(s') − Q(s,a)). alpha scales how much we update each step."],
+    ["gamma * np.max(Q[ns])","Discounted best future value. np.max gets highest Q-value from next state (best possible future action). gamma=0.95 means future rewards almost as important as immediate."],
+    ["epsilon = max(eps_min, epsilon * eps_decay)","Exponential decay: epsilon gets smaller each episode, so agent explores less and exploits more as it learns. max() prevents epsilon from going below 0.01."],
+    ["np.convolve(rewards, np.ones(50)/50, mode='valid')","Moving average: smooths the noisy reward curve by averaging 50 consecutive values. Reveals the learning trend clearly."],
+  ],
+  dryRun:`Episode 1 (epsilon=1.0, all random):
+  State (0,0) → random action=Right(3) → move to (0,1), reward=-1
+  Q[0,3] += 0.1×(-1 + 0.95×0 − 0) = −0.1
+  
+  State (0,1) → random action=Right → (0,2), reward=-1
+  ... many random steps, rarely reaches goal
+  Episode total reward ≈ −45 (many wasted steps)
+
+Episode 100 (epsilon≈0.6, mix of explore/exploit):
+  Agent has learned some paths avoid walls
+  Occasionally reaches goal in ~20 steps
+  Episode reward ≈ −10
+
+Episode 500 (epsilon≈0.08, mostly exploiting):
+  Q-table has learned values near goal are positive
+  Agent reaches goal in ~8 steps consistently
+  Episode reward ≈ +2
+
+Episode 1000 (epsilon≈0.01, fully exploiting):
+  Agent follows near-optimal path to goal
+  Reward ≈ +4 to +6 consistently
+
+Final Q-table at goal state (3,3):
+  Q[15, :] = [8.5, 8.5, 8.5, 8.5] (high values — near goal!)`,
+  output:"Q-table values near goal become large and positive as agent learns. Learning curve shows reward improving from ~-45 (random) to ~+5 (near-optimal) over 1000 episodes. Moving average shows clear upward trend after ~200 episodes.",
+  mistakes:[
+    "gamma=0 makes agent short-sighted (only cares about immediate reward) — use 0.9–0.99 for planning.",
+    "epsilon=0 at the start = no exploration → agent gets stuck in first (possibly suboptimal) path found.",
+    "Q-Learning is tabular — only works for small discrete state/action spaces. Real environments need Deep Q-Networks (DQN).",
+    "Not decaying epsilon — agent keeps randomly exploring forever and never converges to optimal policy.",
+  ],
+  vivas:[
+    ["Exploration vs Exploitation tradeoff?","Exploration: trying random actions to discover potentially better rewards. Exploitation: using the best known action. ε-greedy balances both: high ε early = explore, low ε later = exploit."],
+    ["What is the discount factor γ (gamma)?","Controls importance of future rewards. γ=0: only immediate reward matters. γ=1: all future rewards equally important. Typical: 0.9–0.99 for tasks requiring planning."],
+    ["State the Bellman Equation for Q-Learning.","Q(s,a) ← Q(s,a) + α × [r + γ × max_a'Q(s',a') − Q(s,a)]. The target value is r + γ×maxQ(s') and we update Q toward this target."],
+    ["What is a Policy?","A mapping from states to actions — tells the agent what to do in each state. Greedy policy: always pick action with highest Q-value. ε-greedy: mostly greedy but sometimes random."],
+    ["Model-based vs Model-free RL?","Model-based: agent builds a model of the environment (transition probabilities, rewards) and plans using it. Model-free (Q-Learning): learns directly from experience without building a model."],
+  ],
+  record:`AIM: To implement Q-Learning (Reinforcement Learning) for grid navigation.
+
+ENVIRONMENT: 4×4 Grid World
+  Start: (0,0), Goal: (3,3), Walls: (1,1),(2,2)
+  Rewards: +10 at goal, -1 per step, -5 for wall
+
+ALGORITHM (Q-Learning):
+1. Initialize Q-table = zeros[16×4], set α=0.1, γ=0.95, ε=1.0
+2. For each episode:
+   a. Reset environment, observe state s
+   b. ε-greedy: explore (random) or exploit (argmax Q[s])
+   c. Execute action, observe reward r and next state s'
+   d. Update: Q[s,a] += α × [r + γ×max(Q[s']) − Q[s,a]]
+   e. s ← s'; if done, end episode
+   f. Decay ε = max(ε_min, ε × ε_decay)
+3. Plot learning curve
+
+RESULT: Q-table converges; agent learns optimal path; reward increases over episodes.`
+}
+];
+
+// ─── Build sidebar nav ───────────────────────────────────────────
+const nav = document.getElementById('nav');
+EXP.forEach(e => {
+  const item = document.createElement('div');
+  item.className = 'nav-item';
+  item.dataset.id = e.id;
+  item.innerHTML = `<span class="num">${e.id}</span><span class="label">${e.title}</span>`;
+  item.addEventListener('click', () => showExp(e.id));
+  nav.appendChild(item);
+});
+
+// ─── Render experiment ───────────────────────────────────────────
+function showExp(id) {
+  document.querySelectorAll('.nav-item').forEach(el => {
+    el.classList.toggle('active', parseInt(el.dataset.id) === id);
+  });
+  const e = EXP.find(x => x.id === id);
+  const content = document.getElementById('content');
+
+  // Scroll to top
+  document.querySelector('.main').scrollTop = 0;
+
+  const tagsHTML = e.tags.map(t =>
+    `<span class="tag tag-${t.t}">${t.l}</span>`
+  ).join('');
+
+  const explainRows = e.explain.map(([code, expl]) => `
+    <tr>
+      <td title="${esc(code)}">${esc(code.length > 40 ? code.slice(0,38)+'…' : code)}</td>
+      <td>${esc(expl)}</td>
+    </tr>`).join('');
+
+  const mistakesHTML = e.mistakes.map(m => `
+    <div class="mistake">
+      <span class="mistake-icon">⚠</span>
+      <span>${esc(m)}</span>
+    </div>`).join('');
+
+  const vivasHTML = e.vivas.map(([q,a]) => `
+    <div class="viva">
+      <div class="viva-q" onclick="toggleViva(this)">
+        <span>${esc(q)}</span>
+        <span class="viva-chevron">▼</span>
+      </div>
+      <div class="viva-a">${esc(a)}</div>
+    </div>`).join('');
+
+  const dryRunSection = e.dryRun ? `
+    <div class="section">
+      <div class="sec-label">Step-by-Step Dry Run</div>
+      <div class="dry-run"><pre><code>${esc(e.dryRun)}</code></pre></div>
+    </div>` : '';
+
+  const highlightCode = c => c
+    .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
+    .replace(/(#.*)/g,'<span class="cm">$1</span>')
+    .replace(/\b(import|from|as|def|class|return|for|if|elif|else|in|not|and|or|True|False|None|break|print|with|raise)\b/g,'<span class="kw">$1</span>')
+    .replace(/'([^']*)'/g,"<span class='str'>'$1'</span>")
+    .replace(/"([^"]*)"/g,'<span class="str">"$1"</span>')
+    .replace(/\b(\d+\.?\d*)\b/g,'<span class="num2">$1</span>');
+
+  content.innerHTML = `
+    <div class="page-header">
+      <div class="exp-number">Experiment ${e.id} of 9</div>
+      <h1 class="exp-title">${e.title}</h1>
+      <div class="exp-tags">${tagsHTML}</div>
+    </div>
+
+    <div class="section">
+      <div class="sec-label">Concept Explanation</div>
+      <div class="concept-card">
+        ${e.concept.replace(/\n/g,'<br>').replace(/\*\*(.+?)\*\*/g,'<b>$1</b>')}
+        <span class="formula">${esc(e.formula)}</span>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="sec-label">Real-World Intuition</div>
+      <div class="intuition">${esc(e.intuition)}</div>
+    </div>
+
+    <div class="section">
+      <div class="sec-label">Python Code</div>
+      <div class="code-wrap">
+        <div class="code-label">
+          <span><span class="dot dot-r"></span><span class="dot dot-y"></span><span class="dot dot-g"></span></span>
+          <span style="font-size:11px;color:var(--text3)">python3</span>
+        </div>
+        <pre><code>${highlightCode(e.code)}</code></pre>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="sec-label">Line-by-Line Explanation</div>
+      <table class="explain-table">
+        <thead><tr><th>Code / Function</th><th>What it does &amp; why</th></tr></thead>
+        <tbody>${explainRows}</tbody>
+      </table>
+    </div>
+
+    ${dryRunSection}
+
+    <div class="section">
+      <div class="sec-label">Output Explanation</div>
+      <div class="output-box">${esc(e.output)}</div>
+    </div>
+
+    <div class="section">
+      <div class="sec-label">Common Exam Mistakes</div>
+      ${mistakesHTML}
+    </div>
+
+    <div class="section">
+      <div class="sec-label">Viva Questions — click to reveal answers</div>
+      ${vivasHTML}
+    </div>
+
+    <div class="section">
+      <div class="sec-label">Lab Record Format</div>
+      <div class="record"><pre>${esc(e.record)}</pre></div>
+    </div>
+  `;
+}
+
+function toggleViva(el) {
+  el.closest('.viva').classList.toggle('open');
+}
+
+function esc(str) {
+  return String(str)
+    .replace(/&/g,'&amp;')
+    .replace(/</g,'&lt;')
+    .replace(/>/g,'&gt;');
+}
+
+// Keyboard navigation
+document.addEventListener('keydown', e => {
+  const active = document.querySelector('.nav-item.active');
+  if (!active) return;
+  const id = parseInt(active.dataset.id);
+  if (e.key === 'ArrowRight' && id < EXP.length) showExp(id + 1);
+  if (e.key === 'ArrowLeft' && id > 1) showExp(id - 1);
+});
+
+// Init
+showExp(1);
+</script>
+</body>
+</html>
