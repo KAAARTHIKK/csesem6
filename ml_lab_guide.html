@@ -1441,13 +1441,7 @@ function showExp(id) {
       <div class="dry-run"><pre><code>${esc(e.dryRun)}</code></pre></div>
     </div>` : '';
 
-  const highlightCode = c => c
-    .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')
-    .replace(/(#.*)/g,'<span class="cm">$1</span>')
-    .replace(/\b(import|from|as|def|class|return|for|if|elif|else|in|not|and|or|True|False|None|break|print|with|raise)\b/g,'<span class="kw">$1</span>')
-    .replace(/'([^']*)'/g,"<span class='str'>'$1'</span>")
-    .replace(/"([^"]*)"/g,'<span class="str">"$1"</span>')
-    .replace(/\b(\d+\.?\d*)\b/g,'<span class="num2">$1</span>');
+  const highlightCode = c => esc(c);
 
   content.innerHTML = `
     <div class="page-header">
